@@ -1,0 +1,3210 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Birthday Surprise — স্পেশাল বার্থডে কার্ড</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & THEME VARIABLES (100% OFFLINE-READY)
+       ========================================================================= */
+    :root {
+      --bg-top: #3a0d1e;
+      --bg-mid: #270713;
+      --bg-bot: #18030b;
+      --card-bg: rgba(58, 13, 30, 0.94);
+      --card-border: rgba(248, 212, 124, 0.30);
+      --input-bg: rgba(20, 3, 10, 0.90);
+      --gold-btn: linear-gradient(135deg, #f9d976 0%, #f39f86 100%);
+      --pink-btn: linear-gradient(135deg, #ff5e8e 0%, #c92a5b 100%);
+      --text-main: #fff6f8;
+      --text-sub: #e6becb;
+      --accent-gold: #f8d47c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #270713;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 2;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 12px 14px 86px;
+    }
+
+    /* =========================================================================
+       TOP HEADER BAR & STATUS PILLS
+       ========================================================================= */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: rgba(20, 3, 10, 0.88);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(248, 212, 124, 0.16);
+      border: 1px solid rgba(248, 212, 124, 0.42);
+      color: #ffe7a3;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .autosave-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reset-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffd1dc;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Hidden Lock Icon Button (No "Admin" label) */
+    .admin-unlock-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(248, 212, 124, 0.38);
+      color: #ffe7a3;
+      font-size: 15px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .admin-unlock-btn.unlocked {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+
+    /* =========================================================================
+       HERO & FORM CARDS
+       ========================================================================= */
+    .hero-block {
+      text-align: center;
+      margin-bottom: 16px;
+      padding: 2px 6px;
+    }
+
+    .hero-title {
+      font-size: 27px;
+      font-weight: 900;
+      color: #ffe699;
+      margin-bottom: 4px;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 13px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .section-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-wrap {
+      margin-bottom: 10px;
+    }
+
+    .field-wrap:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .input-box, .textarea-box, .select-box {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: #ffffff;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .input-box:focus, .textarea-box:focus, .select-box:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    /* 6 Photo Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .photo-item {
+      background: rgba(20, 3, 10, 0.75);
+      border: 1px dashed rgba(248, 212, 124, 0.42);
+      border-radius: 14px;
+      padding: 8px;
+      text-align: center;
+      position: relative;
+    }
+
+    .photo-drop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-drop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-plus {
+      font-size: 26px;
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .photo-del-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.78);
+      color: #ff8fa3;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .photo-caption-input {
+      width: 100%;
+      margin-top: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 6px 7px;
+      color: #fff;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    /* Preset Chips */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-chip {
+      background: rgba(248, 212, 124, 0.15);
+      border: 1px solid rgba(248, 212, 124, 0.38);
+      color: #ffe9ab;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-chip.active {
+      background: var(--gold-btn);
+      color: #2b0714;
+      border-color: transparent;
+    }
+
+    /* Audio & Voice Controls */
+    .audio-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(248, 212, 124, 0.38);
+      color: #ffe8a8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .btn-outline.recording {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: #f87171;
+      color: #fecaca;
+    }
+
+    .volume-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(20, 3, 10, 0.68);
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 8px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: #f8d47c;
+      height: 5px;
+      cursor: pointer;
+    }
+
+    /* Primary Bottom Buttons */
+    .main-cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-gold {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      background: var(--gold-btn);
+      color: #2b0714;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(248, 212, 124, 0.25);
+    }
+
+    .btn-velvet {
+      border: 1px solid rgba(248, 212, 124, 0.45);
+      border-radius: 14px;
+      padding: 14px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      background: rgba(255, 94, 142, 0.24);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       PAYMENT & PERSONAL QR SECTION
+       ========================================================================= */
+    .payment-box {
+      margin-top: 16px;
+      background: rgba(42, 9, 22, 0.96);
+      border: 1px solid rgba(248, 212, 124, 0.45);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .country-grid, .upi-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .method-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .method-btn.active {
+      background: rgba(248, 212, 124, 0.24);
+      border-color: var(--accent-gold);
+      color: #ffe8a3;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px;
+      width: 205px;
+      margin: 12px auto;
+      color: #1f050f;
+    }
+
+    .qr-card img, .qr-card svg {
+      width: 175px;
+      height: 175px;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .copy-upi-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(18, 3, 9, 0.82);
+      border: 1px solid rgba(248, 212, 124, 0.35);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin: 10px 0;
+    }
+
+    .free-warning {
+      margin-top: 10px;
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 12px;
+      padding: 10px;
+      color: #fecaca;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .site-footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    /* =========================================================================
+       FULLSCREEN INTERACTIVE BIRTHDAY CARD & PREMIUM STAGE ANIMATIONS
+       ========================================================================= */
+    .card-experience-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: #2c0716;
+      background: radial-gradient(circle at 50% 25%, #5c1330 0%, #2c0716 65%, #16030b 100%);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      overflow-y: auto;
+      transition: background 0.8s ease;
+    }
+
+    .card-experience-overlay.open {
+      display: flex;
+    }
+
+    /* Soft warm blush backdrop when Love Tree blooms (matches video!) */
+    .card-experience-overlay.tree-theme {
+      background: radial-gradient(circle at 50% 35%, #ffe5ec 0%, #ffc2d1 55%, #ffb3c6 100%);
+    }
+
+    /* Multi-layer AI-removal-resistant watermark */
+    .watermark-mesh-layer {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      pointer-events: none;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      transform: rotate(-28deg);
+      opacity: 0.24;
+      user-select: none;
+      mix-blend-mode: overlay;
+      animation: watermarkDrift 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes watermarkDrift {
+      0% { transform: rotate(-28deg) translate3d(0px, 0px, 0); }
+      50% { transform: rotate(-26deg) translate3d(14px, -10px, 0); }
+      100% { transform: rotate(-29deg) translate3d(-12px, 12px, 0); }
+    }
+
+    .watermark-row {
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 -1px 2px rgba(255, 94, 142, 0.55);
+    }
+
+    #watermark-dynamic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 96;
+      opacity: 0.20;
+      mix-blend-mode: difference;
+    }
+
+    .exp-top-bar {
+      position: relative;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .close-preview-pill {
+      background: rgba(15, 3, 8, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .exp-audio-pill {
+      background: rgba(25, 4, 12, 0.82);
+      border: 1px solid rgba(248, 212, 124, 0.55);
+      color: #ffe8a3;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .exp-stage-center {
+      position: relative;
+      z-index: 90;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 6px;
+    }
+
+    /* Stage 1: Gift Box with Pulsing Golden Rays */
+    .gift-stage-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 16px 0;
+    }
+
+    .gift-aura-ring {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(249, 217, 118, 0.38) 0%, rgba(255, 77, 109, 0.12) 55%, transparent 72%);
+      animation: auraPulse 2s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.7; }
+      50% { transform: scale(1.16); opacity: 1; }
+    }
+
+    .gift-tap-area {
+      position: relative;
+      background: none;
+      border: none;
+      cursor: pointer;
+      animation: floatGift 2.3s infinite ease-in-out;
+    }
+
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.04); }
+    }
+
+    /* Stage 3: Animated Heart-Leaf Love Tree Canvas & Staggered Text */
+    #loveTreeCanvas {
+      width: 290px;
+      height: 290px;
+      max-width: 82vw;
+      max-height: 44vh;
+      display: block;
+      margin: 0 auto 4px;
+    }
+
+    .tree-text-reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .tree-text-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stage 4: Premium Cake & Candle Spring + Multi-Layer Flame + Rising Smoke */
+    .cake-aura-glow {
+      position: relative;
+      display: inline-block;
+      margin: 0 auto 12px;
+      transition: filter 0.6s ease;
+    }
+
+    .cake-aura-glow.lit {
+      filter: drop-shadow(0 0 22px rgba(255, 195, 0, 0.55));
+    }
+
+    @keyframes candleSpringPop {
+      0% { opacity: 0; transform: translateY(-28px) scaleY(0.4); }
+      65% { opacity: 1; transform: translateY(3px) scaleY(1.08); }
+      100% { opacity: 1; transform: translateY(0) scaleY(1); }
+    }
+
+    .candle-pop-anim {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: candleSpringPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes flameFlickerPremium {
+      0% { transform: scale(1, 1) rotate(-3deg); }
+      25% { transform: scale(1.08, 0.94) rotate(2deg); }
+      50% { transform: scale(0.95, 1.12) rotate(-2deg); }
+      75% { transform: scale(1.06, 0.97) rotate(3deg); }
+      100% { transform: scale(1, 1) rotate(-3deg); }
+    }
+
+    .candle-flame {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: flameFlickerPremium 0.42s infinite ease-in-out;
+    }
+
+    @keyframes smokeCurlRise {
+      0% { opacity: 0.9; transform: translate(0, 0) scale(0.6); }
+      40% { opacity: 0.65; transform: translate(-5px, -14px) scale(1.15); }
+      75% { opacity: 0.35; transform: translate(6px, -28px) scale(1.55); }
+      100% { opacity: 0; transform: translate(-3px, -42px) scale(2.0); }
+    }
+
+    .candle-smoke {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: smokeCurlRise 1.35s ease-out forwards;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 94;
+    }
+
+    /* Stage 5: Glossy 3D Balloons & Post-Balloon Voice Card */
+    .balloons-grid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .balloon-item {
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.22s ease, opacity 0.25s ease;
+      animation: balloonBob 2.6s infinite ease-in-out;
+    }
+
+    .balloon-item.popped {
+      transform: scale(1.55);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes balloonBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+
+    .reason-card-reveal {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(25, 4, 12, 0.85);
+      border: 1px solid rgba(248, 212, 124, 0.45);
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      text-align: left;
+      animation: fadeSlideUp 0.35s ease forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .post-balloon-voice-card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(45, 8, 23, 0.94);
+      border: 1px solid rgba(248, 212, 124, 0.60);
+      border-radius: 16px;
+      padding: 13px;
+      margin-top: 10px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      animation: fadeSlideUp 0.45s ease forwards;
+    }
+
+    .voice-wave-bars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 24px;
+      margin: 8px 0;
+    }
+
+    .voice-wave-bar {
+      width: 4px;
+      height: 8px;
+      border-radius: 999px;
+      background: #ffe699;
+      transition: height 0.16s ease;
+    }
+
+    .voice-wave-bars.playing .voice-wave-bar {
+      animation: wavePulse 0.55s infinite ease-in-out;
+    }
+
+    .voice-wave-bars.playing .voice-wave-bar:nth-child(2) { animation-delay: 0.1s; }
+    .voice-wave-bars.playing .voice-wave-bar:nth-child(3) { animation-delay: 0.2s; }
+    .voice-wave-bars.playing .voice-wave-bar:nth-child(4) { animation-delay: 0.3s; }
+    .voice-wave-bars.playing .voice-wave-bar:nth-child(5) { animation-delay: 0.15s; }
+
+    @keyframes wavePulse {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+
+    /* =========================================================================
+       MODALS & TOAST
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(14, 2, 7, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #2c0716;
+      border: 1px solid var(--accent-gold);
+      border-radius: 22px;
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lang-option-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(248, 212, 124, 0.38);
+      border-radius: 16px;
+      padding: 14px 16px;
+      color: #fff;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .lang-option-btn.selected {
+      background: rgba(248, 212, 124, 0.2);
+      border-color: var(--accent-gold);
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 140;
+      background: #270713;
+      border: 1px solid var(--accent-gold);
+      color: #ffe8a3;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast-msg"></div>
+
+  <!-- ================= 1. HOMEPAGE 3-LANGUAGE SELECTOR MODAL ================= -->
+  <div id="lang-modal" class="modal-overlay">
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:34px; margin-bottom:6px;">&#127874;&#10024;</div>
+      <h2 style="font-size:20px; font-weight:900; color:#ffe699; margin-bottom:4px;">ভাষা নির্বাচন করুন / Choose Language</h2>
+      <p style="font-size:12px; color:#e6becb; margin-bottom:16px;">আপনি কোন ভাষায় Birthday Surprise ওয়েবসাইটটি ব্যবহার করতে চান?</p>
+
+      <button type="button" class="lang-option-btn selected" onclick="selectAppLanguage('mix')">
+        <div>
+          <div style="font-size:15px; font-weight:800; color:#ffe699;">বাংলা + English Mix (Video Style)</div>
+          <div style="font-size:11px; color:#e6becb;">ভিডিওর মতো বাংলা নির্দেশনা + ইংরেজি কার্ড অ্যানিমেশন</div>
+        </div>
+        <span style="font-size:18px;">&#8594;</span>
+      </button>
+
+      <button type="button" class="lang-option-btn" onclick="selectAppLanguage('bn')">
+        <div>
+          <div style="font-size:15px; font-weight:800; color:#ffb3c6;">সম্পূর্ণ বাংলা (Pure Bengali)</div>
+          <div style="font-size:11px; color:#e6becb;">ফর্ম, বাটন, চিঠি এবং কার্ডের সব লেখা বাংলায় থাকবে</div>
+        </div>
+        <span style="font-size:18px;">&#8594;</span>
+      </button>
+
+      <button type="button" class="lang-option-btn" onclick="selectAppLanguage('en')">
+        <div>
+          <div style="font-size:15px; font-weight:800; color:#93c5fd;">Pure English (ইংরেজি)</div>
+          <div style="font-size:11px; color:#e6becb;">All form fields, buttons, and birthday card stages in English</div>
+        </div>
+        <span style="font-size:18px;">&#8594;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= 2. SECRET LOCK LOGIN & CUSTOMIZATION MODAL ================= -->
+  <div id="admin-modal" class="modal-overlay">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeAdminModal()">&#10005;</button>
+
+      <div id="admin-login-view">
+        <div style="text-align:center; margin-bottom:14px;">
+          <div style="font-size:32px; margin-bottom:4px;">&#128275;</div>
+          <h3 style="font-size:18px; font-weight:800; color:#ffe699;">Unlock Customization</h3>
+          <p style="font-size:12px; color:#e6becb;">পার্সোনাল QR স্ক্যানার, UPI ID ও দাম কাস্টমাইজ করতে পাসওয়ার্ড দিন</p>
+        </div>
+
+        <div class="field-wrap">
+          <label class="field-label">Password</label>
+          <div style="display:flex; gap:6px;">
+            <input id="admin-pass-input" type="password" class="input-box" placeholder="Enter Password..." />
+            <button type="button" class="btn-outline" style="padding:0 12px;" onclick="toggleAdminPassVisibility()">&#128065;</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-gold" style="width:100%; margin-top:12px;" onclick="submitAdminLogin()">Unlock &#128275;</button>
+      </div>
+
+      <div id="admin-panel-view" class="hidden">
+        <h3 style="font-size:17px; font-weight:800; color:#a7f3d0; margin-bottom:12px;">&#9989; Customization Settings</h3>
+
+        <div class="field-wrap">
+          <label class="field-label">আপনার পার্সোনাল UPI ID</label>
+          <input id="adm-upi" type="text" class="input-box" placeholder="krishna@upi" />
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;" class="field-wrap">
+          <div>
+            <label class="field-label">কার্ডের দাম (₹ INR)</label>
+            <input id="adm-price" type="number" class="input-box" />
+          </div>
+          <div>
+            <label class="field-label">WhatsApp নম্বর (+91 সহ)</label>
+            <input id="adm-wa" type="text" class="input-box" placeholder="+919876543210" />
+          </div>
+        </div>
+
+        <div class="field-wrap">
+          <label class="field-label">Watermark Text (প্রিভিউ ওয়াটারমার্ক)</label>
+          <input id="adm-watermark" type="text" class="input-box" />
+        </div>
+
+        <div class="field-wrap">
+          <label class="field-label">Footer Credit Text</label>
+          <input id="adm-footer" type="text" class="input-box" />
+        </div>
+
+        <div class="field-wrap">
+          <label class="field-label">আপনার পার্সোনাল QR Scanner ছবি আপলোড করুন</label>
+          <input type="file" accept="image/*" class="input-box" style="font-size:12px; padding:8px;" onchange="handleAdminQrUpload(event)" />
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+            <span id="adm-qr-status" style="font-size:11px; color:#ffe699;">Default QR Active</span>
+            <button type="button" class="preset-chip" onclick="resetAdminQr()">Reset QR</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
+          <button type="button" class="btn-gold" onclick="saveAdminSettings()">Save Settings</button>
+          <button type="button" class="btn-velvet" onclick="adminBypassUnlock()">Free Unlock Card</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 3. RESET CONFIRMATION MODAL ================= -->
+  <div id="reset-modal" class="modal-overlay">
+    <div class="modal-box" style="text-align:center;">
+      <h3 style="font-size:18px; font-weight:800; color:#ffe699; margin-bottom:8px;">নতুন কার্ড শুরু করবেন?</h3>
+      <p style="font-size:13px; color:#e6becb; margin-bottom:16px;">বর্তমান সেভ করা সব তথ্য ও ছবি মুছে ডিফল্ট ফর্ম ফিরে আসবে।</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button type="button" class="btn-outline" onclick="closeResetModal()">না, থাকুক</button>
+        <button type="button" class="btn-gold" onclick="confirmResetAllData()">হ্যাঁ, নতুন করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN CARD CREATOR WEBSITE ================= -->
+  <div class="app-container">
+    <header class="top-header">
+      <div class="header-left">
+        <button type="button" class="lang-pill" onclick="openLangModal()">
+          <span>&#127760;</span>
+          <span id="current-lang-badge">বাংলা + English</span>
+        </button>
+        <span id="autosave-status" class="autosave-badge">&#10003; Auto-saved</span>
+      </div>
+
+      <div class="header-right">
+        <button id="btn-reset-form" type="button" class="reset-pill" onclick="openResetModal()">Reset</button>
+        <button id="header-admin-btn" type="button" class="admin-unlock-btn" onclick="openAdminModal()" aria-label="Lock">
+          <span id="admin-lock-icon">&#128274;</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="hero-block">
+      <h1 class="hero-title">Birthday Surprise &#127881;</h1>
+      <p id="txt-hero-sub" class="hero-subtitle">বন্ধুর জন্য একটা সুন্দর সারপ্রাইজ কার্ড বানান। আপনার সব লেখা ও ছবি অটো-সেভ থাকবে।</p>
+    </div>
+
+    <!-- 1. WHOSE CARD? -->
+    <section class="section-card">
+      <h2 id="txt-sec1-title" class="section-heading">১. কার কার্ড?</h2>
+      <div class="field-wrap">
+        <label id="txt-lbl-recipient" class="field-label">যার জন্মদিন (তার নাম)</label>
+        <input id="inp-recipient" type="text" class="input-box" value="Soumyadip" oninput="scheduleAutoSave()" />
+      </div>
+      <div class="field-wrap">
+        <label id="txt-lbl-sender" class="field-label">আপনার নাম (কে পাঠাচ্ছে)</label>
+        <input id="inp-sender" type="text" class="input-box" value="Krishna" oninput="scheduleAutoSave()" />
+      </div>
+      <div class="field-wrap">
+        <label id="txt-lbl-age" class="field-label">বয়স (না লিখলেও চলবে)</label>
+        <input id="inp-age" type="number" class="input-box" value="17" oninput="scheduleAutoSave()" />
+      </div>
+    </section>
+
+    <!-- 2. FIVE REASONS -->
+    <section class="section-card">
+      <h2 id="txt-sec2-title" class="section-heading">২. ৫টি কারণ: কেন সে স্পেশাল</h2>
+      <div class="field-wrap">
+        <label class="field-label" data-reason-lbl="1">কারণ ১</label>
+        <input id="inp-reason-1" type="text" class="input-box" value="You always make me smile." oninput="scheduleAutoSave()" />
+      </div>
+      <div class="field-wrap">
+        <label class="field-label" data-reason-lbl="2">কারণ ২</label>
+        <input id="inp-reason-2" type="text" class="input-box" value="You have a beautiful heart." oninput="scheduleAutoSave()" />
+      </div>
+      <div class="field-wrap">
+        <label class="field-label" data-reason-lbl="3">কারণ ৩</label>
+        <input id="inp-reason-3" type="text" class="input-box" value="You make every moment memorable." oninput="scheduleAutoSave()" />
+      </div>
+      <div class="field-wrap">
+        <label class="field-label" data-reason-lbl="4">কারণ ৪</label>
+        <input id="inp-reason-4" type="text" class="input-box" value="You always understand me." oninput="scheduleAutoSave()" />
+      </div>
+      <div class="field-wrap">
+        <label class="field-label" data-reason-lbl="5">কারণ ৫</label>
+        <input id="inp-reason-5" type="text" class="input-box" value="You bring happiness into my life." oninput="scheduleAutoSave()" />
+      </div>
+    </section>
+
+    <!-- 3. MEMORY PHOTOS (MAX 6) -->
+    <section class="section-card">
+      <h2 id="txt-sec3-title" class="section-heading">৩. স্মৃতির ছবি (সর্বোচ্চ ৬টা)</h2>
+      <div id="photo-slots-grid" class="photo-grid"></div>
+    </section>
+
+    <!-- 4. LETTER -->
+    <section class="section-card">
+      <h2 id="txt-sec4-title" class="section-heading">৪. চিঠি</h2>
+      <div class="preset-row">
+        <button id="preset-friend" type="button" class="preset-chip active" onclick="applyLetterPreset('friend', true)">বন্ধুর জন্য</button>
+        <button id="preset-partner" type="button" class="preset-chip" onclick="applyLetterPreset('partner', true)">প্রিয়জনের জন্য</button>
+        <button id="preset-family" type="button" class="preset-chip" onclick="applyLetterPreset('family', true)">পরিবারের জন্য</button>
+      </div>
+      <div class="field-wrap">
+        <label id="txt-lbl-letter-note" class="field-label">চিঠির লেখা (উপরের দিকে থেকে "Dear নাম" বসবে। নিচের লেখা বদলাতে পারবেন)</label>
+        <textarea id="inp-letter" rows="5" class="textarea-box" oninput="scheduleAutoSave()">Today is a very special day, because it is the day the world got you.
+Thank you for every smile, every memory and every little moment we have shared. Life is so much brighter with you in it.
+I hope this year brings you endless happiness, good health and everything your heart wishes for. Never stop being the amazing person you are. Happy Birthday!</textarea>
+      </div>
+      <div class="field-wrap">
+        <label id="txt-lbl-signoff" class="field-label">শেষে সাইন-অফ (না লিখলে "With love, আপনার নাম" হবে)</label>
+        <input id="inp-signoff" type="text" class="input-box" value="With my best friend" oninput="scheduleAutoSave()" />
+      </div>
+    </section>
+
+    <!-- 5. VOICE MESSAGE + REAL-TIME VOICE CHANGER -->
+    <section class="section-card">
+      <h2 id="txt-sec5-title" class="section-heading">৫. ভয়েস মেসেজ + Voice Changer (ইচ্ছা হলে)</h2>
+      <div class="audio-btn-row">
+        <button id="btn-record-voice" type="button" class="btn-outline" onclick="toggleVoiceRecording()">
+          <span>&#127897;</span>
+          <span id="txt-btn-rec">রেকর্ড করুন</span>
+        </button>
+        <label class="btn-outline" style="cursor:pointer;">
+          <span>&#128193;</span>
+          <span id="txt-btn-file">ফাইল বাছুন</span>
+          <input type="file" accept="audio/*" class="hidden" onchange="handleVoiceFileUpload(event)" />
+        </label>
+      </div>
+
+      <div class="field-wrap">
+        <label id="txt-lbl-vchanger" class="field-label">ভয়েস চেঞ্জার ইফেক্ট (Voice Changer Effect)</label>
+        <select id="sel-voice-effect" class="select-box" onchange="scheduleAutoSave()">
+          <option value="normal">Normal (স্বাভাবিক কণ্ঠ)</option>
+          <option value="cute">Cute / Chipmunk (মিষ্টি কিউট ভয়েস)</option>
+          <option value="deep">Deep / Romantic (গভীর রোমান্টিক কণ্ঠ)</option>
+          <option value="robot">Robot / Retro (রোবট ইফেক্ট)</option>
+          <option value="echo">Studio Echo (স্টুডিও ইকো ইফেক্ট)</option>
+        </select>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px;">
+        <span id="voice-status-text" style="font-size:11px; color:#e6becb;">কোনো ভয়েস যুক্ত করা হয়নি</span>
+        <div style="display:flex; gap:6px;">
+          <button id="btn-test-voice" type="button" class="preset-chip hidden" onclick="playProcessedVoice()">&#9654; Test</button>
+          <button id="btn-clear-voice" type="button" class="preset-chip hidden" onclick="clearSavedVoice()">&#10005;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BACKGROUND SONG + VOLUME CONTROL -->
+    <section class="section-card">
+      <h2 id="txt-sec6-title" class="section-heading">৬. ব্যাকগ্রাউন্ড গান ও ভলিউম (Background Song)</h2>
+      <div class="field-wrap">
+        <label id="txt-lbl-bg-preset" class="field-label">রেডিমেড মিউজিক বাছুন অথবা নিজের পছন্দের গান আপলোড করুন</label>
+        <select id="sel-bg-music" class="select-box" onchange="handleBgMusicChoice()">
+          <option value="musicbox">Sweet Birthday Music Box (Built-in)</option>
+          <option value="piano">Soft Romantic Piano Wish (Built-in)</option>
+          <option value="chimes">Magical Celebration Chimes (Built-in)</option>
+          <option value="custom">নিজের পছন্দের গান আপলোড করুন (MP3/Audio)</option>
+        </select>
+      </div>
+
+      <div id="custom-song-upload-wrap" class="field-wrap hidden">
+        <label class="btn-outline" style="width:100%; cursor:pointer;">
+          <span>&#127926;</span>
+          <span id="custom-song-name">ফোন থেকে পছন্দের গান বাছুন (MP3/M4A)</span>
+          <input type="file" accept="audio/*" class="hidden" onchange="handleCustomSongUpload(event)" />
+        </label>
+      </div>
+
+      <div class="volume-row">
+        <span style="font-size:15px;">&#128266;</span>
+        <span id="txt-lbl-vol" style="font-size:11px; color:#e6becb; white-space:nowrap;">ভলিউম:</span>
+        <input id="inp-bg-volume" type="range" min="0" max="100" value="65" oninput="updateBgVolume(this.value)" />
+        <span id="bg-vol-percent" style="font-size:12px; font-weight:800; color:#ffe699; width:36px; text-align:right;">65%</span>
+        <button id="btn-test-bgm" type="button" class="preset-chip" onclick="toggleTestBgMusic()">&#9654; Test</button>
+      </div>
+    </section>
+
+    <!-- 7. SECRET PIN -->
+    <section class="section-card">
+      <h2 id="txt-sec7-title" class="section-heading">৭. পিন (PIN)</h2>
+      <label id="txt-lbl-pin" class="field-label">কার্ড খোলার গোপন পিন (কমপক্ষে ৪ অক্ষর)</label>
+      <input id="inp-pin" type="text" maxlength="10" class="input-box" value="1234" placeholder="1234" oninput="scheduleAutoSave()" />
+    </section>
+
+    <!-- PRIMARY ACTION BUTTONS -->
+    <div class="main-cta-row">
+      <button id="btn-create-card" type="button" class="btn-gold" onclick="handleCreateCardClick()">কার্ড তৈরি করুন</button>
+      <button id="btn-preview-card" type="button" class="btn-velvet" onclick="openCardExperience(true)">প্রিভিউ দেখুন</button>
+    </div>
+
+    <!-- PAYMENT & ORDER SECTION -->
+    <div id="payment-section" class="payment-box hidden">
+      <h3 style="font-size:21px; font-weight:900; color:#fff;">Your card is ready &#9825;</h3>
+      <p id="txt-card-ready-sub" style="font-size:13px; color:#ffe699; margin-bottom:10px;">আপনার কার্ড তৈরি হয়েছে</p>
+
+      <div style="font-size:12px; color:#e6becb; margin-bottom:6px;">Choose country / দেশ বেছে নিন:</div>
+      <div class="country-grid">
+        <button id="cnt-in" type="button" class="method-btn active" onclick="selectCountry('IN')">India (₹)</button>
+        <button id="cnt-bd" type="button" class="method-btn" onclick="selectCountry('BD')">Bangladesh / Other</button>
+      </div>
+
+      <!-- India UPI Methods -->
+      <div id="india-pay-area">
+        <div style="font-size:12px; color:#e6becb; margin:8px 0 4px;">Choose how you will pay / কিসে পেমেন্ট করবেন?</div>
+        <div class="upi-methods">
+          <button type="button" class="method-btn active" onclick="selectPayApp(this, 'PhonePe')">PhonePe</button>
+          <button type="button" class="method-btn" onclick="selectPayApp(this, 'Google Pay')">Google Pay</button>
+          <button type="button" class="method-btn" onclick="selectPayApp(this, 'Paytm')">Paytm</button>
+          <button type="button" class="method-btn" onclick="selectPayApp(this, 'BHIM UPI')">BHIM UPI</button>
+        </div>
+
+        <div style="margin:12px 0; padding:12px; background:rgba(25,4,12,0.75); border-radius:14px; border:1px solid rgba(248,212,124,0.28);">
+          <div id="selected-app-label" style="font-size:13px; font-weight:800; color:#ffe699;">PhonePe</div>
+          <div style="font-size:14px; margin:4px 0;">To get this card you need to pay <strong id="pay-amount-en" style="color:#ffe699;">₹250</strong>.</div>
+          <div style="font-size:12px; color:#e6becb;">কার্ড নিতে হলে <strong id="pay-amount-bn" style="color:#ffe699;">২৫০ রুপি</strong> দিতে হবে।</div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+            <button type="button" class="btn-gold" onclick="revealScannerAndUpi()">টাকা দিব<br><span style="font-size:11px; font-weight:700;">I will pay</span></button>
+            <button type="button" class="btn-velvet" onclick="showFreeNotAllowed()">ফ্রিতে নিতে চাই<br><span style="font-size:11px; font-weight:700;">I want it free</span></button>
+          </div>
+
+          <div id="free-denied-msg" class="free-warning hidden">
+            Sorry! ফ্রিতে দেওয়া হয় না।<br><span style="font-size:11px; font-weight:600;">Cards are not given for free.</span>
+          </div>
+
+          <div id="qr-scanner-reveal" class="hidden" style="margin-top:14px; border-top:1px solid rgba(255,255,255,0.15); padding-top:12px;">
+            <div style="font-size:12px; color:#a7f3d0; font-weight:700;">Scan QR or Pay via UPI ID:</div>
+            <div class="qr-card">
+              <div id="qr-display-container"></div>
+              <div style="font-size:11px; font-weight:800; margin-top:6px;">SCAN &amp; PAY <span id="qr-price-tag">₹250</span></div>
+            </div>
+
+            <div class="copy-upi-bar">
+              <div style="text-align:left;">
+                <div style="font-size:10px; color:#e6becb;">Personal UPI ID</div>
+                <div id="display-upi-text" style="font-size:14px; font-weight:800; color:#ffe699; font-family:monospace;">krishna@upi</div>
+              </div>
+              <button type="button" class="preset-chip" onclick="copyUpiId()">Copy UPI</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bangladesh / International Area -->
+      <div id="bd-pay-area" class="hidden" style="margin:12px 0; padding:12px; background:rgba(25,4,12,0.75); border-radius:14px;">
+        <p style="font-size:13px; color:#ffe699; font-weight:700;">আন্তর্জাতিক বা অন্য দেশ থেকে পেমেন্ট করতে নিচের WhatsApp বাটনে যোগাযোগ করুন।</p>
+      </div>
+
+      <p style="font-size:12px; color:#e6becb; margin-top:8px;">Send your Order ID and PIN to us on WhatsApp.<br>হোয়াটসঅ্যাপে আপনার অর্ডার আইডি ও পিন পাঠান।</p>
+
+      <button type="button" class="btn-gold" style="width:100%; margin:10px 0;" onclick="sendOrderToWhatsApp()">
+        WhatsApp · হোয়াটসঅ্যাপ
+      </button>
+
+      <div style="font-size:14px; font-weight:800; color:#ffe699;">Order ID: <span id="order-id-val">227382854</span></div>
+    </div>
+
+    <footer class="site-footer">
+      <span id="footer-brand-text">Made by Krishna &amp; Soumyadip</span> &bull;
+      <span style="cursor:pointer;" onclick="openAdminModal()">&#128274;</span>
+    </footer>
+  </div>
+
+  <!-- ================= FULLSCREEN INTERACTIVE BIRTHDAY CARD ================= -->
+  <div id="card-overlay" class="card-experience-overlay">
+    <canvas id="confetti-canvas"></canvas>
+    <div id="preview-watermark" class="watermark-mesh-layer"></div>
+    <canvas id="watermark-dynamic-canvas"></canvas>
+
+    <div class="exp-top-bar">
+      <button type="button" class="close-preview-pill" onclick="closeCardExperience()">Close preview</button>
+      <button id="exp-music-toggle" type="button" class="exp-audio-pill" onclick="toggleExperienceMusic()">Music On</button>
+    </div>
+
+    <div class="exp-stage-center">
+      <!-- STAGE 1: GIFT BOX WITH PULSING AURA -->
+      <div id="exp-stage-1">
+        <div id="exp-for-name" style="font-size:15px; font-style:italic; color:#ffd1dc; margin-bottom:10px;">For Soumyadip &#9825;</div>
+        <div class="gift-stage-wrapper">
+          <div class="gift-aura-ring"></div>
+          <button type="button" class="gift-tap-area" onclick="goExpStage(2)">
+            <svg width="160" height="160" viewBox="0 0 160 160" fill="none">
+              <defs>
+                <linearGradient id="boxGrad" x1="28" y1="64" x2="132" y2="142" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#ffe5ec"/>
+                </linearGradient>
+                <linearGradient id="ribbonGrad" x1="72" y1="44" x2="88" y2="142" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ff4d6d"/>
+                  <stop offset="100%" stop-color="#c9184a"/>
+                </linearGradient>
+              </defs>
+              <rect x="28" y="64" width="104" height="78" rx="14" fill="url(#boxGrad)"/>
+              <rect x="72" y="64" width="16" height="78" fill="url(#ribbonGrad)"/>
+              <rect x="20" y="44" width="120" height="24" rx="8" fill="#fff5f7"/>
+              <rect x="72" y="44" width="16" height="24" fill="url(#ribbonGrad)"/>
+              <path d="M80 44C62 20 34 26 46 44H80Z" fill="#ff4d6d"/>
+              <path d="M80 44C98 20 126 26 114 44H80Z" fill="#c9184a"/>
+            </svg>
+          </button>
+        </div>
+        <h2 style="font-size:26px; font-weight:900; color:#fff;">A little surprise for you</h2>
+        <p style="font-size:14px; color:#ffd1dc; margin-top:4px;">psst... tap the gift &#10024;</p>
+      </div>
+
+      <!-- STAGE 2: HAPPY BIRTHDAY -->
+      <div id="exp-stage-2" class="hidden" onclick="goExpStage(3)" style="cursor:pointer;">
+        <p style="font-size:15px; font-style:italic; color:#ffd1dc; margin-bottom:8px;">make a wish...</p>
+        <h1 style="font-size:52px; line-height:1.05; font-weight:900; color:#fff; text-shadow:0 6px 24px rgba(0,0,0,0.4);">Happy<br>Birthday</h1>
+        <p style="font-size:15px; color:#ffd1dc; margin-top:12px;">to someone worth celebrating</p>
+        <p style="font-size:12px; color:#ffe699; margin-top:26px;">(Tap anywhere to continue)</p>
+      </div>
+
+      <!-- STAGE 3: EXACT VIDEO-STYLE ANIMATED HEART-LEAF LOVE TREE CANVAS -->
+      <div id="exp-stage-3" class="hidden" onclick="goExpStage(4)" style="cursor:pointer; width:100%;">
+        <canvas id="loveTreeCanvas"></canvas>
+        <p id="tree-sub-1" class="tree-text-reveal" style="font-size:15px; font-style:italic; color:#590d22; font-weight:600;">it's officially your day</p>
+        <h2 id="exp-tree-title" class="tree-text-reveal" style="font-size:32px; font-weight:900; color:#d90429; margin:3px 0; text-shadow:0 2px 10px rgba(255,255,255,0.65);">Happy Birthday, Soumyadip</h2>
+        <p id="exp-tree-age" class="tree-text-reveal" style="font-size:14px; color:#800f2f; font-weight:700;">And just like that, you're turning 17 &#10024;</p>
+        <p id="tree-sub-2" class="tree-text-reveal" style="font-size:12px; color:#590d22; margin-top:14px; font-weight:600;">tap anywhere</p>
+      </div>
+
+      <!-- STAGE 4: PREMIUM 3D-STYLED BIRTHDAY CAKE & ANIMATED CANDLES -->
+      <div id="exp-stage-4" class="hidden">
+        <h2 style="font-size:26px; font-weight:900; color:#fff;">First things first</h2>
+        <p id="exp-cake-sub" style="font-size:14px; font-style:italic; color:#ffd1dc; margin-bottom:12px;">Pop candles on top</p>
+
+        <div id="cake-aura-wrapper" class="cake-aura-glow">
+          <svg id="exp-cake-svg" width="248" height="210" viewBox="0 0 248 210" fill="none" style="display:block;">
+            <defs>
+              <linearGradient id="plateGrad" x1="20" y1="184" x2="228" y2="196" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f9d976"/>
+                <stop offset="50%" stop-color="#fff3b0"/>
+                <stop offset="100%" stop-color="#e09f3e"/>
+              </linearGradient>
+              <linearGradient id="spongeGrad" x1="42" y1="112" x2="206" y2="184" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7f4f24"/>
+                <stop offset="50%" stop-color="#582f0e"/>
+                <stop offset="100%" stop-color="#3d1e08"/>
+              </linearGradient>
+              <linearGradient id="icingGrad" x1="42" y1="98" x2="206" y2="132" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff0f3"/>
+                <stop offset="100%" stop-color="#ffccd5"/>
+              </linearGradient>
+            </defs>
+            <!-- Golden Cake Stand Plate -->
+            <ellipse cx="124" cy="189" rx="104" ry="13" fill="url(#plateGrad)"/>
+            <ellipse cx="124" cy="186" rx="94" ry="9" fill="#ffffff" opacity="0.45"/>
+            <!-- Rich Chocolate Tier -->
+            <rect x="42" y="112" width="164" height="72" rx="16" fill="url(#spongeGrad)"/>
+            <!-- Berry Cream Filling Layer -->
+            <rect x="42" y="144" width="164" height="10" fill="#ff8fa3"/>
+            <rect x="42" y="147" width="164" height="4" fill="#fff0f3"/>
+            <!-- Glossy Drip Frosting -->
+            <path d="M42 118C42 106 51 98 62 98H186C197 98 206 106 206 118V129C199 135 192 123 185 129C178 135 172 143 164 133C156 123 148 136 140 130C132 124 125 138 117 129C109 120 101 135 93 128C85 121 77 135 69 128C61 121 53 133 42 126V118Z" fill="url(#icingGrad)"/>
+            <!-- Colorful Sprinkles on Frosting -->
+            <rect x="64" y="106" width="7" height="2.6" rx="1.3" transform="rotate(-18 64 106)" fill="#ff4d6d"/>
+            <rect x="88" y="111" width="7" height="2.6" rx="1.3" transform="rotate(22 88 111)" fill="#ffb703"/>
+            <rect x="114" y="105" width="7" height="2.6" rx="1.3" transform="rotate(-12 114 105)" fill="#00bbf9"/>
+            <rect x="142" y="110" width="7" height="2.6" rx="1.3" transform="rotate(28 142 110)" fill="#ff4d6d"/>
+            <rect x="168" y="106" width="7" height="2.6" rx="1.3" transform="rotate(-24 168 106)" fill="#9b5de5"/>
+            <rect x="184" y="114" width="6" height="2.5" rx="1.2" transform="rotate(15 184 114)" fill="#ffb703"/>
+            <!-- Dynamic Age-Matched Candles Container -->
+            <g id="exp-dynamic-candles"></g>
+          </svg>
+        </div>
+
+        <button id="btn-exp-candle-action" type="button" class="btn-gold" style="padding:13px 28px;" onclick="advanceCakeStep()">Pop candles on top</button>
+      </div>
+
+      <!-- STAGE 5: POP THE 5 BALLOONS + POST-BALLOON VOICE CARD -->
+      <div id="exp-stage-5" class="hidden" style="width:100%;">
+        <h2 style="font-size:25px; font-weight:900; color:#fff;">Pop the balloons</h2>
+        <p style="font-size:13px; font-style:italic; color:#ffd1dc; margin-bottom:10px;">Five little balloons, five big reasons you're loved &#10024;</p>
+
+        <div id="exp-balloons-row" class="balloons-grid"></div>
+        <div id="exp-reasons-list" style="display:flex; flex-direction:column; align-items:center;"></div>
+
+        <!-- Animated Voice Message Card Appearing After All 5 Balloons Pop -->
+        <div id="post-balloon-voice-card" class="post-balloon-voice-card hidden">
+          <div id="pb-voice-sender" style="font-size:12px; font-weight:800; color:#ffe699;">&#127897; Special Voice Note</div>
+          <div id="pb-voice-sub" style="font-size:11px; color:#e6becb; margin-top:2px;">Tap below to listen with voice changer effect</div>
+
+          <div id="pb-voice-wave" class="voice-wave-bars">
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+            <span class="voice-wave-bar"></span>
+          </div>
+
+          <button id="btn-pb-play-voice" type="button" class="btn-gold" style="padding:10px 22px; font-size:13px;" onclick="playPostBalloonVoice()">
+            &#9654; Play Voice Message
+          </button>
+        </div>
+
+        <button id="btn-exp-balloons-next" type="button" class="btn-gold hidden" style="margin-top:12px; padding:13px 30px;" onclick="goExpStage(6)">Keep going</button>
+      </div>
+
+      <!-- STAGE 6: PREVIEW END SCREEN OR UNLOCKED FULL CARD -->
+      <div id="exp-stage-6" class="hidden" style="width:100%; max-width:440px;">
+        <div id="exp-preview-end-box">
+          <h2 style="font-size:25px; font-weight:900; color:#fff; margin-bottom:8px;">Preview ends here &#10024;</h2>
+          <p style="font-size:13px; color:#ffd1dc; line-height:1.6; margin-bottom:16px;">
+            The memories gallery &amp; full letter open after payment.<br>
+            <strong style="color:#ffe699;">পেমেন্টের পর পুরো কার্ড পাবেন।</strong>
+          </p>
+          <button type="button" class="close-preview-pill" style="padding:12px 26px;" onclick="closeCardExperience()">Close preview</button>
+        </div>
+
+        <div id="exp-unlocked-full-box" class="hidden" style="text-align:left;">
+          <h3 style="text-align:center; font-size:22px; font-weight:900; color:#ffe699; margin-bottom:12px;">Sweet Memories &amp; Special Letter</h3>
+
+          <div id="exp-full-gallery" class="photo-grid" style="margin-bottom:14px;"></div>
+
+          <div id="exp-full-voice-box" class="section-card hidden" style="text-align:center; padding:12px;">
+            <div style="font-size:13px; font-weight:800; color:#ffe699; margin-bottom:8px;">Special Voice Message</div>
+            <button type="button" class="btn-gold" style="padding:10px 20px;" onclick="playProcessedVoice()">Play Voice Note</button>
+          </div>
+
+          <div class="section-card">
+            <div id="exp-full-dear" style="font-size:16px; font-weight:800; color:#ffe699; margin-bottom:8px;">Dear Soumyadip,</div>
+            <div id="exp-full-letter" style="font-size:13px; color:#fff6f8; white-space:pre-line; line-height:1.65; margin-bottom:10px;"></div>
+            <div id="exp-full-sign" style="font-size:13px; font-weight:800; color:#ffb3c6; text-align:right;">With my best friend, Krishna</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CONSTANTS, ADMIN CREDENTIALS & SAFE STORAGE WRAPPERS
+       ========================================================================= */
+    var ADMIN_PASSWORD = "Kr!$H\u00f1\u00e6@\u00b2\u2070\u2070\u2079";
+    var FORM_STORAGE_KEY = "bday_user_form_v6";
+    var ADMIN_STORAGE_KEY = "bday_admin_cfg_v6";
+    var SESSION_LOCK_KEY = "bday_session_lock_v6";
+    var IDB_NAME = "BirthdaySurpriseMediaDB_v6";
+    var IDB_STORE = "mediaBlobs";
+
+    var DEFAULT_ADMIN_CFG = {
+      upiId: "krishna@upi",
+      price: 250,
+      whatsapp: "+919876543210",
+      watermark: "Krishna+Soumyadip presentation",
+      footer: "Made by Krishna & Soumyadip",
+      qrImage: ""
+    };
+
+    var adminCfg = Object.assign({}, DEFAULT_ADMIN_CFG);
+    var isAdminLoggedIn = false;
+    var isCardUnlocked = false;
+    var currentLang = "mix";
+    var selectedPayMethod = "PhonePe";
+    var orderNumber = Math.floor(100000000 + Math.random() * 899999999);
+    var hasSavedSession = false;
+
+    function safeReadStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeWriteStorage(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function lockSessionStateBeforePermission(extraState) {
+      persistAllFormData();
+      try {
+        var lockData = Object.assign({
+          langChosen: true,
+          lang: currentLang,
+          ts: Date.now()
+        }, extraState || {});
+        safeWriteStorage(SESSION_LOCK_KEY, JSON.stringify(lockData));
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       2. INDEXEDDB PERSISTENCE FOR HEAVY PHOTOS, VOICE NOTE & CUSTOM SONG
+       ========================================================================= */
+    function openMediaDB() {
+      return new Promise(function(resolve) {
+        try {
+          if (!window.indexedDB) {
+            resolve(null);
+            return;
+          }
+          var req = window.indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = function(e) {
+            var db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = function(e) { resolve(e.target.result); };
+          req.onerror = function() { resolve(null); };
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+
+    function saveMediaBlob(key, value) {
+      openMediaDB().then(function(db) {
+        if (!db) return;
+        try {
+          var tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(value, key);
+        } catch (e) {}
+      });
+    }
+
+    function loadMediaBlob(key) {
+      return new Promise(function(resolve) {
+        openMediaDB().then(function(db) {
+          if (!db) {
+            resolve(null);
+            return;
+          }
+          try {
+            var tx = db.transaction(IDB_STORE, "readonly");
+            var req = tx.objectStore(IDB_STORE).get(key);
+            req.onsuccess = function() { resolve(req.result || null); };
+            req.onerror = function() { resolve(null); };
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      });
+    }
+
+    function clearAllMediaBlobs() {
+      openMediaDB().then(function(db) {
+        if (!db) return;
+        try {
+          var tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).clear();
+        } catch (e) {}
+      });
+    }
+
+    /* =========================================================================
+       3. PERSISTENT AUTO-SAVE & RESTORE ENGINE
+       ========================================================================= */
+    var autoSaveTimer = null;
+
+    function scheduleAutoSave() {
+      var badge = document.getElementById("autosave-status");
+      if (badge) badge.textContent = "Saving...";
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(function() {
+        persistAllFormData();
+      }, 250);
+    }
+
+    function persistAllFormData() {
+      try {
+        var payload = {
+          lang: currentLang,
+          recipient: document.getElementById("inp-recipient").value,
+          sender: document.getElementById("inp-sender").value,
+          age: document.getElementById("inp-age").value,
+          reasons: [
+            document.getElementById("inp-reason-1").value,
+            document.getElementById("inp-reason-2").value,
+            document.getElementById("inp-reason-3").value,
+            document.getElementById("inp-reason-4").value,
+            document.getElementById("inp-reason-5").value
+          ],
+          captions: PHOTO_SLOTS.map(function(s) { return s.caption; }),
+          letter: document.getElementById("inp-letter").value,
+          signoff: document.getElementById("inp-signoff").value,
+          voiceEffect: document.getElementById("sel-voice-effect").value,
+          bgMusicChoice: document.getElementById("sel-bg-music").value,
+          bgVolume: document.getElementById("inp-bg-volume").value,
+          customSongLabel: savedCustomSongName,
+          pin: document.getElementById("inp-pin").value,
+          orderNumber: orderNumber
+        };
+        safeWriteStorage(FORM_STORAGE_KEY, JSON.stringify(payload));
+        var badge = document.getElementById("autosave-status");
+        if (badge) badge.textContent = "\u2713 Auto-saved";
+      } catch (e) {}
+    }
+
+    function restoreSavedFormData() {
+      var raw = safeReadStorage(FORM_STORAGE_KEY);
+      if (raw) {
+        try {
+          var data = JSON.parse(raw);
+          hasSavedSession = true;
+          if (data.lang) {
+            currentLang = data.lang;
+            applyLanguageLabelsOnly(currentLang);
+          }
+          if (typeof data.recipient === "string") document.getElementById("inp-recipient").value = data.recipient;
+          if (typeof data.sender === "string") document.getElementById("inp-sender").value = data.sender;
+          if (typeof data.age === "string") document.getElementById("inp-age").value = data.age;
+          if (Array.isArray(data.reasons)) {
+            for (var i = 0; i < 5; i++) {
+              if (typeof data.reasons[i] === "string") {
+                document.getElementById("inp-reason-" + (i + 1)).value = data.reasons[i];
+              }
+            }
+          }
+          if (Array.isArray(data.captions)) {
+            for (var c = 0; c < 6; c++) {
+              if (typeof data.captions[c] === "string") {
+                PHOTO_SLOTS[c].caption = data.captions[c];
+              }
+            }
+          }
+          if (typeof data.letter === "string") document.getElementById("inp-letter").value = data.letter;
+          if (typeof data.signoff === "string") document.getElementById("inp-signoff").value = data.signoff;
+          if (data.voiceEffect) document.getElementById("sel-voice-effect").value = data.voiceEffect;
+          if (data.bgMusicChoice) {
+            document.getElementById("sel-bg-music").value = data.bgMusicChoice;
+            document.getElementById("custom-song-upload-wrap").classList.toggle("hidden", data.bgMusicChoice !== "custom");
+          }
+          if (data.bgVolume) {
+            document.getElementById("inp-bg-volume").value = data.bgVolume;
+            updateBgVolume(data.bgVolume, true);
+          }
+          if (data.customSongLabel) {
+            savedCustomSongName = data.customSongLabel;
+            document.getElementById("custom-song-name").textContent = savedCustomSongName;
+          }
+          if (typeof data.pin === "string") document.getElementById("inp-pin").value = data.pin;
+          if (data.orderNumber) orderNumber = data.orderNumber;
+        } catch (e) {}
+      }
+
+      if (safeReadStorage(SESSION_LOCK_KEY)) {
+        hasSavedSession = true;
+      }
+
+      loadMediaBlob("savedPhotos").then(function(imgs) {
+        if (Array.isArray(imgs)) {
+          for (var i = 0; i < 6; i++) {
+            if (imgs[i]) PHOTO_SLOTS[i].img = imgs[i];
+          }
+          renderPhotoGrid();
+        }
+      });
+
+      loadMediaBlob("savedVoiceBlob").then(function(blob) {
+        if (blob) {
+          decodeVoiceBlob(blob, "\u09B8\u09C7\u09AD \u0995\u09B0\u09BE \u09AD\u09DF\u09C7\u09B8 \u09B2\u09CB\u09A1 \u09B9\u09DF\u09C7\u099B\u09C7 \u2705", true);
+        }
+      });
+
+      loadMediaBlob("savedCustomSongBlob").then(function(songBlob) {
+        if (songBlob) {
+          try {
+            bgAudioElement.src = URL.createObjectURL(songBlob);
+            bgAudioElement.volume = bgVolume;
+          } catch (e) {}
+        }
+      });
+
+      loadMediaBlob("savedAdminQr").then(function(qrDataUrl) {
+        if (qrDataUrl) {
+          adminCfg.qrImage = qrDataUrl;
+          renderPersonalQrCode();
+        }
+      });
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-modal").classList.add("open");
+    }
+
+    function closeResetModal() {
+      document.getElementById("reset-modal").classList.remove("open");
+    }
+
+    function confirmResetAllData() {
+      try {
+        window.localStorage.removeItem(FORM_STORAGE_KEY);
+        window.localStorage.removeItem(SESSION_LOCK_KEY);
+      } catch (e) {}
+      clearAllMediaBlobs();
+      closeResetModal();
+      window.location.reload();
+    }
+
+    /* =========================================================================
+       4. MULTI-LANGUAGE DICTIONARY (BENGALI, ENGLISH, MIX)
+       ========================================================================= */
+    var LANG_DATA = {
+      mix: {
+        badge: "\u09AC\u09BE\u0982\u09B2\u09BE + English",
+        heroSub: "\u09AC\u09A8\u09CD\u09A7\u09C1\u09B0 \u099C\u09A8\u09CD\u09AF \u098F\u0995\u099F\u09BE \u09B8\u09C1\u09A8\u09CD\u09A6\u09B0 \u09B8\u09BE\u09B0\u09AA\u09CD\u09B0\u09BE\u0987\u099C \u0995\u09BE\u09B0\u09CD\u09A1 \u09AC\u09BE\u09A8\u09BE\u09A8\u0964 \u0986\u09AA\u09A8\u09BE\u09B0 \u09B8\u09AC \u09B2\u09C7\u0996\u09BE \u0993 \u099B\u09AC\u09BF \u0985\u099F\u09CB-\u09B8\u09C7\u09AD \u09A5\u09BE\u0995\u09AC\u09C7\u0964",
+        sec1: "\u09E7. \u0995\u09BE\u09B0 \u0995\u09BE\u09B0\u09CD\u09A1?",
+        lblRec: "\u09AF\u09BE\u09B0 \u099C\u09A8\u09CD\u09AE\u09A6\u09BF\u09A8 (\u09A4\u09BE\u09B0 \u09A8\u09BE\u09AE)",
+        lblSen: "\u0986\u09AA\u09A8\u09BE\u09B0 \u09A8\u09BE\u09AE (\u0995\u09C7 \u09AA\u09BE\u09A0\u09BE\u099A\u09CD\u099B\u09C7)",
+        lblAge: "\u09AC\u09DF\u09B8 (\u09A8\u09BE \u09B2\u09BF\u0996\u09B2\u09C7\u0993 \u099A\u09B2\u09AC\u09C7)",
+        sec2: "\u09E8. \u09EB\u099F\u09BF \u0995\u09BE\u09B0\u09A3: \u0995\u09C7\u09A8 \u09B8\u09C7 \u09B8\u09CD\u09AA\u09C7\u09B6\u09BE\u09B2",
+        reasonPrefix: "\u0995\u09BE\u09B0\u09A3",
+        sec3: "\u09E9. \u09B8\u09CD\u09AE\u09C3\u09A4\u09BF\u09B0 \u099B\u09AC\u09BF (\u09B8\u09B0\u09CD\u09AC\u09CB\u099A\u09CD\u099A \u09EC\u099F\u09BE)",
+        sec4: "\u09EA. \u099A\u09BF\u09A0\u09BF",
+        pFriend: "\u09AC\u09A8\u09CD\u09A7\u09C1\u09B0 \u099C\u09A8\u09CD\u09AF",
+        pPartner: "\u09AA\u09CD\u09B0\u09BF\u09DF\u099C\u09A8\u09C7\u09B0 \u099C\u09A8\u09CD\u09AF",
+        pFamily: "\u09AA\u09B0\u09BF\u09AC\u09BE\u09B0\u09C7\u09B0 \u099C\u09A8\u09CD\u09AF",
+        lblLetterNote: '\u099A\u09BF\u09A0\u09BF\u09B0 \u09B2\u09C7\u0996\u09BE (\u0989\u09AA\u09B0\u09C7\u09B0 \u09A6\u09BF\u0995\u09C7 \u09A5\u09C7\u0995\u09C7 "Dear \u09A8\u09BE\u09AE" \u09AC\u09B8\u09AC\u09C7\u0964 \u09A8\u09BF\u099A\u09C7\u09B0 \u09B2\u09C7\u0996\u09BE \u09AC\u09A6\u09B2\u09BE\u09A4\u09C7 \u09AA\u09BE\u09B0\u09AC\u09C7\u09A8)',
+        lblSign: '\u09B6\u09C7\u09B7\u09C7 \u09B8\u09BE\u0987\u09A8-\u0985\u09AB (\u09A8\u09BE \u09B2\u09BF\u0996\u09B2\u09C7 "With love, \u0986\u09AA\u09A8\u09BE\u09B0 \u09A8\u09BE\u09AE" \u09B9\u09AC\u09C7)',
+        sec5: "\u09EB. \u09AD\u09DF\u09C7\u09B8 \u09AE\u09C7\u09B8\u09C7\u099C + Voice Changer (\u0987\u099A\u09CD\u099B\u09BE \u09B9\u09B2\u09C7)",
+        btnRec: "\u09B0\u09C7\u0995\u09B0\u09CD\u09A1 \u0995\u09B0\u09C1\u09A8",
+        btnFile: "\u09AB\u09BE\u0987\u09B2 \u09AC\u09BE\u099B\u09C1\u09A8",
+        lblVChanger: "\u09AD\u09DF\u09C7\u09B8 \u099A\u09C7\u099E\u09CD\u099C\u09BE\u09B0 \u0987\u09AB\u09C7\u0995\u09CD\u099F (Voice Changer Effect)",
+        sec6: "\u09EC. \u09AC\u09CD\u09AF\u09BE\u0995\u0997\u09CD\u09B0\u09BE\u0989\u09A8\u09CD\u09A1 \u0997\u09BE\u09A8 \u0993 \u09AD\u09B2\u09BF\u0989\u09AE (Background Song)",
+        lblBgPreset: "\u09B0\u09C7\u09A1\u09BF\u09AE\u09C7\u09A1 \u09AE\u09BF\u0989\u099C\u09BF\u0995 \u09AC\u09BE\u099B\u09C1\u09A8 \u0985\u09A5\u09AC\u09BE \u09A8\u09BF\u099C\u09C7\u09B0 \u09AA\u099B\u09A8\u09CD\u09A6\u09C7\u09B0 \u0997\u09BE\u09A8 \u0986\u09AA\u09B2\u09CB\u09A1 \u0995\u09B0\u09C1\u09A8",
+        lblVol: "\u09AD\u09B2\u09BF\u0989\u09AE:",
+        sec7: "\u09ED. \u09AA\u09BF\u09A8 (PIN)",
+        lblPin: "\u0995\u09BE\u09B0\u09CD\u09A1 \u0996\u09CB\u09B2\u09BE\u09B0 \u0997\u09CB\u09AA\u09A8 \u09AA\u09BF\u09A8 (\u0995\u09AE\u09AA\u0995\u09CD\u09B7\u09C7 \u09EA \u0985\u0995\u09CD\u09B7\u09B0)",
+        btnCreate: "\u0995\u09BE\u09B0\u09CD\u09A1 \u09A4\u09C8\u09B0\u09BF \u0995\u09B0\u09C1\u09A8",
+        btnPreview: "\u09AA\u09CD\u09B0\u09BF\u09AD\u09BF\u0989 \u09A6\u09C7\u0996\u09C1\u09A8",
+        cardReadySub: "\u0986\u09AA\u09A8\u09BE\u09B0 \u0995\u09BE\u09B0\u09CD\u09A1 \u09A4\u09C8\u09B0\u09BF \u09B9\u09DF\u09C7\u099B\u09C7"
+      },
+      bn: {
+        badge: "\u09B8\u09AE\u09CD\u09AA\u09C2\u09B0\u09CD\u09A3 \u09AC\u09BE\u0982\u09B2\u09BE",
+        heroSub: "\u09AA\u09CD\u09B0\u09BF\u09DF\u099C\u09A8\u09C7\u09B0 \u099C\u09A8\u09CD\u09AF \u098F\u0995\u099F\u09BF \u09B8\u09C1\u09A8\u09CD\u09A6\u09B0 \u099C\u09A8\u09CD\u09AE\u09A6\u09BF\u09A8\u09C7\u09B0 \u09B8\u09BE\u09B0\u09AA\u09CD\u09B0\u09BE\u0987\u099C \u0995\u09BE\u09B0\u09CD\u09A1 \u09A4\u09C8\u09B0\u09BF \u0995\u09B0\u09C1\u09A8\u0964 \u09A8\u09BF\u099A\u09C7\u09B0 \u09A4\u09A5\u09CD\u09AF\u0997\u09C1\u09B2\u09CB \u09AA\u09C2\u09B0\u09A3 \u0995\u09B0\u09C1\u09A8\u0964",
+        sec1: "\u09E7. \u0995\u09BE\u09B0 \u099C\u09A8\u09CD\u09AE\u09A6\u09BF\u09A8\u09C7\u09B0 \u0995\u09BE\u09B0\u09CD\u09A1?",
+        lblRec: "\u09AF\u09BE\u09B0 \u099C\u09A8\u09CD\u09AE\u09A6\u09BF\u09A8 (\u09A4\u09BE\u09B0 \u09A8\u09BE\u09AE)",
+        lblSen: "\u0986\u09AA\u09A8\u09BE\u09B0 \u09A8\u09BE\u09AE (\u0995\u09C7 \u09AA\u09BE\u09A0\u09BE\u099A\u09CD\u099B\u09C7)",
+        lblAge: "\u09AC\u09DF\u09B8 (\u09A8\u09BE \u09B2\u09BF\u0996\u09B2\u09C7\u0993 \u099A\u09B2\u09AC\u09C7)",
+        sec2: "\u09E8. \u09EB\u099F\u09BF \u0995\u09BE\u09B0\u09A3: \u0995\u09C7\u09A8 \u09B8\u09C7 \u098F\u09A4 \u09B8\u09CD\u09AA\u09C7\u09B6\u09BE\u09B2",
+        reasonPrefix: "\u0995\u09BE\u09B0\u09A3",
+        sec3: "\u09E9. \u09B8\u09CD\u09AE\u09C3\u09A4\u09BF\u09B0 \u099B\u09AC\u09BF (\u09B8\u09B0\u09CD\u09AC\u09CB\u099A\u09CD\u099A \u09EC\u099F\u09BE)",
+        sec4: "\u09EA. \u099C\u09A8\u09CD\u09AE\u09A6\u09BF\u09A8\u09C7\u09B0 \u09AC\u09BF\u09B6\u09C7\u09B7 \u099A\u09BF\u09A0\u09BF",
+        pFriend: "\u09AC\u09A8\u09CD\u09A7\u09C1\u09B0 \u099C\u09A8\u09CD\u09AF",
+        pPartner: "\u09AA\u09CD\u09B0\u09BF\u09DF\u099C\u09A8\u09C7\u09B0 \u099C\u09A8\u09CD\u09AF",
+        pFamily: "\u09AA\u09B0\u09BF\u09AC\u09BE\u09B0\u09C7\u09B0 \u099C\u09A8\u09CD\u09AF",
+        lblLetterNote: '\u099A\u09BF\u09A0\u09BF\u09B0 \u09AE\u09C2\u09B2 \u0985\u0982\u09B6 (\u0989\u09AA\u09B0\u09C7 "\u09AA\u09CD\u09B0\u09BF\u09DF \u09A8\u09BE\u09AE" \u09AF\u09C1\u0995\u09CD\u09A4 \u09B9\u09AC\u09C7)',
+        lblSign: '\u09B6\u09C7\u09B7\u09C7\u09B0 \u09B8\u09CD\u09AC\u09BE\u0995\u09CD\u09B7\u09B0 (\u09AF\u09C7\u09AE\u09A8: \u0987\u09A4\u09BF, \u09A4\u09CB\u09AE\u09BE\u09B0 \u09AA\u09CD\u09B0\u09BF\u09DF \u09AC\u09A8\u09CD\u09A7\u09C1)',
+        sec5: "\u09EB. \u09AD\u09DF\u09C7\u09B8 \u09AE\u09C7\u09B8\u09C7\u099C \u0993 \u09AD\u09DF\u09C7\u09B8 \u099A\u09C7\u099E\u09CD\u099C\u09BE\u09B0 (\u0990\u099A\u09CD\u099B\u09BF\u0995)",
+        btnRec: "\u09AD\u09DF\u09C7\u09B8 \u09B0\u09C7\u0995\u09B0\u09CD\u09A1",
+        btnFile: "\u0985\u09A1\u09BF\u0993 \u09AB\u09BE\u0987\u09B2",
+        lblVChanger: "\u09AD\u09DF\u09C7\u09B8 \u099A\u09C7\u099E\u09CD\u099C\u09BE\u09B0 \u0987\u09AB\u09C7\u0995\u09CD\u099F \u09AC\u09C7\u099B\u09C7 \u09A8\u09BF\u09A8",
+        sec6: "\u09EC. \u09AC\u09CD\u09AF\u09BE\u0995\u0997\u09CD\u09B0\u09BE\u0989\u09A8\u09CD\u09A1 \u0997\u09BE\u09A8 \u0993 \u09B8\u09BE\u0989\u09A8\u09CD\u09A1 \u0995\u09A8\u09CD\u099F\u09CD\u09B0\u09CB\u09B2",
+        lblBgPreset: "\u09AE\u09BF\u0989\u099C\u09BF\u0995 \u09AC\u09C7\u099B\u09C7 \u09A8\u09BF\u09A8 \u0985\u09A5\u09AC\u09BE \u09A8\u09BF\u099C\u09C7\u09B0 \u09AA\u099B\u09A8\u09CD\u09A6\u09C7\u09B0 \u0997\u09BE\u09A8 \u0986\u09AA\u09B2\u09CB\u09A1 \u0995\u09B0\u09C1\u09A8",
+        lblVol: "\u09AD\u09B2\u09BF\u0989\u09AE:",
+        sec7: "\u09ED. \u0997\u09CB\u09AA\u09A8 \u09AA\u09BF\u09A8 (PIN)",
+        lblPin: "\u0995\u09BE\u09B0\u09CD\u09A1 \u0996\u09CB\u09B2\u09BE\u09B0 \u0997\u09CB\u09AA\u09A8 \u09AA\u09BF\u09A8 (\u0995\u09AE\u09AA\u0995\u09CD\u09B7\u09C7 \u09EA \u09B8\u0982\u0996\u09CD\u09AF\u09BE)",
+        btnCreate: "\u0995\u09BE\u09B0\u09CD\u09A1 \u09A4\u09C8\u09B0\u09BF \u0995\u09B0\u09C1\u09A8",
+        btnPreview: "\u09AA\u09CD\u09B0\u09BF\u09AD\u09BF\u0989 \u09A6\u09C7\u0996\u09C1\u09A8",
+        cardReadySub: "\u0986\u09AA\u09A8\u09BE\u09B0 \u09A1\u09BF\u099C\u09BF\u099F\u09BE\u09B2 \u0995\u09BE\u09B0\u09CD\u09A1 \u09A4\u09C8\u09B0\u09BF \u09B9\u09DF\u09C7 \u0997\u09C7\u099B\u09C7"
+      },
+      en: {
+        badge: "Pure English",
+        heroSub: "Create a magical interactive Birthday Surprise card. All your inputs & photos auto-save automatically.",
+        sec1: "1. Whose Card?",
+        lblRec: "Birthday Person's Name",
+        lblSen: "Your Name (Sender)",
+        lblAge: "Age (Optional)",
+        sec2: "2. Five Reasons: Why They Are Special",
+        reasonPrefix: "Reason",
+        sec3: "3. Memory Photos (Max 6)",
+        sec4: "4. Birthday Letter",
+        pFriend: "For Best Friend",
+        pPartner: "For Beloved",
+        pFamily: "For Family",
+        lblLetterNote: 'Letter Message ("Dear Name" will appear automatically at the top)',
+        lblSign: 'Sign-off (Defaults to "With love, Your Name")',
+        sec5: "5. Voice Message + Voice Changer (Optional)",
+        btnRec: "Record Voice",
+        btnFile: "Choose File",
+        lblVChanger: "Select Voice Changer Effect",
+        sec6: "6. Background Song & Volume Control",
+        lblBgPreset: "Choose a built-in melody or upload your favorite song",
+        lblVol: "Volume:",
+        sec7: "7. Secret PIN",
+        lblPin: "Secret PIN to unlock card (at least 4 characters)",
+        btnCreate: "Create Card",
+        btnPreview: "Preview Card",
+        cardReadySub: "Your interactive birthday card is ready"
+      }
+    };
+
+    function openLangModal() {
+      document.getElementById("lang-modal").classList.add("open");
+    }
+
+    function applyLanguageLabelsOnly(lang) {
+      var t = LANG_DATA[lang] || LANG_DATA.mix;
+      document.getElementById("current-lang-badge").textContent = t.badge;
+      document.getElementById("txt-hero-sub").textContent = t.heroSub;
+      document.getElementById("txt-sec1-title").textContent = t.sec1;
+      document.getElementById("txt-lbl-recipient").textContent = t.lblRec;
+      document.getElementById("txt-lbl-sender").textContent = t.lblSen;
+      document.getElementById("txt-lbl-age").textContent = t.lblAge;
+      document.getElementById("txt-sec2-title").textContent = t.sec2;
+      var reasonLabels = document.querySelectorAll("[data-reason-lbl]");
+      for (var i = 0; i < reasonLabels.length; i++) {
+        reasonLabels[i].textContent = t.reasonPrefix + " " + reasonLabels[i].getAttribute("data-reason-lbl");
+      }
+      document.getElementById("txt-sec3-title").textContent = t.sec3;
+      document.getElementById("txt-sec4-title").textContent = t.sec4;
+      document.getElementById("preset-friend").textContent = t.pFriend;
+      document.getElementById("preset-partner").textContent = t.pPartner;
+      document.getElementById("preset-family").textContent = t.pFamily;
+      document.getElementById("txt-lbl-letter-note").textContent = t.lblLetterNote;
+      document.getElementById("txt-lbl-signoff").textContent = t.lblSign;
+      document.getElementById("txt-sec5-title").textContent = t.sec5;
+      document.getElementById("txt-btn-rec").textContent = t.btnRec;
+      document.getElementById("txt-btn-file").textContent = t.btnFile;
+      document.getElementById("txt-lbl-vchanger").textContent = t.lblVChanger;
+      document.getElementById("txt-sec6-title").textContent = t.sec6;
+      document.getElementById("txt-lbl-bg-preset").textContent = t.lblBgPreset;
+      document.getElementById("txt-lbl-vol").textContent = t.lblVol;
+      document.getElementById("txt-sec7-title").textContent = t.sec7;
+      document.getElementById("txt-lbl-pin").textContent = t.lblPin;
+      document.getElementById("btn-create-card").textContent = t.btnCreate;
+      document.getElementById("btn-preview-card").textContent = t.btnPreview;
+      document.getElementById("txt-card-ready-sub").textContent = t.cardReadySub;
+    }
+
+    function selectAppLanguage(lang) {
+      currentLang = lang;
+      applyLanguageLabelsOnly(lang);
+
+      if (lang === "bn") {
+        document.getElementById("inp-reason-1").value = "\u09A4\u09C1\u09AE\u09BF \u09B8\u09AC\u09B8\u09AE\u09DF \u0986\u09AE\u09BE\u09B0 \u09AE\u09C1\u0996\u09C7 \u09B9\u09BE\u09B8\u09BF \u09AB\u09CB\u099F\u09BE\u0993\u0964";
+        document.getElementById("inp-reason-2").value = "\u09A4\u09CB\u09AE\u09BE\u09B0 \u09AE\u09A8\u099F\u09BE \u09AD\u09C0\u09B7\u09A3 \u09B8\u09C1\u09A8\u09CD\u09A6\u09B0 \u098F\u09AC\u0982 \u09AA\u09AC\u09BF\u09A4\u09CD\u09B0\u0964";
+        document.getElementById("inp-reason-3").value = "\u09A4\u09CB\u09AE\u09BE\u09B0 \u09B8\u09BE\u09A5\u09C7 \u0995\u09BE\u099F\u09BE\u09A8\u09CB \u09AA\u09CD\u09B0\u09A4\u09BF\u099F\u09BF \u09AE\u09C1\u09B9\u09C2\u09B0\u09CD\u09A4 \u09B8\u09CD\u09AE\u09B0\u09A3\u09C0\u09DF\u0964";
+        document.getElementById("inp-reason-4").value = "\u09A4\u09C1\u09AE\u09BF \u09B8\u09AC\u09B8\u09AE\u09DF \u0986\u09AE\u09BE\u0995\u09C7 \u09A8\u09BE \u09AC\u09B2\u09B2\u09C7\u0993 \u09AC\u09C1\u099D\u09C7 \u09A8\u09BE\u0993\u0964";
+        document.getElementById("inp-reason-5").value = "\u09A4\u09C1\u09AE\u09BF \u0986\u09AE\u09BE\u09B0 \u099C\u09C0\u09AC\u09A8\u09C7 \u0985\u09AB\u09C1\u09B0\u09A8\u09CD\u09A4 \u0986\u09A8\u09A8\u09CD\u09A6 \u09A8\u09BF\u09DF\u09C7 \u0986\u09B8\u09CB\u0964";
+        document.getElementById("inp-signoff").value = "\u0987\u09A4\u09BF, \u09A4\u09CB\u09AE\u09BE\u09B0 \u09AA\u09CD\u09B0\u09BF\u09DF \u09AC\u09A8\u09CD\u09A7\u09C1";
+        applyLetterPreset("friend", false);
+      } else {
+        document.getElementById("inp-reason-1").value = "You always make me smile.";
+        document.getElementById("inp-reason-2").value = "You have a beautiful heart.";
+        document.getElementById("inp-reason-3").value = "You make every moment memorable.";
+        document.getElementById("inp-reason-4").value = "You always understand me.";
+        document.getElementById("inp-reason-5").value = "You bring happiness into my life.";
+        document.getElementById("inp-signoff").value = "With my best friend";
+        applyLetterPreset("friend", false);
+      }
+
+      document.getElementById("lang-modal").classList.remove("open");
+      lockSessionStateBeforePermission({ lang: lang, langChosen: true });
+    }
+
+    /* =========================================================================
+       5. PHOTO SLOTS WITH CANVAS COMPRESSION + PERSISTENT INDEXEDDB STORAGE
+       ========================================================================= */
+    var PHOTO_SLOTS = [
+      { caption: "Happiness Together", img: "" },
+      { caption: "Unforgettable Moments", img: "" },
+      { caption: "Beautiful Memories", img: "" },
+      { caption: "Forever Special", img: "" },
+      { caption: "Pure Friendship", img: "" },
+      { caption: "My Favourite Memory", img: "" }
+    ];
+
+    function renderPhotoGrid() {
+      var grid = document.getElementById("photo-slots-grid");
+      grid.innerHTML = "";
+      PHOTO_SLOTS.forEach(function(slot, idx) {
+        var card = document.createElement("div");
+        card.className = "photo-item";
+        var delBtnHtml = slot.img
+          ? '<button type="button" class="photo-del-btn" onclick="removePhotoSlot(' + idx + ')">&#10005;</button>'
+          : "";
+        var innerDropHtml = slot.img
+          ? '<img src="' + slot.img + '" alt="Memory ' + (idx + 1) + '" />'
+          : '<span class="photo-plus">+</span>';
+
+        card.innerHTML =
+          delBtnHtml +
+          '<label class="photo-drop">' +
+          innerDropHtml +
+          '<input type="file" accept="image/*" class="hidden" onchange="compressAndStorePhoto(event, ' + idx + ')" />' +
+          '</label>' +
+          '<input type="text" class="photo-caption-input" value="' + escapeHtml(slot.caption) + '" oninput="PHOTO_SLOTS[' + idx + '].caption = this.value; scheduleAutoSave();" />';
+        grid.appendChild(card);
+      });
+    }
+
+    function removePhotoSlot(idx) {
+      PHOTO_SLOTS[idx].img = "";
+      renderPhotoGrid();
+      saveMediaBlob("savedPhotos", PHOTO_SLOTS.map(function(s) { return s.img; }));
+      scheduleAutoSave();
+    }
+
+    function compressAndStorePhoto(event, idx) {
+      var file = event.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+          var canvas = document.createElement("canvas");
+          var maxDim = 560;
+          var w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          PHOTO_SLOTS[idx].img = canvas.toDataURL("image/jpeg", 0.78);
+          renderPhotoGrid();
+          saveMediaBlob("savedPhotos", PHOTO_SLOTS.map(function(s) { return s.img; }));
+          scheduleAutoSave();
+          showToast("\u099B\u09AC\u09BF " + (idx + 1) + " \u09B8\u09C7\u09AD \u09B9\u09DF\u09C7\u099B\u09C7 \u2728");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* =========================================================================
+       6. LETTER PRESETS
+       ========================================================================= */
+    function applyLetterPreset(type, shouldSave) {
+      var chips = document.querySelectorAll(".preset-chip");
+      for (var i = 0; i < chips.length; i++) {
+        if (chips[i].id && chips[i].id.indexOf("preset-") === 0) {
+          chips[i].classList.remove("active");
+        }
+      }
+      var activeBtn = document.getElementById("preset-" + type);
+      if (activeBtn) activeBtn.classList.add("active");
+
+      var area = document.getElementById("inp-letter");
+      if (currentLang === "bn") {
+        if (type === "friend") {
+          area.value = "\u0986\u099C\u0995\u09C7\u09B0 \u09A6\u09BF\u09A8\u099F\u09BE \u0986\u09AE\u09BE\u09B0 \u0995\u09BE\u099B\u09C7 \u09AD\u09C0\u09B7\u09A3 \u09B8\u09CD\u09AA\u09C7\u09B6\u09BE\u09B2, \u0995\u09BE\u09B0\u09A3 \u0986\u099C \u09A4\u09CB\u09AE\u09BE\u09B0 \u099C\u09A8\u09CD\u09AE\u09A6\u09BF\u09A8\u0964\n\u09A4\u09CB\u09AE\u09BE\u09B0 \u09AA\u09CD\u09B0\u09A4\u09BF\u099F\u09BF \u09B9\u09BE\u09B8\u09BF, \u0986\u09AE\u09BE\u09A6\u09C7\u09B0 \u0995\u09BE\u099F\u09BE\u09A8\u09CB \u09AA\u09CD\u09B0\u09A4\u09BF\u099F\u09BF \u09AE\u09C1\u09B9\u09C2\u09B0\u09CD\u09A4 \u0986\u09AE\u09BE\u09B0 \u099C\u09C0\u09AC\u09A8\u09C7\u09B0 \u09B8\u09C7\u09B0\u09BE \u09B8\u09CD\u09AE\u09C3\u09A4\u09BF\u0964 \u0986\u0997\u09BE\u09AE\u09C0 \u09A6\u09BF\u09A8\u0997\u09C1\u09B2\u09CB \u09A4\u09CB\u09AE\u09BE\u09B0 \u0985\u09A8\u09C7\u0995 \u09B8\u09C1\u09A8\u09CD\u09A6\u09B0 \u0993 \u0986\u09A8\u09A8\u09CD\u09A6\u09C7 \u0995\u09BE\u099F\u09C1\u0995\u0964 \u09B6\u09C1\u09AD \u099C\u09A8\u09CD\u09AE\u09A6\u09BF\u09A8 \u09AA\u09CD\u09B0\u09BF\u09DF \u09AC\u09A8\u09CD\u09A7\u09C1!";
+        } else if (type === "partner") {
+          area.value = "\u09A4\u09C1\u09AE\u09BF \u0986\u09AE\u09BE\u09B0 \u099C\u09C0\u09AC\u09A8\u09C7 \u0986\u09B8\u09BE\u09B0 \u09AA\u09B0 \u09A5\u09C7\u0995\u09C7 \u09AA\u09CD\u09B0\u09A4\u09BF\u099F\u09BF \u09A6\u09BF\u09A8 \u0989\u09CE\u09B8\u09AC\u09C7\u09B0 \u09AE\u09A4\u09CB \u09B9\u09DF\u09C7 \u0989\u09A0\u09C7\u099B\u09C7\u0964\n\u09A4\u09CB\u09AE\u09BE\u09B0 \u09B9\u09BE\u09B8\u09BF\u099F\u09BE\u0987 \u0986\u09AE\u09BE\u09B0 \u09B8\u09AC\u099A\u09C7\u09DF\u09C7 \u09AC\u09DC \u09B6\u0995\u09CD\u09A4\u09BF\u0964 \u09B8\u09BE\u09B0\u09BE\u099C\u09C0\u09AC\u09A8 \u098F\u09AD\u09BE\u09AC\u09C7\u0987 \u09AA\u09BE\u09B6\u09C7 \u09A5\u09C7\u0995\u09CB\u0964 \u09B6\u09C1\u09AD \u099C\u09A8\u09CD\u09AE\u09A6\u09BF\u09A8 \u0986\u09AE\u09BE\u09B0 \u09AA\u09CD\u09B0\u09BF\u09DF\u099C\u09A8!";
+        } else {
+          area.value = "\u099C\u09A8\u09CD\u09AE\u09A6\u09BF\u09A8\u09C7\u09B0 \u0985\u09A8\u09C7\u0995 \u0985\u09A8\u09C7\u0995 \u09B6\u09C1\u09AD\u09C7\u099A\u09CD\u099B\u09BE \u0993 \u09AD\u09BE\u09B2\u09CB\u09AC\u09BE\u09B8\u09BE! \u0988\u09B6\u09CD\u09AC\u09B0\u09C7\u09B0 \u0995\u09BE\u099B\u09C7 \u09AA\u09CD\u09B0\u09BE\u09B0\u09CD\u09A5\u09A8\u09BE \u0995\u09B0\u09BF \u09A4\u09CB\u09AE\u09BE\u09B0 \u099C\u09C0\u09AC\u09A8 \u09B8\u09C1\u0996, \u09B6\u09BE\u09A8\u09CD\u09A4\u09BF \u0993 \u09B8\u09BE\u09AB\u09B2\u09CD\u09AF\u09C7 \u09AD\u09B0\u09C7 \u0989\u09A0\u09C1\u0995\u0964 \u09B8\u09AC\u09B8\u09AE\u09DF \u09B8\u09C1\u09B8\u09CD\u09A5 \u0993 \u09B9\u09BE\u09B8\u09BF\u0996\u09C1\u09B6\u09BF \u09A5\u09C7\u0995\u09CB!";
+        }
+      } else {
+        if (type === "friend") {
+          area.value = "Today is a very special day, because it is the day the world got you.\nThank you for every smile, every memory and every little moment we have shared. Life is so much brighter with you in it.\nI hope this year brings you endless happiness, good health and everything your heart wishes for. Never stop being the amazing person you are. Happy Birthday!";
+        } else if (type === "partner") {
+          area.value = "From the moment you came into my life, every single day has felt brighter and warmer.\nYou are my favorite person, my biggest smile, and my greatest blessing. Wishing you the happiest birthday my love!";
+        } else {
+          area.value = "Wishing you a wonderful birthday filled with love, laughter, and endless blessings.\nYou mean the world to our family and bring so much joy into our lives every day. Happy Birthday!";
+        }
+      }
+      if (shouldSave) scheduleAutoSave();
+    }
+
+    /* =========================================================================
+       7. SOUND EFFECTS & POLYPHONIC BIRTHDAY MELODY ENGINE
+       ========================================================================= */
+    var sharedAudioCtx = null;
+    function getAudioCtx() {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!sharedAudioCtx) {
+        try { sharedAudioCtx = new AudioCtx(); } catch (e) { return null; }
+      }
+      if (sharedAudioCtx.state === "suspended") {
+        sharedAudioCtx.resume().catch(function() {});
+      }
+      return sharedAudioCtx;
+    }
+
+    var bgAudioElement = new Audio();
+    bgAudioElement.loop = true;
+    var bgSynthTimer = null;
+    var isBgPlaying = false;
+    var bgVolume = 0.65;
+    var savedCustomSongName = "\u09AB\u09CB\u09A8 \u09A5\u09C7\u0995\u09C7 \u09AA\u099B\u09A8\u09CD\u09A6\u09C7\u09B0 \u0997\u09BE\u09A8 \u09AC\u09BE\u099B\u09C1\u09A8 (MP3/M4A)";
+
+    document.addEventListener("pointerdown", function(e) {
+      if (e.target && e.target.closest && e.target.closest("button, .preset-chip, .lang-option-btn, .photo-drop")) {
+        playUiTapSound();
+      }
+    }, { passive: true });
+
+    function playUiTapSound() {
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        var now = ctx.currentTime;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(780, now);
+        osc.frequency.exponentialRampToValueAtTime(1120, now + 0.045);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.055);
+      } catch (e) {}
+    }
+
+    function playGiftPopSound() {
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        var now = ctx.currentTime;
+        var notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+        notes.forEach(function(freq, idx) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+          gain.gain.setValueAtTime(0.14, now + idx * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.055);
+          osc.stop(now + idx * 0.055 + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function playTreeBloomSound() {
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        var now = ctx.currentTime;
+        var harp = [392.00, 493.88, 587.33, 783.99, 987.77, 1174.66];
+        harp.forEach(function(freq, idx) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.11, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.56);
+        });
+      } catch (e) {}
+    }
+
+    function playBlowOutSound() {
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        var now = ctx.currentTime;
+        var bufferSize = Math.floor(ctx.sampleRate * 0.45);
+        var noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        var data = noiseBuffer.getChannelData(0);
+        for (var i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        var noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        var filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(420, now);
+        filter.frequency.exponentialRampToValueAtTime(160, now + 0.42);
+
+        var gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+
+        [523.25, 659.25, 783.99, 1046.50].forEach(function(f, idx) {
+          playSynthNoteAt(f, now + 0.25 + idx * 0.07, 0.35, 0.13, "triangle");
+        });
+      } catch (e) {}
+    }
+
+    function playBalloonPopSound() {
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        var now = ctx.currentTime;
+        var bufferSize = Math.floor(ctx.sampleRate * 0.12);
+        var noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        var data = noiseBuffer.getChannelData(0);
+        for (var i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.022));
+        }
+        var noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        var filter = ctx.createBiquadFilter();
+        filter.type = "highpass";
+        filter.frequency.setValueAtTime(320, now);
+
+        var nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.55, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(ctx.destination);
+        noise.start(now);
+
+        var osc = ctx.createOscillator();
+        var oGain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(260, now);
+        osc.frequency.exponentialRampToValueAtTime(48, now + 0.09);
+        oGain.gain.setValueAtTime(0.45, now);
+        oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+        osc.connect(oGain);
+        oGain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } catch (e) {}
+    }
+
+    function updateBgVolume(val, skipSave) {
+      bgVolume = Math.max(0, Math.min(1, parseInt(val, 10) / 100));
+      document.getElementById("bg-vol-percent").textContent = val + "%";
+      if (bgAudioElement) bgAudioElement.volume = bgVolume;
+      if (!skipSave) scheduleAutoSave();
+    }
+
+    function handleBgMusicChoice() {
+      var choice = document.getElementById("sel-bg-music").value;
+      document.getElementById("custom-song-upload-wrap").classList.toggle("hidden", choice !== "custom");
+      scheduleAutoSave();
+      if (isBgPlaying) {
+        stopBgMusic();
+        startBgMusic();
+      }
+    }
+
+    function handleCustomSongUpload(event) {
+      var file = event.target.files[0];
+      if (!file) return;
+      savedCustomSongName = file.name;
+      document.getElementById("custom-song-name").textContent = savedCustomSongName;
+      bgAudioElement.src = URL.createObjectURL(file);
+      bgAudioElement.volume = bgVolume;
+      saveMediaBlob("savedCustomSongBlob", file);
+      scheduleAutoSave();
+      showToast("\u09AA\u099B\u09A8\u09CD\u09A6\u09C7\u09B0 \u0997\u09BE\u09A8 \u09B8\u09C7\u09AD \u09B9\u09DF\u09C7\u099B\u09C7!");
+    }
+
+    function startBgMusic() {
+      stopBgMusic();
+      isBgPlaying = true;
+      updateExpMusicBadge();
+      var choice = document.getElementById("sel-bg-music").value;
+
+      if (choice === "custom" && bgAudioElement.src) {
+        bgAudioElement.volume = bgVolume;
+        bgAudioElement.play().catch(function() {});
+        return;
+      }
+
+      var fullBirthdaySong = [
+        { n: 261.63, b: 130.81, d: 340 }, { n: 261.63, b: 0, d: 220 }, { n: 293.66, b: 196.00, d: 520 },
+        { n: 261.63, b: 130.81, d: 520 }, { n: 349.23, b: 174.61, d: 520 }, { n: 329.63, b: 130.81, d: 920 },
+        { n: 261.63, b: 130.81, d: 340 }, { n: 261.63, b: 0, d: 220 }, { n: 293.66, b: 196.00, d: 520 },
+        { n: 261.63, b: 130.81, d: 520 }, { n: 392.00, b: 196.00, d: 520 }, { n: 349.23, b: 174.61, d: 920 },
+        { n: 261.63, b: 130.81, d: 340 }, { n: 261.63, b: 0, d: 220 }, { n: 523.25, b: 261.63, d: 520 },
+        { n: 440.00, b: 220.00, d: 520 }, { n: 349.23, b: 174.61, d: 520 }, { n: 329.63, b: 164.81, d: 520 },
+        { n: 293.66, b: 146.83, d: 880 }, { n: 466.16, b: 233.08, d: 340 }, { n: 466.16, b: 0, d: 220 },
+        { n: 440.00, b: 220.00, d: 520 }, { n: 349.23, b: 174.61, d: 520 }, { n: 392.00, b: 196.00, d: 520 },
+        { n: 349.23, b: 174.61, d: 1050 }
+      ];
+
+      var pianoWish = [
+        { n: 329.63, b: 164.81, d: 460 }, { n: 392.00, b: 196.00, d: 460 }, { n: 493.88, b: 246.94, d: 460 },
+        { n: 523.25, b: 130.81, d: 780 }, { n: 493.88, b: 246.94, d: 460 }, { n: 392.00, b: 196.00, d: 460 },
+        { n: 349.23, b: 174.61, d: 650 }, { n: 440.00, b: 220.00, d: 460 }, { n: 523.25, b: 261.63, d: 780 }
+      ];
+
+      var seq = choice === "piano" ? pianoWish : fullBirthdaySong;
+      var wave = choice === "piano" ? "triangle" : "sine";
+      var step = 0;
+
+      function scheduleNext() {
+        if (!isBgPlaying) return;
+        var item = seq[step % seq.length];
+        var durSec = (item.d / 1000) * 1.15;
+        playSynthNote(item.n, durSec, bgVolume * 0.24, wave);
+        if (item.b > 0) {
+          playSynthNote(item.b, durSec * 1.2, bgVolume * 0.12, "sine");
+        }
+        step++;
+        bgSynthTimer = setTimeout(scheduleNext, item.d);
+      }
+      scheduleNext();
+    }
+
+    function stopBgMusic() {
+      isBgPlaying = false;
+      updateExpMusicBadge();
+      if (bgSynthTimer) {
+        clearTimeout(bgSynthTimer);
+        bgSynthTimer = null;
+      }
+      try {
+        bgAudioElement.pause();
+        bgAudioElement.currentTime = 0;
+      } catch (e) {}
+    }
+
+    function toggleTestBgMusic() {
+      var btn = document.getElementById("btn-test-bgm");
+      if (isBgPlaying) {
+        stopBgMusic();
+        btn.innerHTML = "&#9654; Test";
+      } else {
+        startBgMusic();
+        btn.innerHTML = "&#9632; Stop";
+      }
+    }
+
+    function toggleExperienceMusic() {
+      if (isBgPlaying) stopBgMusic();
+      else startBgMusic();
+    }
+
+    function updateExpMusicBadge() {
+      var pill = document.getElementById("exp-music-toggle");
+      if (pill) pill.textContent = isBgPlaying ? "Music On" : "Music Off";
+    }
+
+    function playSynthNote(freq, duration, gainVal, waveType) {
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+      playSynthNoteAt(freq, ctx.currentTime, duration, gainVal, waveType || "sine");
+    }
+
+    function playSynthNoteAt(freq, startTime, duration, gainVal, waveType) {
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = waveType || "sine";
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(Math.max(0.001, gainVal), startTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + duration);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       8. VOICE NOTE RECORDER + REAL-TIME VOICE CHANGER (CRASH-PROOF PERMISSION)
+       ========================================================================= */
+    var mediaRecorder = null;
+    var voiceChunks = [];
+    var rawVoiceBuffer = null;
+    var isRecordingNow = false;
+
+    function toggleVoiceRecording() {
+      var btn = document.getElementById("btn-record-voice");
+      var label = document.getElementById("txt-btn-rec");
+
+      if (isRecordingNow && mediaRecorder) {
+        try { mediaRecorder.stop(); } catch (e) {}
+        isRecordingNow = false;
+        btn.classList.remove("recording");
+        label.textContent = "\u09B0\u09C7\u0995\u09B0\u09CD\u09A1 \u0995\u09B0\u09C1\u09A8";
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("\u09AE\u09BE\u0987\u0995\u09CD\u09B0\u09CB\u09AB\u09CB\u09A8 \u09B8\u09BE\u09AA\u09CB\u09B0\u09CD\u099F \u0995\u09B0\u099B\u09C7 \u09A8\u09BE, '\u09AB\u09BE\u0987\u09B2 \u09AC\u09BE\u099B\u09C1\u09A8' \u09AC\u09CD\u09AF\u09AC\u09B9\u09BE\u09B0 \u0995\u09B0\u09C1\u09A8\u0964");
+        return;
+      }
+
+      lockSessionStateBeforePermission({ micRequested: true });
+
+      try {
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+          lockSessionStateBeforePermission({ micGranted: true });
+          voiceChunks = [];
+          try {
+            mediaRecorder = new MediaRecorder(stream);
+          } catch (recErr) {
+            stream.getTracks().forEach(function(t) { t.stop(); });
+            showToast("\u09B0\u09C7\u0995\u09B0\u09CD\u09A1\u09BE\u09B0 \u099A\u09BE\u09B2\u09C1 \u0995\u09B0\u09BE \u09AF\u09BE\u09DF\u09A8\u09BF\u0964 '\u09AB\u09BE\u0987\u09B2 \u09AC\u09BE\u099B\u09C1\u09A8' \u09AC\u09CD\u09AF\u09AC\u09B9\u09BE\u09B0 \u0995\u09B0\u09C1\u09A8\u0964");
+            return;
+          }
+
+          mediaRecorder.ondataavailable = function(e) {
+            if (e.data && e.data.size > 0) voiceChunks.push(e.data);
+          };
+          mediaRecorder.onstop = function() {
+            try { stream.getTracks().forEach(function(t) { t.stop(); }); } catch (e) {}
+            var blob = new Blob(voiceChunks, { type: "audio/webm" });
+            saveMediaBlob("savedVoiceBlob", blob);
+            decodeVoiceBlob(blob, "\u09B0\u09C7\u0995\u09B0\u09CD\u09A1 \u0995\u09B0\u09BE \u09AD\u09DF\u09C7\u09B8 \u09B8\u09C7\u09AD \u09B9\u09DF\u09C7\u099B\u09C7 \u2705", false);
+          };
+
+          mediaRecorder.start();
+          isRecordingNow = true;
+          btn.classList.add("recording");
+          label.textContent = "Stop";
+          showToast("\u09AD\u09DF\u09C7\u09B8 \u09B0\u09C7\u0995\u09B0\u09CD\u09A1 \u09B9\u099A\u09CD\u099B\u09C7... \u0995\u09A5\u09BE \u09AC\u09B2\u09C1\u09A8");
+        }).catch(function() {
+          showToast("\u09AE\u09BE\u0987\u0995\u09CD\u09B0\u09CB\u09AB\u09CB\u09A8 \u09AA\u09BE\u09B0\u09AE\u09BF\u09B6\u09A8 \u09A6\u09C7\u09DF\u09BE \u09B9\u09DF\u09A8\u09BF\u0964 '\u09AB\u09BE\u0987\u09B2 \u09AC\u09BE\u099B\u09C1\u09A8' \u09AC\u09CD\u09AF\u09AC\u09B9\u09BE\u09B0 \u0995\u09B0\u09C1\u09A8\u0964");
+        });
+      } catch (e) {
+        showToast("\u09AE\u09BE\u0987\u0995\u09CD\u09B0\u09CB\u09AB\u09CB\u09A8 \u099A\u09BE\u09B2\u09C1 \u0995\u09B0\u09BE \u09AF\u09BE\u09DF\u09A8\u09BF\u0964");
+      }
+    }
+
+    function handleVoiceFileUpload(event) {
+      var file = event.target.files[0];
+      if (!file) return;
+      saveMediaBlob("savedVoiceBlob", file);
+      decodeVoiceBlob(file, "\u0985\u09A1\u09BF\u0993 \u09B8\u09C7\u09AD \u09B9\u09DF\u09C7\u099B\u09C7: " + file.name, false);
+    }
+
+    function decodeVoiceBlob(blob, statusMsg, isSilent) {
+      try {
+        blob.arrayBuffer().then(function(arrayBuf) {
+          var ctx = getAudioCtx();
+          if (!ctx) return;
+          ctx.decodeAudioData(arrayBuf).then(function(decoded) {
+            rawVoiceBuffer = decoded;
+            document.getElementById("voice-status-text").textContent = statusMsg;
+            document.getElementById("btn-test-voice").classList.remove("hidden");
+            document.getElementById("btn-clear-voice").classList.remove("hidden");
+            if (!isSilent) showToast("\u09AD\u09DF\u09C7\u09B8 \u09B8\u09C7\u09AD \u09B9\u09DF\u09C7\u099B\u09C7!");
+          }).catch(function() {});
+        });
+      } catch (e) {}
+    }
+
+    function clearSavedVoice() {
+      rawVoiceBuffer = null;
+      saveMediaBlob("savedVoiceBlob", null);
+      document.getElementById("voice-status-text").textContent = "\u0995\u09CB\u09A8\u09CB \u09AD\u09DF\u09C7\u09B8 \u09AF\u09C1\u0995\u09CD\u09A4 \u0995\u09B0\u09BE \u09B9\u09DF\u09A8\u09BF";
+      document.getElementById("btn-test-voice").classList.add("hidden");
+      document.getElementById("btn-clear-voice").classList.add("hidden");
+    }
+
+    function playProcessedVoice(onEndedCallback) {
+      if (!rawVoiceBuffer) {
+        showToast("\u0995\u09CB\u09A8\u09CB \u09AD\u09DF\u09C7\u09B8 \u09B0\u09C7\u0995\u09B0\u09CD\u09A1 \u09AC\u09BE \u0986\u09AA\u09B2\u09CB\u09A1 \u0995\u09B0\u09BE \u09B9\u09DF\u09A8\u09BF!");
+        if (typeof onEndedCallback === "function") onEndedCallback();
+        return;
+      }
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        var source = ctx.createBufferSource();
+        source.buffer = rawVoiceBuffer;
+
+        var effect = document.getElementById("sel-voice-effect").value;
+        var lastNode = source;
+        var rate = 1.0;
+
+        if (effect === "cute") {
+          rate = 1.38;
+          source.playbackRate.value = rate;
+        } else if (effect === "deep") {
+          rate = 0.80;
+          source.playbackRate.value = rate;
+        } else if (effect === "robot") {
+          rate = 0.96;
+          source.playbackRate.value = rate;
+          var filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = 650;
+          filter.Q.value = 6;
+          lastNode.connect(filter);
+          lastNode = filter;
+        } else if (effect === "echo") {
+          var delay = ctx.createDelay();
+          delay.delayTime.value = 0.24;
+          var feedback = ctx.createGain();
+          feedback.gain.value = 0.38;
+          lastNode.connect(delay);
+          delay.connect(feedback);
+          feedback.connect(delay);
+          delay.connect(ctx.destination);
+        }
+
+        lastNode.connect(ctx.destination);
+        source.onended = function() {
+          if (typeof onEndedCallback === "function") onEndedCallback();
+        };
+        source.start();
+
+        var estDurationMs = Math.max(800, (rawVoiceBuffer.duration / rate) * 1000 + 250);
+        setTimeout(function() {
+          if (typeof onEndedCallback === "function") onEndedCallback();
+        }, estDurationMs);
+      } catch (e) {
+        if (typeof onEndedCallback === "function") onEndedCallback();
+      }
+    }
+
+    function playPostBalloonVoice() {
+      var wave = document.getElementById("pb-voice-wave");
+      var btn = document.getElementById("btn-pb-play-voice");
+      if (wave) wave.classList.add("playing");
+      if (btn) btn.textContent = "\u25A0 Playing...";
+
+      playProcessedVoice(function() {
+        if (wave) wave.classList.remove("playing");
+        if (btn) btn.innerHTML = "&#9654; Play Voice Message";
+      });
+    }
+
+    /* =========================================================================
+       9. CREATE CARD & PAYMENT FLOW
+       ========================================================================= */
+    function handleCreateCardClick() {
+      var pin = document.getElementById("inp-pin").value.trim();
+      if (pin.length < 4) {
+        showToast("\u0995\u09AE\u09AA\u0995\u09CD\u09B7\u09C7 \u09EA \u0985\u0995\u09CD\u09B7\u09B0\u09C7\u09B0 \u098F\u0995\u099F\u09BF \u0997\u09CB\u09AA\u09A8 PIN \u09A6\u09BF\u09A8!");
+        return;
+      }
+      persistAllFormData();
+      document.getElementById("order-id-val").textContent = orderNumber;
+      document.getElementById("payment-section").classList.remove("hidden");
+      document.getElementById("payment-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function selectCountry(code) {
+      document.getElementById("cnt-in").classList.toggle("active", code === "IN");
+      document.getElementById("cnt-bd").classList.toggle("active", code === "BD");
+      document.getElementById("india-pay-area").classList.toggle("hidden", code !== "IN");
+      document.getElementById("bd-pay-area").classList.toggle("hidden", code === "IN");
+    }
+
+    function selectPayApp(btn, appName) {
+      selectedPayMethod = appName;
+      var btns = document.querySelectorAll(".upi-methods .method-btn");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+      btn.classList.add("active");
+      document.getElementById("selected-app-label").textContent = appName;
+    }
+
+    function revealScannerAndUpi() {
+      document.getElementById("free-denied-msg").classList.add("hidden");
+      document.getElementById("qr-scanner-reveal").classList.remove("hidden");
+      renderPersonalQrCode();
+    }
+
+    function showFreeNotAllowed() {
+      document.getElementById("free-denied-msg").classList.remove("hidden");
+    }
+
+    function renderPersonalQrCode() {
+      var container = document.getElementById("qr-display-container");
+      document.getElementById("display-upi-text").textContent = adminCfg.upiId;
+      document.getElementById("qr-price-tag").textContent = "\u20B9" + adminCfg.price;
+
+      if (adminCfg.qrImage) {
+        container.innerHTML = '<img src="' + adminCfg.qrImage + '" alt="Personal QR Scanner" />';
+      } else {
+        container.innerHTML =
+          '<svg viewBox="0 0 120 120" fill="none">' +
+          '<rect width="120" height="120" rx="8" fill="#ffffff"/>' +
+          '<rect x="10" y="10" width="30" height="30" stroke="#1f050f" stroke-width="6"/>' +
+          '<rect x="19" y="19" width="12" height="12" fill="#1f050f"/>' +
+          '<rect x="80" y="10" width="30" height="30" stroke="#1f050f" stroke-width="6"/>' +
+          '<rect x="89" y="19" width="12" height="12" fill="#1f050f"/>' +
+          '<rect x="10" y="80" width="30" height="30" stroke="#1f050f" stroke-width="6"/>' +
+          '<rect x="19" y="89" width="12" height="12" fill="#1f050f"/>' +
+          '<path d="M50 12H62V24H50V12ZM68 18H74V36H62V28H68V18ZM48 46H72V58H60V68H48V46ZM80 48H110V60H96V70H80V48ZM12 50H36V64H24V72H12V50ZM52 78H74V90H64V108H52V78ZM84 82H108V94H96V108H84V82Z" fill="#1f050f"/>' +
+          '<rect x="46" y="46" width="28" height="28" rx="6" fill="#ff3b6b"/>' +
+          '<text x="60" y="64" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">UPI</text>' +
+          '</svg>';
+      }
+    }
+
+    function copyUpiId() {
+      var inp = document.createElement("input");
+      inp.value = adminCfg.upiId;
+      document.body.appendChild(inp);
+      inp.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(inp);
+      showToast("UPI ID Copied: " + adminCfg.upiId);
+    }
+
+    function sendOrderToWhatsApp() {
+      var rec = document.getElementById("inp-recipient").value.trim() || "Soumyadip";
+      var sen = document.getElementById("inp-sender").value.trim() || "Krishna";
+      var pin = document.getElementById("inp-pin").value.trim() || "1234";
+      var phone = adminCfg.whatsapp.replace(/[^0-9]/g, "");
+      var text = "Hello! I want to confirm my Birthday Surprise Card.\n\nOrder ID: " + orderNumber +
+                 "\nFor: " + rec + "\nFrom: " + sen + "\nSecret PIN: " + pin +
+                 "\nMethod: " + selectedPayMethod + " (INR " + adminCfg.price + ")";
+      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(text), "_blank");
+    }
+
+    /* =========================================================================
+       10. EXACT VIDEO-STYLE ANIMATED HEART-LEAF LOVE TREE CANVAS ENGINE
+       ========================================================================= */
+    var loveTreeAnimId = null;
+
+    function drawHeartShape(ctx, x, y, size, angle, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      var s = size;
+      ctx.moveTo(0, -s * 0.35);
+      ctx.bezierCurveTo(s * 0.55, -s * 0.95, s * 1.15, -s * 0.15, 0, s * 0.78);
+      ctx.bezierCurveTo(-s * 1.15, -s * 0.15, -s * 0.55, -s * 0.95, 0, -s * 0.35);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function startLoveTreeAnimation() {
+      stopLoveTreeAnimation();
+      var canvas = document.getElementById("loveTreeCanvas");
+      if (!canvas) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var size = 300;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      var ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      // Reset staggered text reveals
+      var textEls = ["tree-sub-1", "exp-tree-title", "exp-tree-age", "tree-sub-2"];
+      textEls.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove("visible");
+      });
+
+      var heartColors = [
+        "#e11d48", "#f43f5e", "#fb7185", "#fda4af",
+        "#f97316", "#fb923c", "#fdba74", "#fbbf24", "#fde047"
+      ];
+
+      // Pre-compute 240 heart leaves arranged in a lush heart-shaped canopy (matches reference video!)
+      var leaves = [];
+      var cx = 150;
+      var cy = 112;
+      for (var i = 0; i < 245; i++) {
+        // Parametric heart curve + interior fill distribution
+        var t = (i / 245) * Math.PI * 2 + (Math.random() - 0.5) * 0.18;
+        var radiusFactor = Math.pow(Math.random(), 0.42); // denser toward outer heart silhouette
+        var hx = 16 * Math.pow(Math.sin(t), 3);
+        var hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        var px = cx + hx * 5.2 * radiusFactor + (Math.random() - 0.5) * 6;
+        var py = cy + hy * 4.8 * radiusFactor + (Math.random() - 0.5) * 6;
+
+        leaves.push({
+          x: px,
+          y: py,
+          size: 7.5 + Math.random() * 6.5,
+          angle: (Math.random() - 0.5) * 0.85,
+          color: heartColors[Math.floor(Math.random() * heartColors.length)],
+          bloomDelay: 0.28 + (i / 245) * 0.52,
+          swayPhase: Math.random() * Math.PI * 2
+        });
+      }
+
+      // Ambient drifting falling petals & golden bokeh
+      var fallingPetals = [];
+      for (var p = 0; p < 16; p++) {
+        fallingPetals.push({
+          x: 65 + Math.random() * 170,
+          y: 50 + Math.random() * 210,
+          vy: 0.45 + Math.random() * 0.65,
+          vx: (Math.random() - 0.5) * 0.5,
+          size: 5 + Math.random() * 4,
+          color: heartColors[p % heartColors.length],
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      var startTime = performance.now();
+      var textShown = false;
+
+      function animateTree(now) {
+        var elapsed = (now - startTime) / 1000;
+        var growProgress = Math.min(1, elapsed / 2.2);
+        // Smooth easeOutCubic
+        var eased = 1 - Math.pow(1 - growProgress, 3);
+
+        ctx.clearRect(0, 0, size, size);
+
+        // 1. Soft glowing halo behind canopy
+        var halo = ctx.createRadialGradient(150, 115, 10, 150, 115, 115);
+        halo.addColorStop(0, "rgba(255, 117, 143, 0.32)");
+        halo.addColorStop(1, "rgba(255, 117, 143, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(150, 115, 115, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Grow dark-brown trunk upward (progress 0 -> 0.45)
+        var trunkProg = Math.min(1, eased / 0.42);
+        var trunkTopY = 278 - trunkProg * 145;
+        ctx.strokeStyle = "#3b0d18";
+        ctx.lineCap = "round";
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.moveTo(150, 278);
+        ctx.lineTo(150, trunkTopY);
+        ctx.stroke();
+
+        // 3. Grow spreading branches (progress 0.22 -> 0.62)
+        if (eased > 0.20) {
+          var brProg = Math.min(1, (eased - 0.20) / 0.40);
+          var branches = [
+            { sx: 150, sy: 185, ex: 102, ey: 122, w: 5.5 },
+            { sx: 150, sy: 185, ex: 198, ey: 122, w: 5.5 },
+            { sx: 150, sy: 162, ex: 120, ey: 96, w: 4.5 },
+            { sx: 150, sy: 162, ex: 180, ey: 96, w: 4.5 },
+            { sx: 150, sy: 145, ex: 150, ey: 86, w: 4.2 },
+            { sx: 118, sy: 144, ex: 84, ey: 108, w: 3.5 },
+            { sx: 182, sy: 144, ex: 216, ey: 108, w: 3.5 }
+          ];
+          branches.forEach(function(b) {
+            ctx.strokeStyle = "#4a1220";
+            ctx.lineWidth = b.w;
+            ctx.beginPath();
+            ctx.moveTo(b.sx, b.sy);
+            ctx.lineTo(b.sx + (b.ex - b.sx) * brProg, b.sy + (b.ey - b.sy) * brProg);
+            ctx.stroke();
+          });
+        }
+
+        // 4. Bloom heart-shaped leaves one-by-one + gentle wind sway
+        var windTime = now * 0.0022;
+        for (var i = 0; i < leaves.length; i++) {
+          var lf = leaves[i];
+          if (eased >= lf.bloomDelay) {
+            var leafLocal = Math.min(1, (eased - lf.bloomDelay) / 0.18);
+            var springScale = leafLocal < 1
+              ? (1 - Math.pow(1 - leafLocal, 3)) * 1.12
+              : 1.0;
+            var swayX = Math.sin(windTime + lf.swayPhase) * 2.2;
+            var swayY = Math.cos(windTime * 0.8 + lf.swayPhase) * 1.2;
+            drawHeartShape(
+              ctx,
+              lf.x + swayX,
+              lf.y + swayY,
+              lf.size * springScale,
+              lf.angle + Math.sin(windTime + lf.swayPhase) * 0.12,
+              lf.color,
+              Math.min(0.95, leafLocal * 1.2)
+            );
+          }
+        }
+
+        // 5. Gently drifting falling heart petals once canopy is blooming
+        if (eased > 0.65) {
+          for (var p = 0; p < fallingPetals.length; p++) {
+            var pt = fallingPetals[p];
+            pt.y += pt.vy;
+            pt.x += pt.vx + Math.sin(windTime + pt.phase) * 0.45;
+            if (pt.y > 282) {
+              pt.y = 75 + Math.random() * 45;
+              pt.x = 75 + Math.random() * 150;
+            }
+            drawHeartShape(ctx, pt.x, pt.y, pt.size, Math.sin(windTime + pt.phase) * 0.6, pt.color, 0.72);
+          }
+        }
+
+        // Trigger staggered typography reveal once canopy blooms
+        if (!textShown && eased >= 0.72) {
+          textShown = true;
+          textEls.forEach(function(id, idx) {
+            setTimeout(function() {
+              var el = document.getElementById(id);
+              if (el) el.classList.add("visible");
+            }, idx * 240);
+          });
+        }
+
+        loveTreeAnimId = requestAnimationFrame(animateTree);
+      }
+
+      loveTreeAnimId = requestAnimationFrame(animateTree);
+    }
+
+    function stopLoveTreeAnimation() {
+      if (loveTreeAnimId) {
+        cancelAnimationFrame(loveTreeAnimId);
+        loveTreeAnimId = null;
+      }
+    }
+
+    /* =========================================================================
+       11. DYNAMIC WATERMARK, AGE-MATCHED CANDLES & CONFETTI FIREWORKS
+       ========================================================================= */
+    var cakeStepCount = 0;
+    var wmCanvasAnimId = null;
+
+    function startDynamicWatermarkCanvas(wmText) {
+      stopDynamicWatermarkCanvas();
+      var canvas = document.getElementById("watermark-dynamic-canvas");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      var tick = 0;
+      function renderMesh() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.save();
+        ctx.font = "800 13px sans-serif";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+        ctx.strokeStyle = "rgba(255, 77, 109, 0.25)";
+        ctx.lineWidth = 0.6;
+
+        var stepY = 54;
+        var shiftX = ((tick * 1.4) % 240) - 240;
+        for (var y = -40; y < canvas.height + 60; y += stepY) {
+          var rowOffset = ((y / stepY) % 2 === 0) ? 0 : -110;
+          for (var x = shiftX + rowOffset - 220; x < canvas.width + 260; x += 260) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(-0.46);
+            ctx.fillText(wmText, 0, 0);
+            ctx.strokeText(wmText, 0, 0);
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+        tick++;
+        wmCanvasAnimId = requestAnimationFrame(renderMesh);
+      }
+      renderMesh();
+    }
+
+    function stopDynamicWatermarkCanvas() {
+      if (wmCanvasAnimId) {
+        cancelAnimationFrame(wmCanvasAnimId);
+        wmCanvasAnimId = null;
+      }
+      var canvas = document.getElementById("watermark-dynamic-canvas");
+      if (canvas) {
+        var ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function buildAgeCandlesOnCake() {
+      var container = document.getElementById("exp-dynamic-candles");
+      if (!container) return 17;
+      container.innerHTML = "";
+
+      var rawAge = parseInt(document.getElementById("inp-age").value, 10);
+      var count = (!isNaN(rawAge) && rawAge >= 1) ? Math.min(rawAge, 100) : 17;
+
+      var candleColors = ["#ff4d6d", "#ffb703", "#00bbf9", "#9b5de5", "#ff758f", "#06d6a0"];
+      var leftX = 56;
+      var rightX = 192;
+      var span = rightX - leftX;
+
+      var rows = count <= 12 ? 1 : (count <= 30 ? 2 : 3);
+      var perRow = Math.ceil(count / rows);
+      var candleW = count <= 10 ? 8.5 : (count <= 24 ? 5.8 : 3.8);
+      var candleH = count <= 12 ? 34 : 27;
+
+      for (var i = 0; i < count; i++) {
+        var rowIdx = Math.floor(i / perRow);
+        var colIdx = i % perRow;
+        var itemsInThisRow = Math.min(perRow, count - rowIdx * perRow);
+
+        var stepX = itemsInThisRow === 1 ? 0 : span / (itemsInThisRow - 1);
+        var cx = itemsInThisRow === 1 ? 124 : (leftX + colIdx * stepX);
+        var baseY = 98 - rowIdx * 9;
+        var topY = baseY - candleH;
+        var color = candleColors[i % candleColors.length];
+
+        var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "age-candle-unit hidden");
+        g.style.animationDelay = (i * 0.035) + "s";
+
+        // Striped Candle Body
+        var rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", (cx - candleW / 2).toFixed(1));
+        rect.setAttribute("y", topY.toFixed(1));
+        rect.setAttribute("width", candleW.toFixed(1));
+        rect.setAttribute("height", candleH);
+        rect.setAttribute("rx", "2.2");
+        rect.setAttribute("fill", color);
+        g.appendChild(rect);
+
+        // Candy Stripe Highlight
+        var stripe = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        stripe.setAttribute("x", (cx - candleW / 2).toFixed(1));
+        stripe.setAttribute("y", (topY + candleH * 0.32).toFixed(1));
+        stripe.setAttribute("width", candleW.toFixed(1));
+        stripe.setAttribute("height", "3");
+        stripe.setAttribute("fill", "rgba(255,255,255,0.65)");
+        g.appendChild(stripe);
+
+        // Wick
+        var wick = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        wick.setAttribute("x1", cx.toFixed(1));
+        wick.setAttribute("y1", topY.toFixed(1));
+        wick.setAttribute("x2", cx.toFixed(1));
+        wick.setAttribute("y2", (topY - 4).toFixed(1));
+        wick.setAttribute("stroke", "#2b0714");
+        wick.setAttribute("stroke-width", "1.3");
+        g.appendChild(wick);
+
+        // Multi-Layer Glowing Flame
+        var flameGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        flameGroup.setAttribute("class", "candle-flame-unit candle-flame hidden");
+
+        var fw = count <= 15 ? 6.2 : 4.2;
+        var fh = count <= 15 ? 18 : 13;
+        var fy = topY - 4;
+
+        var haloCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        haloCircle.setAttribute("cx", cx.toFixed(1));
+        haloCircle.setAttribute("cy", (fy - fh * 0.45).toFixed(1));
+        haloCircle.setAttribute("r", (fw * 1.9).toFixed(1));
+        haloCircle.setAttribute("fill", "rgba(255, 200, 0, 0.32)");
+        flameGroup.appendChild(haloCircle);
+
+        var outerFlame = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        outerFlame.setAttribute("d", "M" + cx + " " + (fy - fh) + "C" + cx + " " + (fy - fh) + " " + (cx + fw) + " " + (fy - fh * 0.4) + " " + (cx + fw) + " " + (fy - fw * 0.6) + "C" + (cx + fw) + " " + fy + " " + (cx + fw * 0.5) + " " + (fy + 1) + " " + cx + " " + (fy + 1) + "C" + (cx - fw * 0.5) + " " + (fy + 1) + " " + (cx - fw) + " " + fy + " " + (cx - fw) + " " + (fy - fw * 0.6) + "C" + (cx - fw) + " " + (fy - fh * 0.4) + " " + cx + " " + (fy - fh) + " " + cx + " " + (fy - fh) + "Z");
+        outerFlame.setAttribute("fill", "#ff9e00");
+        flameGroup.appendChild(outerFlame);
+
+        var innerFlame = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        innerFlame.setAttribute("cx", cx.toFixed(1));
+        innerFlame.setAttribute("cy", (fy - 4).toFixed(1));
+        innerFlame.setAttribute("r", (fw * 0.45).toFixed(1));
+        innerFlame.setAttribute("fill", "#fff3b0");
+        flameGroup.appendChild(innerFlame);
+
+        g.appendChild(flameGroup);
+
+        // Curling Smoke Puff on Blow Out
+        var smoke = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        smoke.setAttribute("class", "candle-smoke-unit candle-smoke hidden");
+        smoke.setAttribute("cx", cx.toFixed(1));
+        smoke.setAttribute("cy", (topY - 7).toFixed(1));
+        smoke.setAttribute("r", "4");
+        smoke.setAttribute("fill", "rgba(255,255,255,0.72)");
+        g.appendChild(smoke);
+
+        container.appendChild(g);
+      }
+      return count;
+    }
+
+    function launchConfettiBurst() {
+      var canvas = document.getElementById("confetti-canvas");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      var colors = ["#ff4d6d", "#f9d976", "#72efdd", "#ff85a1", "#e0aaff", "#ffffff"];
+      var pieces = [];
+      for (var i = 0; i < 95; i++) {
+        pieces.push({
+          x: canvas.width * 0.5 + (Math.random() - 0.5) * 160,
+          y: canvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -(Math.random() * 10 + 4),
+          size: Math.random() * 7 + 4,
+          color: colors[i % colors.length],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12
+        });
+      }
+
+      var frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var j = 0; j < pieces.length; j++) {
+          var p = pieces[j];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        }
+        frames++;
+        if (frames < 95) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    function openCardExperience(previewMode) {
+      persistAllFormData();
+      var rec = document.getElementById("inp-recipient").value.trim() || "Soumyadip";
+      var sen = document.getElementById("inp-sender").value.trim() || "Krishna";
+      var age = document.getElementById("inp-age").value.trim();
+
+      document.getElementById("exp-for-name").textContent = "For " + rec + " \u2661";
+      document.getElementById("exp-tree-title").textContent = "Happy Birthday, " + rec;
+      document.getElementById("exp-tree-age").textContent = age
+        ? "And just like that, you're turning " + age + " \u2728"
+        : "And just like that, it's your special day \u2728";
+
+      var wmLayer = document.getElementById("preview-watermark");
+      wmLayer.innerHTML = "";
+      if (previewMode && !isCardUnlocked) {
+        wmLayer.classList.remove("hidden");
+        var wmText = adminCfg.watermark || "Krishna+Soumyadip presentation";
+        var rowStr = (wmText + "   \u2022   ").repeat(6);
+        for (var i = 0; i < 16; i++) {
+          var row = document.createElement("div");
+          row.className = "watermark-row";
+          row.textContent = rowStr;
+          wmLayer.appendChild(row);
+        }
+        startDynamicWatermarkCanvas(wmText);
+      } else {
+        wmLayer.classList.add("hidden");
+        stopDynamicWatermarkCanvas();
+      }
+
+      cakeStepCount = 0;
+      document.getElementById("cake-aura-wrapper").classList.remove("lit");
+      var candleCount = buildAgeCandlesOnCake();
+      document.getElementById("exp-cake-sub").textContent = "Pop " + candleCount + " candles on top";
+      document.getElementById("btn-exp-candle-action").textContent = "Pop " + candleCount + " candles on top";
+
+      setupExpBalloons(sen);
+
+      document.getElementById("exp-preview-end-box").classList.toggle("hidden", isCardUnlocked);
+      document.getElementById("exp-unlocked-full-box").classList.toggle("hidden", !isCardUnlocked);
+      if (isCardUnlocked) populateFullUnlockedCard(rec, sen);
+
+      goExpStage(1);
+      document.getElementById("card-overlay").classList.add("open");
+      startBgMusic();
+    }
+
+    function closeCardExperience() {
+      document.getElementById("card-overlay").classList.remove("open");
+      document.getElementById("card-overlay").classList.remove("tree-theme");
+      stopLoveTreeAnimation();
+      stopDynamicWatermarkCanvas();
+      stopBgMusic();
+    }
+
+    function goExpStage(num) {
+      var overlay = document.getElementById("card-overlay");
+      overlay.classList.toggle("tree-theme", num === 3);
+
+      for (var i = 1; i <= 6; i++) {
+        document.getElementById("exp-stage-" + i).classList.toggle("hidden", i !== num);
+      }
+
+      if (num === 3) {
+        startLoveTreeAnimation();
+      } else {
+        stopLoveTreeAnimation();
+      }
+
+      if (num === 2) {
+        playGiftPopSound();
+        launchConfettiBurst();
+      } else if (num === 3 || num === 6) {
+        playTreeBloomSound();
+      }
+    }
+
+    function advanceCakeStep() {
+      var btn = document.getElementById("btn-exp-candle-action");
+      var sub = document.getElementById("exp-cake-sub");
+      var candles = document.querySelectorAll(".age-candle-unit");
+      var flames = document.querySelectorAll(".candle-flame-unit");
+      var smokes = document.querySelectorAll(".candle-smoke-unit");
+      var aura = document.getElementById("cake-aura-wrapper");
+
+      if (cakeStepCount === 0) {
+        for (var i = 0; i < candles.length; i++) {
+          candles[i].classList.remove("hidden");
+          candles[i].classList.add("candle-pop-anim");
+        }
+        sub.textContent = "All " + candles.length + " candles placed! Now light them";
+        btn.textContent = "Light the candles";
+        playSynthNote(523.25, 0.22, 0.14, "triangle");
+        cakeStepCount = 1;
+      } else if (cakeStepCount === 1) {
+        for (var j = 0; j < flames.length; j++) flames[j].classList.remove("hidden");
+        aura.classList.add("lit");
+        sub.textContent = "Close your eyes & make a wish";
+        btn.textContent = "Blow it out";
+        playGiftPopSound();
+        cakeStepCount = 2;
+      } else if (cakeStepCount === 2) {
+        for (var k = 0; k < flames.length; k++) flames[k].classList.add("hidden");
+        for (var m = 0; m < smokes.length; m++) smokes[m].classList.remove("hidden");
+        aura.classList.remove("lit");
+        sub.textContent = "Wish made! May it come true";
+        btn.textContent = "Keep going";
+        playBlowOutSound();
+        launchConfettiBurst();
+        cakeStepCount = 3;
+      } else {
+        goExpStage(5);
+      }
+    }
+
+    function setupExpBalloons(senderName) {
+      var row = document.getElementById("exp-balloons-row");
+      var list = document.getElementById("exp-reasons-list");
+      var voiceCard = document.getElementById("post-balloon-voice-card");
+      var nextBtn = document.getElementById("btn-exp-balloons-next");
+
+      row.innerHTML = "";
+      list.innerHTML = "";
+      voiceCard.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+
+      var reasons = [
+        document.getElementById("inp-reason-1").value.trim(),
+        document.getElementById("inp-reason-2").value.trim(),
+        document.getElementById("inp-reason-3").value.trim(),
+        document.getElementById("inp-reason-4").value.trim(),
+        document.getElementById("inp-reason-5").value.trim()
+      ];
+      var colors = ["#ff4d6d", "#f9d976", "#ff85a1", "#e0aaff", "#72efdd"];
+      var popped = 0;
+
+      reasons.forEach(function(txt, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "balloon-item";
+        b.style.animationDelay = (i * 0.22) + "s";
+        b.innerHTML =
+          '<svg width="52" height="76" viewBox="0 0 60 84" fill="none">' +
+          '<ellipse cx="30" cy="30" rx="22" ry="27" fill="' + colors[i] + '"/>' +
+          '<ellipse cx="22" cy="21" rx="5" ry="9" transform="rotate(-22 22 21)" fill="rgba(255,255,255,0.42)"/>' +
+          '<path d="M30 57L25 63H35L30 57Z" fill="' + colors[i] + '"/>' +
+          '<path d="M30 63C30 71 26 77 30 82" stroke="#ffe699" stroke-width="1.5"/>' +
+          '</svg>';
+
+        b.onclick = function() {
+          if (b.classList.contains("popped")) return;
+          b.classList.add("popped");
+          playBalloonPopSound();
+          popped++;
+
+          var item = document.createElement("div");
+          item.className = "reason-card-reveal";
+          item.innerHTML = '<div style="font-size:10px; font-weight:800; color:#ffe699;">REASON NO. ' + (i + 1) + ' \u2661</div><div style="font-size:13px; color:#fff; margin-top:2px;">' + escapeHtml(txt) + '</div>';
+          list.appendChild(item);
+
+          if (popped === 5) {
+            launchConfettiBurst();
+            document.getElementById("pb-voice-sender").textContent = "\uD83C\uDF99\uFE0F Voice Note from " + senderName;
+            document.getElementById("pb-voice-sub").textContent = rawVoiceBuffer
+              ? "Tap to listen with " + document.getElementById("sel-voice-effect").value + " voice effect"
+              : "Tap to test voice note (record or upload in Step 5)";
+            voiceCard.classList.remove("hidden");
+            nextBtn.classList.remove("hidden");
+          }
+        };
+        row.appendChild(b);
+      });
+    }
+
+    function populateFullUnlockedCard(rec, sen) {
+      var gal = document.getElementById("exp-full-gallery");
+      gal.innerHTML = "";
+      PHOTO_SLOTS.forEach(function(s, idx) {
+        var div = document.createElement("div");
+        div.style.cssText = "background:rgba(255,255,255,0.08); border:1px solid rgba(248,212,124,0.3); border-radius:12px; padding:7px; text-align:center;";
+        div.innerHTML = s.img
+          ? '<img src="' + s.img + '" style="width:100%; height:95px; object-fit:cover; border-radius:8px; margin-bottom:5px;" /><div style="font-size:11px; color:#fff;">' + escapeHtml(s.caption) + '</div>'
+          : '<div style="height:75px; display:flex; align-items:center; justify-content:center; font-size:22px; color:#ffe699;">#' + (idx + 1) + '</div><div style="font-size:11px; color:#ffe699;">' + escapeHtml(s.caption) + '</div>';
+        gal.appendChild(div);
+      });
+
+      document.getElementById("exp-full-voice-box").classList.toggle("hidden", !rawVoiceBuffer);
+      document.getElementById("exp-full-dear").textContent = "Dear " + rec + ",";
+      document.getElementById("exp-full-letter").textContent = document.getElementById("inp-letter").value.trim();
+      var sign = document.getElementById("inp-signoff").value.trim() || ("With love, " + sen);
+      document.getElementById("exp-full-sign").textContent = sign + " (" + sen + ")";
+    }
+
+    /* =========================================================================
+       12. SECRET LOCK LOGIN & CUSTOMIZATION
+       ========================================================================= */
+    function openAdminModal() {
+      document.getElementById("admin-modal").classList.add("open");
+      if (isAdminLoggedIn) {
+        showAdminForm();
+      } else {
+        document.getElementById("admin-login-view").classList.remove("hidden");
+        document.getElementById("admin-panel-view").classList.add("hidden");
+        document.getElementById("admin-pass-input").value = "";
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById("admin-modal").classList.remove("open");
+    }
+
+    function toggleAdminPassVisibility() {
+      var inp = document.getElementById("admin-pass-input");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function submitAdminLogin() {
+      var entered = document.getElementById("admin-pass-input").value;
+      if (entered === ADMIN_PASSWORD) {
+        isAdminLoggedIn = true;
+        var btn = document.getElementById("header-admin-btn");
+        btn.classList.add("unlocked");
+        document.getElementById("admin-lock-icon").innerHTML = "&#128275;";
+        showAdminForm();
+        showToast("\u09B2\u0997\u0987\u09A8 \u09B8\u09AB\u09B2 \u09B9\u09DF\u09C7\u099B\u09C7 \u2705");
+      } else {
+        showToast("\u09AD\u09C1\u09B2 \u09AA\u09BE\u09B8\u0993\u09DF\u09BE\u09B0\u09CD\u09A1!");
+      }
+    }
+
+    function showAdminForm() {
+      document.getElementById("admin-login-view").classList.add("hidden");
+      document.getElementById("admin-panel-view").classList.remove("hidden");
+      document.getElementById("adm-upi").value = adminCfg.upiId;
+      document.getElementById("adm-price").value = adminCfg.price;
+      document.getElementById("adm-wa").value = adminCfg.whatsapp;
+      document.getElementById("adm-watermark").value = adminCfg.watermark;
+      document.getElementById("adm-footer").value = adminCfg.footer;
+      document.getElementById("adm-qr-status").textContent = adminCfg.qrImage ? "Personal QR Loaded" : "Default QR Active";
+    }
+
+    function handleAdminQrUpload(event) {
+      var file = event.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        adminCfg.qrImage = e.target.result;
+        saveMediaBlob("savedAdminQr", adminCfg.qrImage);
+        document.getElementById("adm-qr-status").textContent = "New QR Scanner Uploaded";
+        showToast("QR Scanner Uploaded!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetAdminQr() {
+      adminCfg.qrImage = "";
+      saveMediaBlob("savedAdminQr", "");
+      document.getElementById("adm-qr-status").textContent = "Default QR Active";
+    }
+
+    function saveAdminSettings() {
+      adminCfg.upiId = document.getElementById("adm-upi").value.trim() || "krishna@upi";
+      adminCfg.price = parseInt(document.getElementById("adm-price").value, 10) || 250;
+      adminCfg.whatsapp = document.getElementById("adm-wa").value.trim() || "+919876543210";
+      adminCfg.watermark = document.getElementById("adm-watermark").value.trim() || "Krishna+Soumyadip presentation";
+      adminCfg.footer = document.getElementById("adm-footer").value.trim() || "Made by Krishna & Soumyadip";
+
+      var cfgWithoutHeavyQr = Object.assign({}, adminCfg, { qrImage: "" });
+      safeWriteStorage(ADMIN_STORAGE_KEY, JSON.stringify(cfgWithoutHeavyQr));
+      applyAdminCfgToUI();
+      closeAdminModal();
+      showToast("Settings Saved!");
+    }
+
+    function adminBypassUnlock() {
+      isCardUnlocked = true;
+      closeAdminModal();
+      openCardExperience(false);
+    }
+
+    function applyAdminCfgToUI() {
+      document.getElementById("pay-amount-en").textContent = "\u20B9" + adminCfg.price;
+      document.getElementById("pay-amount-bn").textContent = adminCfg.price + " \u09B0\u09C1\u09AA\u09BF";
+      document.getElementById("footer-brand-text").textContent = adminCfg.footer;
+      renderPersonalQrCode();
+    }
+
+    /* =========================================================================
+       13. TOAST, ESCAPE & HARDENED INITIALIZATION (NO WHITE SCREEN)
+       ========================================================================= */
+    var toastTimer = null;
+    function showToast(msg) {
+      var t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { t.style.display = "none"; }, 2800);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, function(m) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+      });
+    }
+
+    var appBooted = false;
+    function bootApplication() {
+      if (appBooted) return;
+      appBooted = true;
+      try {
+        var savedAdmin = safeReadStorage(ADMIN_STORAGE_KEY);
+        if (savedAdmin) {
+          adminCfg = Object.assign({}, DEFAULT_ADMIN_CFG, JSON.parse(savedAdmin));
+        }
+      } catch (e) {}
+
+      try {
+        renderPhotoGrid();
+        restoreSavedFormData();
+        applyAdminCfgToUI();
+
+        if (!hasSavedSession) {
+          document.getElementById("lang-modal").classList.add("open");
+        }
+      } catch (err) {}
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootApplication);
+    } else {
+      bootApplication();
+    }
+    window.addEventListener("load", bootApplication);
+  </script>
+</body>
+</html>
