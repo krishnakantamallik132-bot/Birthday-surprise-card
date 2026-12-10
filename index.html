@@ -1,0 +1,4445 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Birthday Surprise — স্পেশাল বার্থডে কার্ড</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & GPU-SAFE BASE STYLES (NO HEAVY BLUR / NO BLACK SCREEN)
+       ========================================================================= */
+    :root {
+      --bg-top: #3a0d1e;
+      --bg-mid: #270713;
+      --bg-bot: #18030b;
+      --card-bg: #320b1b;
+      --card-border: rgba(248, 212, 124, 0.28);
+      --input-bg: #1a040d;
+      --gold-btn: linear-gradient(135deg, #f9d976 0%, #f39f86 100%);
+      --pink-btn: linear-gradient(135deg, #ff5e8e 0%, #c92a5b 100%);
+      --insta-btn: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      --text-main: #fff6f8;
+      --text-sub: #e6becb;
+      --accent-gold: #f8d47c;
+      --accent-rose: #ff759f;
+      --success-green: #34d399;
+      --cream-bg: #fdf6ec;
+      --cream-card: #fffaf2;
+      --cream-ink: #3b1322;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: #270713;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: #270713;
+      background-image: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Lightweight GPU-promoted Particle Canvas */
+    #bg-particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 14px 16px 46px;
+    }
+
+    /* =========================================================================
+       2. TOP HEADER BAR & MODE SWITCHER
+       ========================================================================= */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #1d050f;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(248, 212, 124, 0.14);
+      border: 1px solid rgba(248, 212, 124, 0.38);
+      color: var(--accent-gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .autosave-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--success-green);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .reset-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .reset-pill:active {
+      transform: scale(0.96);
+    }
+
+    .admin-lock-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(248, 212, 124, 0.3);
+      color: var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .admin-lock-btn.unlocked {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: var(--success-green);
+      color: var(--success-green);
+    }
+
+    .req-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #1b040e;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 5px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mode-btn.active {
+      background: var(--gold-btn);
+      color: #2b0714;
+    }
+
+    /* =========================================================================
+       3. HERO TITLE, ACTIVE LINK BANNER & SECTION CARDS
+       ========================================================================= */
+    .hero-block {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', 'Hind Siliguri', serif;
+      font-size: 28px;
+      font-weight: 700;
+      background: var(--gold-btn);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .hero-subtitle {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .active-link-banner {
+      background: #271b24;
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .active-link-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .share-url-display {
+      width: 100%;
+      background: #120309;
+      border: 1px solid rgba(248, 212, 124, 0.28);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--accent-gold);
+      font-size: 11px;
+      font-family: monospace;
+      margin: 6px 0 8px;
+      outline: none;
+    }
+
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      transform: translate3d(0, 0, 0);
+    }
+
+    .section-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field-group {
+      margin-bottom: 11px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+    }
+
+    .text-input, .textarea-input, .select-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(248, 212, 124, 0.25);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .text-input:focus, .textarea-input:focus, .select-input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .caption-edit-input {
+      width: 100%;
+      background: #14020a;
+      border: 1px solid rgba(248, 212, 124, 0.28);
+      border-radius: 9px;
+      padding: 7px 9px;
+      color: var(--accent-gold);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      outline: none;
+      margin-top: 6px;
+    }
+
+    .caption-edit-input:focus {
+      border-color: #ff759f;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .text-input {
+      padding-right: 44px;
+    }
+
+    .eye-toggle-btn {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: var(--accent-gold);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+
+    .textarea-input {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* =========================================================================
+       4. PHOTO MEMORIES GRID (6 SLOTS + INDIVIDUAL CAPTION BOXES)
+       ========================================================================= */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .photo-slot-card {
+      background: #210611;
+      border: 1px solid rgba(248, 212, 124, 0.2);
+      border-radius: 15px;
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-slot {
+      position: relative;
+      background: var(--input-bg);
+      border: 1.5px dashed rgba(248, 212, 124, 0.35);
+      border-radius: 12px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .photo-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .photo-slot .slot-overlay {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .photo-slot.has-img .slot-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+      padding: 14px 6px 5px;
+    }
+
+    .plus-icon {
+      font-size: 22px;
+      color: var(--accent-gold);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .photo-slot.has-img .plus-icon {
+      display: none;
+    }
+
+    .slot-caption {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .remove-photo-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 3;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #14030a;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .photo-slot.has-img .remove-photo-btn {
+      display: flex;
+    }
+
+    /* =========================================================================
+       5. LETTER PRESETS & VOICE CHANGER TOUCH PILLS
+       ========================================================================= */
+    .preset-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .preset-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(248, 212, 124, 0.3);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-chip.active {
+      background: var(--gold-btn);
+      color: #2b0714;
+      border-color: transparent;
+    }
+
+    .voice-fx-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .voice-fx-pill {
+      background: #1d050f;
+      border: 1px solid rgba(248, 212, 124, 0.28);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.1s ease, background 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .voice-fx-pill:active {
+      transform: scale(0.95);
+    }
+
+    .voice-fx-pill.active {
+      background: var(--gold-btn);
+      color: #2b0714;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(248, 212, 124, 0.25);
+    }
+
+    .audio-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(248, 212, 124, 0.35);
+      color: var(--accent-gold);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .btn-outline.recording {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: #f87171;
+      color: #fecaca;
+    }
+
+    .volume-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1b040e;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 8px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: #f8d47c;
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       6. PRIMARY BOTTOM CTA BUTTONS
+       ========================================================================= */
+    .main-cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-gold {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 12px;
+      background: var(--gold-btn);
+      color: #2b0714;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-pink {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 12px;
+      background: var(--pink-btn);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-gold:active, .btn-pink:active {
+      transform: scale(0.97);
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 18px;
+      opacity: 0.85;
+    }
+
+    /* =========================================================================
+       7. MODALS (ADMIN PANEL, LINK HISTORY & CHECKOUT)
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 2, 6, 0.92);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: #2b0815;
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      max-height: 90dvh;
+      overflow-y: auto;
+      position: relative;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .req-card {
+      background: #1b040e;
+      border: 1px solid rgba(248, 212, 124, 0.25);
+      border-radius: 14px;
+      padding: 11px;
+      margin-bottom: 9px;
+      text-align: left;
+    }
+
+    .req-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .status-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .status-pending {
+      background: rgba(251, 191, 36, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .status-approved {
+      background: rgba(52, 211, 153, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .status-rejected {
+      background: rgba(248, 113, 113, 0.18);
+      color: #f87171;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .link-share-box {
+      background: #172721;
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      border-radius: 14px;
+      padding: 10px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .pay-tab {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(248, 212, 124, 0.25);
+      color: var(--text-main);
+      padding: 9px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pay-tab.active {
+      background: var(--gold-btn);
+      color: #2b0714;
+      border-color: transparent;
+    }
+
+    .qr-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px;
+      width: 170px;
+      height: 170px;
+      margin: 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-box img, .qr-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .btn-insta {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--insta-btn);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* =========================================================================
+       8. FULL-SCREEN 9-STEP BIRTHDAY EXPERIENCE (ZERO BLACK SCREEN / SMOOTH GPU)
+       ========================================================================= */
+    .preview-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      min-height: 100dvh;
+      z-index: 100;
+      background-color: #270713;
+      background-image: radial-gradient(circle at top, #471025 0%, #1d040e 70%, #100107 100%);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      touch-action: pan-y;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .preview-overlay.open {
+      display: flex;
+    }
+
+    .preview-overlay.cream-theme {
+      background-color: #fdf6ec;
+      background-image: linear-gradient(180deg, #fff8ee 0%, #f9ead7 100%);
+      color: var(--cream-ink);
+    }
+
+    .preview-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: rgba(16, 1, 7, 0.85);
+      border-bottom: 1px solid rgba(248, 212, 124, 0.2);
+      z-index: 10;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .preview-overlay.cream-theme .preview-topbar {
+      background: rgba(255, 250, 242, 0.94);
+      border-bottom: 1px solid rgba(180, 120, 80, 0.2);
+    }
+
+    .preview-overlay.cream-theme .reset-pill {
+      background: rgba(59, 19, 34, 0.08);
+      border-color: rgba(59, 19, 34, 0.2);
+      color: var(--cream-ink);
+    }
+
+    .preview-progress {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+      max-width: 230px;
+    }
+
+    .prog-seg {
+      height: 4px;
+      flex: 1;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+    }
+
+    .preview-overlay.cream-theme .prog-seg {
+      background: rgba(59, 19, 34, 0.16);
+    }
+
+    .prog-seg.active {
+      background: #f59e0b;
+    }
+
+    .preview-stage {
+      flex: 1;
+      min-height: 72dvh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 16px 26px;
+      overflow-y: auto;
+    }
+
+    .slide-card {
+      width: 100%;
+      max-width: 430px;
+      background: #330b1b;
+      border: 1px solid rgba(248, 212, 124, 0.35);
+      border-radius: 26px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+      animation: slideFadeIn 0.28s ease-out;
+      position: relative;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .slide-card.cream-card {
+      background: var(--cream-card);
+      border: 1px solid rgba(212, 163, 115, 0.42);
+      color: var(--cream-ink);
+      box-shadow: 0 12px 30px rgba(92, 43, 62, 0.14);
+    }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0.35; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* STEP 0: 8-DIGIT BIRTHDAY DATE LOCK (DD / MM / YYYY) */
+    .dob-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin: 16px 0 18px;
+      flex-wrap: nowrap;
+    }
+
+    .dob-digit {
+      width: 33px;
+      height: 44px;
+      border-radius: 10px;
+      background: #1a040d;
+      border: 1.5px solid rgba(248, 212, 124, 0.45);
+      color: var(--accent-gold);
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+
+    .dob-digit:focus {
+      border-color: #ff759f;
+      box-shadow: 0 0 0 2px rgba(255, 117, 159, 0.3);
+    }
+
+    .dob-sep {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-sub);
+      padding: 0 1px;
+    }
+
+    /* STEP 1 & 8: GIFT BOX TAP */
+    .gift-tap-btn {
+      font-size: 74px;
+      display: inline-block;
+      margin: 12px 0;
+      cursor: pointer;
+      animation: giftBounce 1.6s infinite ease-in-out;
+      user-select: none;
+    }
+
+    @keyframes giftBounce {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -8px, 0) scale(1.06); }
+    }
+
+    /* STEP 2: GROWING TREE TRUNK & HEART-SHAPED FLOWER BLOOM ANIMATION */
+    .tree-grow-line {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: drawBranch 1.4s ease-out forwards;
+    }
+
+    .tree-branch-left {
+      stroke-dasharray: 110;
+      stroke-dashoffset: 110;
+      animation: drawBranch 1.0s ease-out 0.65s forwards;
+    }
+
+    .tree-branch-right {
+      stroke-dasharray: 110;
+      stroke-dashoffset: 110;
+      animation: drawBranch 1.0s ease-out 0.85s forwards;
+    }
+
+    @keyframes drawBranch {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .heart-flower-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0);
+      opacity: 0;
+      animation: bloomHeartFlower 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes bloomHeartFlower {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.22); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .heart-canopy-float {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: heartGentleFloat 2.8s ease-in-out 1.4s infinite;
+    }
+
+    @keyframes heartGentleFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(0, -4px, 0) scale(1.025); }
+    }
+
+    /* STEP 3: STEP-BY-STEP 3-TIER CAKE (1, 1, 1 LAYERS) + CANDLES + SMOKE */
+    .cake-stage-box {
+      margin: 14px auto;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .candles-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 2px;
+      height: 46px;
+      align-items: flex-end;
+    }
+
+    .candle-stick {
+      width: 9px;
+      height: 28px;
+      border-radius: 3px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 4px, #ff5e8e 4px, #ff5e8e 8px);
+      position: relative;
+      animation: tierDropIn 0.35s ease-out;
+    }
+
+    .candle-flame {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 50% 70%, #fff3b0, #ff9f1c 65%, #ff5400);
+      box-shadow: 0 0 10px #ff9f1c;
+      animation: flameFlicker 0.55s infinite alternate;
+    }
+
+    .smoke-puff {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      opacity: 0.9;
+      animation: smokeRise 1.3s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translate(-50%, 0) scale(0.7); opacity: 0.9; }
+      100% { transform: translate(-50%, -26px) scale(1.4); opacity: 0; }
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: translateX(-50%) scale(0.95); }
+      100% { transform: translateX(-50%) scale(1.14); }
+    }
+
+    @keyframes tierDropIn {
+      from { opacity: 0; transform: translate3d(0, -16px, 0) scale(0.94); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .cake-tier-top {
+      width: 124px;
+      height: 36px;
+      background: #ffe5ec;
+      border-radius: 12px 12px 4px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #9d174d;
+      border-bottom: 3px solid #f472b6;
+      animation: tierDropIn 0.35s ease-out;
+    }
+
+    .cake-tier-mid {
+      width: 168px;
+      height: 40px;
+      background: #ff8fab;
+      border-radius: 10px 10px 4px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+      border-bottom: 3px solid #db2777;
+      animation: tierDropIn 0.35s ease-out;
+    }
+
+    .cake-tier-bot {
+      width: 214px;
+      height: 44px;
+      background: linear-gradient(135deg, #f9d976, #f39f86);
+      border-radius: 10px 10px 12px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #3b0718;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      animation: tierDropIn 0.35s ease-out;
+    }
+
+    /* STEP 4: 5 POPPABLE SMILEY BALLOONS */
+    .balloons-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+
+    .balloon-item {
+      width: 48px;
+      height: 58px;
+      border-radius: 50% 50% 48% 48%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      position: relative;
+      box-shadow: inset -4px -6px 10px rgba(0, 0, 0, 0.2), 0 6px 14px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      user-select: none;
+    }
+
+    .balloon-item::after {
+      content: "";
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      width: 1.5px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .balloon-item.popped {
+      transform: scale(0.15);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .reason-reveal-card {
+      background: #1b040e;
+      border: 1px solid rgba(248, 212, 124, 0.3);
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      text-align: left;
+      animation: slideFadeIn 0.25s ease;
+    }
+
+    /* STEP 5: POLAROID PHOTO STACK */
+    .polaroid-frame {
+      background: #fffaf2;
+      color: #3b1322;
+      border-radius: 18px;
+      padding: 12px 12px 16px;
+      margin: 10px auto 14px;
+      max-width: 290px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+      transform: rotate(-1.5deg);
+    }
+
+    .polaroid-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      background: #fce7f3;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .polaroid-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* STEP 6: VOICE NOTE WAVEFORM & 4 EFFECT PILLS */
+    .voice-player-box {
+      background: #1b040e;
+      border: 1px solid rgba(248, 212, 124, 0.32);
+      border-radius: 18px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .waveform-bars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 28px;
+      flex: 1;
+    }
+
+    .wave-bar {
+      flex: 1;
+      background: #ff5e8e;
+      border-radius: 99px;
+      height: 28%;
+      transition: height 0.15s ease;
+    }
+
+    .waveform-bars.playing .wave-bar {
+      animation: waveBounce 0.55s infinite alternate;
+    }
+
+    @keyframes waveBounce {
+      0% { height: 22%; }
+      100% { height: 95%; }
+    }
+
+    /* STEP 7: TINY ANIMAL BIRTHDAY PARTY ROOM */
+    .party-room-box {
+      background: linear-gradient(180deg, #fce7f3 0%, #fbcfe8 64%, #d4a373 64%, #bc8a5f 100%);
+      border-radius: 18px;
+      padding: 14px 10px 12px;
+      margin: 12px 0;
+      border: 1.5px solid rgba(248, 212, 124, 0.45);
+    }
+
+    .party-animals-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      font-size: 32px;
+      padding-top: 26px;
+    }
+
+    .party-animal {
+      display: inline-block;
+      animation: animalDance 0.85s infinite alternate ease-in-out;
+    }
+
+    @keyframes animalDance {
+      0% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+      100% { transform: translate3d(0, -7px, 0) rotate(4deg); }
+    }
+
+    /* STEP 8: ENVELOPE UNFOLD -> CREAM PARCHMENT LETTER REVEAL */
+    .envelope-shell {
+      width: 220px;
+      height: 148px;
+      margin: 16px auto;
+      background: linear-gradient(145deg, #fff5e4, #f5dec0);
+      border: 2px solid #d4a373;
+      border-radius: 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-shell:active {
+      transform: scale(0.96);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      background: linear-gradient(180deg, #f8e5c8, #e8c79b);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+
+    .envelope-seal {
+      position: relative;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #e11d48;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.45);
+      margin-top: 18px;
+    }
+
+    .parchment-letter-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fffaf2;
+      color: #3b1322;
+      border: 1.5px solid #e6ccb2;
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: left;
+      box-shadow: 0 14px 32px rgba(92, 43, 62, 0.16);
+      max-height: 76dvh;
+      overflow-y: auto;
+      animation: envelopeUnfoldReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes envelopeUnfoldReveal {
+      0% { opacity: 0; transform: scale(0.88) translate3d(0, 18px, 0); }
+      100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+    }
+
+    .letter-line-anim {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+      animation: lineReveal 0.45s ease forwards;
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    @keyframes lineReveal {
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .watermark-banner {
+      position: fixed;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-24deg);
+      font-size: 26px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.14);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      pointer-events: none;
+      z-index: 105;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #14030a;
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 110;
+      transform: translate3d(0, 0, 0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Particles Canvas -->
+  <canvas id="bg-particles"></canvas>
+
+  <div class="app-container">
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="header-left">
+        <button type="button" class="lang-pill" id="lang-toggle-btn" onclick="toggleLanguage()">
+          🌐 <span id="lang-label">বাংলা + English</span>
+        </button>
+        <span class="autosave-badge" id="autosave-status-badge">✓ <span data-i18n="autosaved">Auto-saved</span></span>
+      </div>
+      <div class="header-right">
+        <button type="button" class="reset-pill" onclick="openLinkHistoryModal()" title="Link History">
+          📜 <span data-i18n="btn_history">Link History</span> <span id="history-count-pill" style="color:var(--accent-gold); font-weight:800;">(0)</span>
+        </button>
+        <button type="button" class="reset-pill" onclick="resetForm()" data-i18n="reset">Reset</button>
+        <button type="button" class="admin-lock-btn" id="header-admin-btn" onclick="openAdminModal()" title="Admin Customization">
+          🔒<span id="header-req-dot" class="hidden" style="position:absolute; top:-4px; right:-4px; width:10px; height:10px; border-radius:50%; background:#ef4444; border:1.5px solid #18030b;"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- BUILDER / PREVIEW MODE SWITCHER -->
+    <div class="mode-switcher" role="tablist" aria-label="Editor or Preview mode">
+      <button type="button" class="mode-btn active" id="mode-builder-btn" onclick="switchWorkspaceMode('builder')">
+        ✏️ <span data-i18n="mode_builder">কার্ড এডিটর (Edit)</span>
+      </button>
+      <button type="button" class="mode-btn" id="mode-preview-btn" onclick="switchWorkspaceMode('preview')">
+        👁️ <span data-i18n="mode_preview">লাইভ প্রিভিউ (Live Preview)</span>
+      </button>
+    </div>
+
+    <!-- HERO HEADER -->
+    <div class="hero-block">
+      <h1 class="hero-title">Birthday Surprise 🎉</h1>
+      <p class="hero-subtitle" data-i18n="hero_sub">বন্ধুর জন্য একটি সুন্দর সারপ্রাইজ কার্ড বানান। আপনার সব লেখা, ছবি, ক্যাপশন ও গান অটো-সেভ থাকবে।</p>
+    </div>
+
+    <!-- CURRENT ACTIVE LINK BANNER (SHOWS ONLY THE NEWEST LINK) -->
+    <div id="active-link-banner" class="active-link-banner hidden">
+      <div class="active-link-header">
+        <span style="font-size:12.5px; font-weight:700; color:var(--success-green);">
+          ✨ Current Active Link (<span id="active-link-recipient">Friend</span>)
+        </span>
+        <button type="button" class="reset-pill" onclick="openLinkHistoryModal()" style="font-size:10.5px; padding:3px 9px;">
+          📜 Link History
+        </button>
+      </div>
+      <div style="font-size:11px; color:var(--text-sub);">
+        নতুন লিংক তৈরি হলে এখানে কেবল সর্বশেষ নতুন লিংকটিই থাকবে। পুরনো লিংকগুলো <strong>Link History</strong>-তে পাবেন।
+      </div>
+      <input type="text" readonly id="active-link-input" class="share-url-display" onclick="this.select()" />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+        <button type="button" class="btn-gold" style="padding:9px; font-size:12px;" onclick="copyActiveWishLink()">🔗 Copy Active Link</button>
+        <button type="button" class="btn-insta" style="margin-top:0; padding:9px; font-size:12px;" onclick="sendActiveWishLinkToFriend()">📸 Send to Friend</button>
+      </div>
+    </div>
+
+    <div id="builder-workspace">
+      <!-- SECTION 1: WHO IS IT FOR? -->
+      <section class="section-card">
+        <div class="section-heading" data-i18n="sec1_title">১. কার কার্ড?</div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="lbl_recipient">যার জন্মদিন (তার নাম)</label>
+          <input type="text" id="inp-recipient" class="text-input" value="Soumyadip" placeholder="যেমন: রাহুল / Ananya" oninput="debouncedSaveFormState()" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="lbl_sender">আপনার নাম (কে পাঠাচ্ছে)</label>
+          <input type="text" id="inp-sender" class="text-input" value="Krishna" placeholder="আপনার নাম লিখুন" oninput="debouncedSaveFormState()" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="lbl_age">বয়স (না লিখলেও চলবে)</label>
+          <input type="number" id="inp-age" class="text-input" value="17" placeholder="যেমন: 17" oninput="debouncedSaveFormState()" />
+        </div>
+      </section>
+
+      <!-- SECTION 2: REASONS WHY THEY ARE SPECIAL -->
+      <section class="section-card">
+        <div class="section-heading" data-i18n="sec2_title">২. কেন সে স্পেশাল (বেলুন পপ কারণসমূহ)</div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="lbl_reason1">কারণ ১</label>
+          <input type="text" id="inp-reason1" class="text-input" value="Your smile brightens every single day" oninput="debouncedSaveFormState()" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="lbl_reason2">কারণ ২</label>
+          <input type="text" id="inp-reason2" class="text-input" value="You always care so genuinely for others" oninput="debouncedSaveFormState()" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="lbl_reason3">কারণ ৩</label>
+          <input type="text" id="inp-reason3" class="text-input" value="Every moment with you becomes a treasure" oninput="debouncedSaveFormState()" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="lbl_reason4">কারণ ৪</label>
+          <input type="text" id="inp-reason4" class="text-input" value="You bring warmth, joy, and positivity" oninput="debouncedSaveFormState()" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="lbl_reason5">কারণ ৫</label>
+          <input type="text" id="inp-reason5" class="text-input" value="Today is all about celebrating wonderful you" oninput="debouncedSaveFormState()" />
+        </div>
+      </section>
+
+      <!-- SECTION 3: 6 PHOTO MEMORIES + INDIVIDUAL CAPTION EDIT BOXES -->
+      <section class="section-card">
+        <div class="section-heading">
+          <span data-i18n="sec3_title">৩. স্মৃতির ছবি ও ক্যাপশন (সর্বোচ্চ ৬টা)</span>
+          <span id="photo-count-badge" style="font-size:11px; color:var(--text-sub); font-weight:600;">0 / 6</span>
+        </div>
+        <p style="font-size:11.5px; color:var(--text-sub); margin-bottom:10px;" data-i18n="lbl_caption_tip">
+          প্রতিটি ছবির নিচের বক্সে লিখে নিজের পছন্দমতো ক্যাপশন এডিট করুন:
+        </p>
+        <div class="photo-grid" id="photo-grid">
+          <!-- Generated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION 4: HEARTFELT LETTER -->
+      <section class="section-card">
+        <div class="section-heading" data-i18n="sec4_title">৪. চিঠি</div>
+        <div class="preset-row">
+          <button type="button" class="preset-chip active" onclick="applyLetterPreset('friend', this)" data-i18n="preset_friend">বন্ধুর জন্য</button>
+          <button type="button" class="preset-chip" onclick="applyLetterPreset('love', this)" data-i18n="preset_love">প্রিয়জনের জন্য</button>
+          <button type="button" class="preset-chip" onclick="applyLetterPreset('family', this)" data-i18n="preset_family">পরিবারের জন্য</button>
+        </div>
+        <textarea id="inp-letter" class="textarea-input" oninput="debouncedSaveFormState()">আজকের দিনটা শুধু তোমার জন্মদিন নয়, আজকের দিনটা এমন একজন মানুষের বিশেষ দিন, যে আমার কাছে খুবই গুরুত্বপূর্ণ।
+
+জীবনে অনেক মানুষের সঙ্গে পরিচয় হয়, কিন্তু সবাই Best Friend হয়ে উঠতে পারে না। তুই আমার কাছে শুধু একজন বন্ধু নয়, তুই আমার জীবনের সুন্দর বন্ধুত্বের একটা অংশ।
+
+আজ তোর জন্মদিনে আমার একটাই প্রার্থনা, তোর জীবনের প্রতিটি স্বপ্ন পূরণ হোক। তোর মুখে সবসময় হাসি থাকুক, জীবনে অনেক সাফল্য আসুক এবং প্রতিটি নতুন দিন আনন্দে কাটুক।
+
+Once Again, Happy Birthday, My Best Friend! 🎉</textarea>
+      </section>
+
+      <!-- SECTION 5: VOICE MESSAGE + INSTANT TOUCH VOICE CHANGER -->
+      <section class="section-card">
+        <div class="section-heading" data-i18n="sec5_title">৫. ভয়েস মেসেজ + Voice Changer (টাচ করলেই বদলাবে)</div>
+        <div class="audio-btn-row">
+          <button type="button" class="btn-outline" id="btn-record-voice" onclick="toggleVoiceRecording()">
+            🎙️ <span id="rec-btn-text" data-i18n="btn_record">রেকর্ড করুন</span>
+          </button>
+          <label class="btn-outline" style="cursor:pointer;">
+            📁 <span data-i18n="btn_upload_audio">ফাইল বাছুন</span>
+            <input type="file" accept="audio/*" class="hidden" onchange="handleVoiceFileUpload(event)" />
+          </label>
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="lbl_voice_fx">ভয়েস চেঞ্জার ইফেক্ট (যেকোনো বাটনে টাচ করলেই ভয়েস বদলে বাজবে)</label>
+          <div class="voice-fx-grid" id="builder-voice-fx-grid">
+            <button type="button" class="voice-fx-pill active" data-fx="normal" onclick="selectAndPlayVoiceEffect('normal')">Normal</button>
+            <button type="button" class="voice-fx-pill" data-fx="chipmunk" onclick="selectAndPlayVoiceEffect('chipmunk')">✨ Chipmunk</button>
+            <button type="button" class="voice-fx-pill" data-fx="deep" onclick="selectAndPlayVoiceEffect('deep')">🎸 Deep Bass</button>
+            <button type="button" class="voice-fx-pill" data-fx="angelic" onclick="selectAndPlayVoiceEffect('angelic')">👼 Angelic</button>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:10px;">
+          <span id="voice-status-text" style="font-size:12px; color:var(--text-sub);">কোনো ভয়েস যুক্ত করা হয়নি</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="reset-pill" id="btn-play-voice" onclick="toggleVoicePlayback()">▶ Play</button>
+            <button type="button" class="reset-pill" id="btn-clear-voice" onclick="clearVoiceMessage()" disabled>✕</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: BACKGROUND MUSIC & VOLUME -->
+      <section class="section-card">
+        <div class="section-heading" data-i18n="sec6_title">৬. ব্যাকগ্রাউন্ড গান ও ভলিউম</div>
+        <div class="field-group">
+          <select id="sel-bgm" class="select-input" onchange="handleBgmSelect()">
+            <option value="musicbox">Sweet Birthday Music Box (Built-in)</option>
+            <option value="piano">Soft Piano Birthday Chimes (Built-in)</option>
+            <option value="custom">Custom Audio File (নিজের গান আপলোড)</option>
+            <option value="none">No Music (মিউজিক বন্ধ)</option>
+          </select>
+        </div>
+        <div id="custom-bgm-wrap" class="field-group hidden">
+          <label class="btn-outline" style="width:100%;">
+            🎵 <span id="custom-bgm-name">গান সিলেক্ট করুন (MP3/WAV/M4A)</span>
+            <input type="file" accept="audio/*" class="hidden" onchange="handleCustomBgmUpload(event)" />
+          </label>
+          <div id="custom-bgm-info" style="font-size:11px; color:var(--success-green); margin-top:5px; text-align:center;"></div>
+        </div>
+        <div class="volume-row">
+          <span style="font-size:12px; color:var(--text-sub);">🔊 ভলিউম:</span>
+          <input type="range" id="inp-bgm-vol" min="0" max="100" value="65" oninput="updateVolumeLabel()" />
+          <span id="lbl-bgm-vol" style="font-size:12px; font-weight:700; min-width:34px;">65%</span>
+          <button type="button" class="reset-pill" id="btn-test-bgm" onclick="toggleTestMusic()">▶ Test</button>
+        </div>
+      </section>
+
+      <!-- SECTION 7: 8-DIGIT BIRTHDAY DATE LOCK PIN (DDMMYYYY) -->
+      <section class="section-card">
+        <div class="section-heading" data-i18n="sec7_title">৭. বার্থডে লক কোড (DDMMYYYY — ৮ অঙ্ক)</div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="lbl_pin">কার্ড খোলার জন্মতারিখ কোড (যেমন: 11122009)</label>
+          <div class="password-wrap">
+            <input type="text" id="inp-pin" class="text-input" value="11122009" maxlength="8" inputmode="numeric" placeholder="DDMMYYYY (8 digits)" oninput="debouncedSaveFormState()" />
+            <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('inp-pin', this)" aria-label="Show or hide lock code">👁️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM ACTION BUTTONS -->
+      <div class="main-cta-row">
+        <button type="button" class="btn-gold" onclick="openCheckoutModal()" data-i18n="btn_create">কার্ড তৈরি করুন</button>
+        <button type="button" class="btn-pink" onclick="openCardPreview()" data-i18n="btn_preview">প্রিভিউ দেখুন</button>
+      </div>
+    </div>
+
+    <div class="footer-credit" id="footer-credit-display">Krishna+Soumyadip presentation • 🔒</div>
+  </div>
+
+  <!-- =========================================================================
+       LINK HISTORY MODAL (ARCHIVED OLD LINKS)
+       ========================================================================= -->
+  <div class="modal-overlay" id="history-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:16px; color:var(--accent-gold);">📜 Link History (পুরনো ও তৈরি করা লিংক)</h3>
+        <button type="button" class="modal-close" onclick="closeLinkHistoryModal()">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-sub); margin-bottom:12px;">
+        নতুন লিংক তৈরি হলে মেইন স্ক্রিনে শুধু নতুন লিংকটিই থাকে, আর আগের সব লিংক এখানে সংরক্ষিত থাকে।
+      </p>
+      <div id="link-history-list" style="max-height:360px; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ADMIN CUSTOMIZATION MODAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="admin-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:16px; color:var(--accent-gold);">🔐 Admin Customization</h3>
+        <button type="button" class="modal-close" onclick="closeAdminModal()">✕</button>
+      </div>
+
+      <!-- Admin Login View (Zero Password Hints) -->
+      <div id="admin-login-view">
+        <p style="font-size:12.5px; color:var(--text-sub); margin-bottom:10px;">
+          পার্সোনাল QR কোড, UPI ID ও Instagram লিংক কাস্টমাইজ করতে অ্যাডমিন পাসওয়ার্ড দিন
+        </p>
+        <div class="field-group">
+          <div class="password-wrap">
+            <input type="password" id="admin-pass-input" class="text-input" placeholder="Enter Password..." onkeydown="if(event.key==='Enter') submitAdminLogin()" />
+            <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('admin-pass-input', this)" aria-label="Show or hide password">👁️</button>
+          </div>
+        </div>
+        <button type="button" class="btn-gold" style="width:100%; margin-top:8px;" onclick="submitAdminLogin()">Unlock 🔓</button>
+      </div>
+
+      <!-- Admin Settings View -->
+      <div id="admin-panel-view" class="hidden">
+        <div class="mode-switcher" style="margin-bottom:12px;">
+          <button type="button" class="mode-btn active" id="adm-tab-requests-btn" onclick="switchAdminTab('requests')">
+            📥 Check Requests <span class="req-badge-pill" id="adm-pending-badge">0</span>
+          </button>
+          <button type="button" class="mode-btn" id="adm-tab-settings-btn" onclick="switchAdminTab('settings')">
+            ⚙️ Settings
+          </button>
+        </div>
+
+        <!-- TAB 1: PAYMENT CHECK REQUESTS QUEUE -->
+        <div id="adm-requests-tab">
+          <div style="background:#1b040e; border:1px solid rgba(248,212,124,0.22); border-radius:14px; padding:10px; margin-bottom:12px;">
+            <label class="field-label" style="color:var(--accent-gold);">📋 Order Request Code পেস্ট করুন (Instagram DM থেকে পেলে)</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="adm-paste-req-code" class="text-input" placeholder="REQ-... কোড এখানে পেস্ট করুন" style="padding:8px 10px; font-size:12px;" />
+              <button type="button" class="btn-gold" style="padding:8px 12px; font-size:12px; white-space:nowrap;" onclick="approvePastedRequestCode()">✅ Approve</button>
+            </div>
+            <div id="adm-pasted-link-result"></div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <span style="font-size:12.5px; font-weight:700; color:var(--accent-gold);">আগত পেমেন্ট রিকোয়েস্ট তালিকা</span>
+            <button type="button" class="reset-pill" onclick="renderAdminRequestsList()" style="font-size:10.5px; padding:3px 8px;">🔄 Refresh</button>
+          </div>
+          <div id="adm-requests-list" style="max-height:340px; overflow-y:auto;"></div>
+        </div>
+
+        <!-- TAB 2: GENERAL & PASSWORD SETTINGS -->
+        <div id="adm-settings-tab" class="hidden">
+          <div class="field-group">
+            <label class="field-label">আপনার পার্সোনাল UPI ID</label>
+            <input type="text" id="adm-upi" class="text-input" />
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:11px;">
+            <div>
+              <label class="field-label">কার্ডের দাম (₹ INR)</label>
+              <input type="number" id="adm-price" class="text-input" />
+            </div>
+            <div>
+              <label class="field-label">Instagram প্রোফাইল লিংক</label>
+              <input type="text" id="adm-insta" class="text-input" placeholder="https://instagram.com/hnxmxcro" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Watermark Text (প্রিভিউ ওয়াটারমার্ক)</label>
+            <input type="text" id="adm-watermark" class="text-input" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Footer Credit Text</label>
+            <input type="text" id="adm-footer" class="text-input" />
+          </div>
+          <div class="field-group" style="background:#1b040e; border:1px solid rgba(248,212,124,0.22); border-radius:14px; padding:10px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+              <label class="field-label" style="margin-bottom:0; color:var(--accent-gold);">🔑 Admin Password Change</label>
+              <button type="button" class="reset-pill" onclick="resetAdminPassword()" style="font-size:10.5px; padding:3px 8px;">Reset Pass</button>
+            </div>
+            <div class="password-wrap">
+              <input type="password" id="adm-new-pass" class="text-input" placeholder="নতুন পাসওয়ার্ড লিখুন..." />
+              <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('adm-new-pass', this)" aria-label="Show or hide new password">👁️</button>
+            </div>
+            <div id="adm-pass-hint" style="font-size:11px; color:var(--text-sub); margin-top:4px;">পাসওয়ার্ড সুরক্ষিত ও সংরক্ষিত আছে ✓</div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">আপনার পার্সোনাল QR Scanner ছবি আপলোড করুন</label>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label class="btn-outline" style="flex:1; font-size:12px;">
+                Choose QR Image
+                <input type="file" accept="image/*" class="hidden" onchange="handleAdminQrUpload(event)" />
+              </label>
+              <button type="button" class="reset-pill" onclick="resetAdminQr()">Reset QR</button>
+            </div>
+            <div id="adm-qr-status" style="font-size:11px; color:var(--success-green); margin-top:4px;">Default QR Active</div>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:14px;">
+            <button type="button" class="btn-gold" onclick="saveAdminSettings()">Save Settings</button>
+            <button type="button" class="btn-pink" onclick="freeUnlockCard()">Free Unlock Card</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CHECKOUT & SHARE ("YOUR CARD IS READY") MODAL
+       ========================================================================= -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-header">
+        <span style="font-size:12px; color:var(--text-sub);">Order ID: <strong id="display-order-id" style="color:var(--accent-gold);">842285109</strong></span>
+        <button type="button" class="modal-close" onclick="closeCheckoutModal()">✕</button>
+      </div>
+
+      <h2 style="font-family:'Playfair Display',serif; font-size:24px; color:var(--accent-gold); margin-bottom:2px;">Your card is ready ♡</h2>
+      <p style="font-size:12.5px; color:var(--text-sub); margin-bottom:12px;">আপনার বার্থডে কার্ড তৈরি হয়েছে</p>
+
+      <div class="field-group" style="text-align:left;">
+        <label class="field-label">Choose country / দেশ বেছে নিন:</label>
+        <select id="sel-country" class="select-input" onchange="updateCheckoutCountry()">
+          <option value="IN">India (ভারত) — ₹ INR</option>
+          <option value="BD">Bangladesh (বাংলাদেশ) — ৳ BDT</option>
+          <option value="OTHER">Other Country — $ USD</option>
+        </select>
+      </div>
+
+      <div id="upi-section">
+        <div class="pay-tabs">
+          <button type="button" class="pay-tab active" onclick="selectPayMethod('PhonePe', this)">PhonePe</button>
+          <button type="button" class="pay-tab" onclick="selectPayMethod('Google Pay', this)">Google Pay</button>
+          <button type="button" class="pay-tab" onclick="selectPayMethod('Paytm', this)">Paytm</button>
+          <button type="button" class="pay-tab" onclick="selectPayMethod('BHIM UPI', this)">BHIM UPI</button>
+        </div>
+
+        <div style="background:#1b040e; border:1px solid var(--card-border); border-radius:16px; padding:12px; margin:10px 0;">
+          <div id="selected-pay-title" style="font-size:13px; font-weight:700; color:var(--accent-gold);">PhonePe</div>
+          <div style="font-size:12.5px; margin:3px 0;">To get this card you need to pay <strong id="pay-amount-display" style="color:var(--accent-gold);">₹30</strong></div>
+          <div style="font-size:11px; color:var(--text-sub);">কার্ড নিতে হলে পেমেন্ট করে স্ক্রিনশট পাঠান</div>
+
+          <div class="qr-box" id="checkout-qr-container"></div>
+
+          <div style="display:flex; align-items:center; justify-content:center; gap:6px; margin-top:6px;">
+            <code id="checkout-upi-text" style="font-size:12px; background:rgba(255,255,255,0.1); padding:4px 8px; border-radius:6px;">krishnakantamallik@fam</code>
+            <button type="button" class="reset-pill" onclick="copyUpiId()">Copy UPI</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:12px;">
+        <button type="button" class="btn-gold" style="padding:10px; font-size:13px;" onclick="selectPayIntent('paid')">
+          টাকা দিন<br><span style="font-size:11px; font-weight:500;">I will pay</span>
+        </button>
+        <button type="button" class="btn-outline" style="padding:10px; font-size:13px;" onclick="selectPayIntent('free')">
+          ফ্রিতে নিতে চাই<br><span style="font-size:11px; font-weight:500;">I want it free</span>
+        </button>
+      </div>
+
+      <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:13.5px; margin-bottom:10px;" onclick="submitPaymentCheckRequest()">
+        ✅ পেমেন্ট সম্পন্ন — অ্যাডমিন চেক রিকোয়েস্ট পাঠান
+      </button>
+
+      <div id="checkout-approval-status-box" class="hidden" style="background:#1b040e; border:1px solid var(--card-border); border-radius:15px; padding:12px; margin-bottom:10px; text-align:center;">
+        <div id="checkout-status-badge" style="font-size:13px; font-weight:700; color:#fbbf24; margin-bottom:4px;">
+          ⏳ অ্যাডমিনের অনুমোদনের অপেক্ষায় আছে (Pending Admin Approval)
+        </div>
+        <div style="font-size:11.5px; color:var(--text-sub); margin-bottom:8px;">
+          Order ID: <strong id="status-order-id-lbl"></strong> • অ্যাডমিন Accept করলে সাথে সাথেই আপনার নতুন লিংক তৈরি হয়ে যাবে।
+        </div>
+        <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="reset-pill" onclick="checkUserOrderApprovalStatus()">🔄 Check Approval Status</button>
+          <button type="button" class="reset-pill" onclick="copyCurrentRequestCode()">📋 Copy Request Code</button>
+        </div>
+        <div id="checkout-approved-link-area" class="hidden"></div>
+      </div>
+
+      <p style="font-size:12px; color:var(--text-sub); line-height:1.4;">
+        Send your Order ID, Request Code and PIN to us on Instagram (@hnxmxcro).<br>
+        ইনস্টাগ্রামে আপনার অর্ডার আইডি, রিকোয়েস্ট কোড ও পিন পাঠান।
+      </p>
+
+      <button type="button" class="btn-insta" onclick="shareOnInstagram()">
+        📸 Instagram • ইনস্টাগ্রাম
+      </button>
+
+      <div style="margin-top:10px;">
+        <button type="button" class="reset-pill" onclick="closeCheckoutModal(); openCardPreview();">
+          👁️ প্রিভিউ কার্ড দেখুন (Preview Card)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FULL-SCREEN 9-STEP INTERACTIVE BIRTHDAY SURPRISE EXPERIENCE
+       ========================================================================= -->
+  <div class="preview-overlay" id="preview-overlay" role="dialog" aria-modal="true" aria-label="Birthday Card Preview">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="watermark-banner" id="preview-watermark">Krishna+Soumyadip presentation</div>
+
+    <div class="preview-topbar">
+      <button type="button" class="reset-pill" id="preview-exit-btn" onclick="handlePreviewTopLeftAction()">✕ Edit / বন্ধ</button>
+      <div class="preview-progress" id="preview-progress-bars"></div>
+      <button type="button" class="reset-pill" id="preview-music-btn" onclick="togglePreviewMusic()">🔊 On</button>
+    </div>
+
+    <div class="preview-stage" id="preview-stage">
+      <!-- Dynamic Step Content Rendered Synchronously Here -->
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div class="toast-msg" id="toast-msg"></div>
+
+  <script>
+    /* =========================================================================
+       1. APPLICATION STATE, DUAL STORAGE & DEFAULTS
+       ========================================================================= */
+    const STORAGE_KEY = "birthday_surprise_app_v5";
+    const ADMIN_KEY = "birthday_surprise_admin_v5";
+    const REQUESTS_KEY = "birthday_payment_requests_v4";
+    const LINK_HISTORY_KEY = "birthday_link_history_v3";
+    const DEFAULT_ADMIN_PASSWORD = "Kr!$Hñæ@²⁰⁰⁹";
+
+    const PHOTO_LABELS = [
+      "Happiness Together",
+      "Unforgettable Moments",
+      "Beautiful Memories",
+      "Forever Special",
+      "Pure Friendship",
+      "My Favourite Memory"
+    ];
+
+    const BALLOON_COLORS = ["#ff5e8e", "#fbbf24", "#38bdf8", "#a855f7", "#34d399"];
+    const TOTAL_STEPS = 9; // 0: DateLock, 1: Gift, 2: Tree & Heart Flowers, 3: 3-Tier Cake, 4: Balloons, 5: Polaroids, 6: Voice, 7: PartyRoom, 8: Envelope Letter
+
+    let appState = {
+      lang: "bn",
+      recipient: "Soumyadip",
+      sender: "Krishna",
+      age: "17",
+      reason1: "Your smile brightens every single day",
+      reason2: "You always care so genuinely for others",
+      reason3: "Every moment with you becomes a treasure",
+      reason4: "You bring warmth, joy, and positivity",
+      reason5: "Today is all about celebrating wonderful you",
+      photos: [null, null, null, null, null, null],
+      photoCaptions: [...PHOTO_LABELS],
+      letter: `আজকের দিনটা শুধু তোমার জন্মদিন নয়, আজকের দিনটা এমন একজন মানুষের বিশেষ দিন, যে আমার কাছে খুবই গুরুত্বপূর্ণ।\n\nজীবনে অনেক মানুষের সঙ্গে পরিচয় হয়, কিন্তু সবাই Best Friend হয়ে উঠতে পারে না। তুই আমার কাছে শুধু একজন বন্ধু নয়, তুই আমার জীবনের সুন্দর বন্ধুত্বের একটা অংশ।\n\nআজ তোর জন্মদিনে আমার একটাই প্রার্থনা, তোর জীবনের প্রতিটি স্বপ্ন পূরণ হোক। তোর মুখে সবসময় হাসি থাকুক, জীবনে অনেক সাফল্য আসুক এবং প্রতিটি নতুন দিন আনন্দে কাটুক।\n\nOnce Again, Happy Birthday, My Best Friend! 🎉`,
+      voiceDataUrl: null,
+      voiceEffect: "normal",
+      bgmType: "musicbox",
+      customBgmUrl: null,
+      customBgmName: "",
+      bgmVolume: 65,
+      pin: "11122009",
+      isUnlocked: false,
+      orderId: Math.floor(100000000 + Math.random() * 900000000).toString(),
+      payIntent: "paid"
+    };
+
+    let adminCfg = {
+      password: DEFAULT_ADMIN_PASSWORD,
+      upiId: "krishnakantamallik@fam",
+      price: 30,
+      instagram: "https://www.instagram.com/hnxmxcro",
+      watermark: "Krishna+Soumyadip presentation",
+      footer: "Krishna+Soumyadip presentation",
+      qrImage: ""
+    };
+
+    let isAdminLoggedIn = false;
+    let currentStep = 0;
+    let isRecipientSharedMode = false;
+    let adminRevealedLinks = {};
+
+    // Interactive Step Sub-States
+    // cakeStage: 0 = empty, 1 = Tier 1 (bottom), 2 = Tier 2 (middle), 3 = Tier 3 (top, 3-tier complete), 4 = 5 candles placed, 5 = 5 candles lit, 6 = blown out with smoke
+    let cakeStage = 0;
+    let poppedBalloons = [false, false, false, false, false];
+    let polaroidIdx = 0;
+    let letterGiftOpened = false;
+
+    /* =========================================================================
+       2. INDEXEDDB + DEBOUNCED SAVE (PREVENTS MAIN-THREAD LAG)
+       ========================================================================= */
+    const DB_NAME = "BirthdaySurpriseDB_v3";
+    const DB_STORE = "kvStore";
+    let saveTimer = null;
+
+    function openAppDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject("No IndexedDB");
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbSet(key, val) {
+      try {
+        const db = await openAppDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, "readwrite");
+          tx.objectStore(DB_STORE).put(val, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function dbGet(key) {
+      try {
+        const db = await openAppDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(DB_STORE, "readonly");
+          const req = tx.objectStore(DB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function readInputsIntoState() {
+      const elRec = document.getElementById("inp-recipient");
+      if (!elRec) return;
+      appState.recipient = elRec.value;
+      appState.sender = document.getElementById("inp-sender").value;
+      appState.age = document.getElementById("inp-age").value;
+      appState.reason1 = document.getElementById("inp-reason1").value;
+      appState.reason2 = document.getElementById("inp-reason2").value;
+      appState.reason3 = document.getElementById("inp-reason3").value;
+      appState.reason4 = document.getElementById("inp-reason4").value;
+      appState.reason5 = document.getElementById("inp-reason5").value;
+      appState.letter = document.getElementById("inp-letter").value;
+      appState.bgmType = document.getElementById("sel-bgm").value;
+      appState.bgmVolume = parseInt(document.getElementById("inp-bgm-vol").value, 10);
+      appState.pin = document.getElementById("inp-pin").value;
+
+      if (!Array.isArray(appState.photoCaptions) || appState.photoCaptions.length !== 6) {
+        appState.photoCaptions = [...PHOTO_LABELS];
+      }
+      for (let i = 0; i < 6; i++) {
+        const capInp = document.getElementById(`photo-cap-${i}`);
+        if (capInp) {
+          appState.photoCaptions[i] = capInp.value;
+        }
+      }
+    }
+
+    function debouncedSaveFormState() {
+      readInputsIntoState();
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        saveFormState();
+      }, 250);
+    }
+
+    function saveFormState() {
+      readInputsIntoState();
+      dbSet(STORAGE_KEY, appState).then(() => flashAutosaveBadge());
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        try {
+          const lightCopy = { ...appState, customBgmUrl: null, voiceDataUrl: null };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(lightCopy));
+        } catch (err) {}
+      }
+    }
+
+    function flashAutosaveBadge() {
+      const badge = document.getElementById("autosave-status-badge");
+      if (!badge) return;
+      badge.innerHTML = `✓ <span>Saved!</span>`;
+      clearTimeout(badge._t);
+      badge._t = setTimeout(() => {
+        badge.innerHTML = `✓ <span data-i18n="autosaved">Auto-saved</span>`;
+      }, 1400);
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      await loadSavedData();
+      renderPhotoSlots();
+      syncInputsFromState();
+      applyAdminCfgToUI();
+      updatePendingRequestsBadge();
+      renderActiveLinkBanner();
+      initBackgroundParticles();
+      bindPreviewGestures();
+      checkIncomingWishLink();
+    });
+
+    async function loadSavedData() {
+      try {
+        const idbState = await dbGet(STORAGE_KEY);
+        if (idbState) {
+          appState = { ...appState, ...idbState };
+        } else {
+          const savedState = localStorage.getItem(STORAGE_KEY);
+          if (savedState) {
+            appState = { ...appState, ...JSON.parse(savedState) };
+          }
+        }
+        if (!Array.isArray(appState.photoCaptions) || appState.photoCaptions.length !== 6) {
+          appState.photoCaptions = [...PHOTO_LABELS];
+        }
+        const savedAdmin = localStorage.getItem(ADMIN_KEY);
+        if (savedAdmin) {
+          adminCfg = { ...adminCfg, ...JSON.parse(savedAdmin) };
+        }
+      } catch (e) {}
+    }
+
+    function syncInputsFromState() {
+      document.getElementById("inp-recipient").value = appState.recipient || "";
+      document.getElementById("inp-sender").value = appState.sender || "";
+      document.getElementById("inp-age").value = appState.age || "";
+      document.getElementById("inp-reason1").value = appState.reason1 || "";
+      document.getElementById("inp-reason2").value = appState.reason2 || "";
+      document.getElementById("inp-reason3").value = appState.reason3 || "";
+      document.getElementById("inp-reason4").value = appState.reason4 || "";
+      document.getElementById("inp-reason5").value = appState.reason5 || "";
+      document.getElementById("inp-letter").value = appState.letter || "";
+      document.getElementById("sel-bgm").value = appState.bgmType || "musicbox";
+      document.getElementById("inp-bgm-vol").value = appState.bgmVolume ?? 65;
+      document.getElementById("inp-pin").value = appState.pin || "11122009";
+      updateVolumeLabel(true);
+      handleBgmSelect(true);
+      syncVoiceEffectPills(appState.voiceEffect || "normal");
+
+      if (appState.customBgmUrl) {
+        document.getElementById("custom-bgm-name").textContent = appState.customBgmName || "Custom Song Loaded ✓";
+        document.getElementById("custom-bgm-info").textContent = "✅ কাস্টম গান সেভ করা আছে";
+      }
+
+      if (appState.voiceDataUrl) {
+        document.getElementById("voice-status-text").textContent = "✅ ভয়েস নোট যুক্ত আছে (যেকোনো ইফেক্টে টাচ করুন)";
+        document.getElementById("btn-clear-voice").disabled = false;
+        decodeVoiceBuffer(appState.voiceDataUrl);
+      }
+    }
+
+    async function resetForm() {
+      localStorage.removeItem(STORAGE_KEY);
+      await dbSet(STORAGE_KEY, null);
+      location.reload();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-msg");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    /* =========================================================================
+       3. WEB AUDIO SOUND EFFECTS (CAKE TIERS, CANDLES, BLOW OUT & VOICE FX)
+       ========================================================================= */
+    let voiceAudioCtx = null;
+    let cachedVoiceBuffer = null;
+    let cachedVoiceUrl = null;
+    let activeVoiceSource = null;
+    let activeVoiceNodes = [];
+    let isVoicePlaying = false;
+    let voicePlayStartedAt = 0;
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+
+    function getVoiceAudioCtx() {
+      if (!voiceAudioCtx) {
+        voiceAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (voiceAudioCtx.state === "suspended") {
+        voiceAudioCtx.resume();
+      }
+      return voiceAudioCtx;
+    }
+
+    // Tier placement / pop sound
+    function playCakeLayerSound(tierNum = 1) {
+      try {
+        const ctx = getVoiceAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        const baseFreq = 240 + tierNum * 75;
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.14);
+        gain.gain.setValueAtTime(0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      } catch (e) {}
+    }
+
+    // Candle light spark sound
+    function playCandleLightSound() {
+      try {
+        const ctx = getVoiceAudioCtx();
+        const now = ctx.currentTime;
+        [587.33, 880, 1174.66].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.05);
+          gain.gain.setValueAtTime(0.14, now + idx * 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.05 + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.05);
+          osc.stop(now + idx * 0.05 + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    // Realistic blowing / whoosh air sound when blowing out candles + soft celebration chime
+    function playBlowOutCandlesSound() {
+      try {
+        const ctx = getVoiceAudioCtx();
+        const now = ctx.currentTime;
+        const duration = 0.75;
+        const bufferSize = Math.floor(ctx.sampleRate * duration);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          // Shaped breath envelope: gentle rise, strong whoosh, smooth taper
+          const env = Math.sin(Math.PI * Math.min(1, i / (bufferSize * 0.65)));
+          output[i] = (Math.random() * 2 - 1) * env;
+        }
+
+        const whiteNoise = ctx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+
+        const bandpass = ctx.createBiquadFilter();
+        bandpass.type = "bandpass";
+        bandpass.frequency.setValueAtTime(620, now);
+        bandpass.frequency.exponentialRampToValueAtTime(280, now + duration);
+        bandpass.Q.value = 1.4;
+
+        const blowGain = ctx.createGain();
+        blowGain.gain.setValueAtTime(0.01, now);
+        blowGain.gain.linearRampToValueAtTime(0.45, now + 0.16);
+        blowGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        whiteNoise.connect(bandpass);
+        bandpass.connect(blowGain);
+        blowGain.connect(ctx.destination);
+        whiteNoise.start(now);
+        whiteNoise.stop(now + duration);
+
+        // Sparkle chime after blow-out
+        const chimeNotes = [523.25, 659.25, 783.99, 1046.5];
+        chimeNotes.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = "sine";
+          const t = now + 0.35 + idx * 0.09;
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.14, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function buildAngelicReverbBuffer(ctx) {
+      const rate = ctx.sampleRate;
+      const len = Math.floor(rate * 1.35);
+      const impulse = ctx.createBuffer(2, len, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = impulse.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+        }
+      }
+      return impulse;
+    }
+
+    async function decodeVoiceBuffer(dataUrl) {
+      if (!dataUrl) return null;
+      if (cachedVoiceBuffer && cachedVoiceUrl === dataUrl) return cachedVoiceBuffer;
+      try {
+        const ctx = getVoiceAudioCtx();
+        const resp = await fetch(dataUrl);
+        const arrayBuf = await resp.arrayBuffer();
+        cachedVoiceBuffer = await ctx.decodeAudioData(arrayBuf);
+        cachedVoiceUrl = dataUrl;
+        return cachedVoiceBuffer;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function generateBuiltInDemoVoiceBuffer(ctx) {
+      const sampleRate = ctx.sampleRate;
+      const duration = 2.4;
+      const buf = ctx.createBuffer(1, Math.floor(sampleRate * duration), sampleRate);
+      const data = buf.getChannelData(0);
+      const syllables = [
+        { f: 220, t0: 0.05, t1: 0.35 },
+        { f: 220, t0: 0.38, t1: 0.62 },
+        { f: 247, t0: 0.66, t1: 1.05 },
+        { f: 220, t0: 1.10, t1: 1.50 },
+        { f: 294, t0: 1.55, t1: 1.95 },
+        { f: 277, t0: 2.00, t1: 2.38 }
+      ];
+      for (let i = 0; i < data.length; i++) {
+        const t = i / sampleRate;
+        let sample = 0;
+        for (const s of syllables) {
+          if (t >= s.t0 && t <= s.t1) {
+            const env = Math.sin(Math.PI * ((t - s.t0) / (s.t1 - s.t0)));
+            const vibrato = 1 + 0.015 * Math.sin(2 * Math.PI * 5.5 * t);
+            const f = s.f * vibrato;
+            sample += env * (
+              0.55 * Math.sin(2 * Math.PI * f * t) +
+              0.28 * Math.sin(2 * Math.PI * f * 2 * t) +
+              0.14 * Math.sin(2 * Math.PI * f * 3 * t)
+            );
+          }
+        }
+        data[i] = sample * 0.42;
+      }
+      return buf;
+    }
+
+    function stopActiveVoicePlayback() {
+      if (activeVoiceSource) {
+        try {
+          activeVoiceSource.onended = null;
+          activeVoiceSource.stop();
+          activeVoiceSource.disconnect();
+        } catch (e) {}
+        activeVoiceSource = null;
+      }
+      activeVoiceNodes.forEach(n => {
+        try { n.disconnect(); } catch (e) {}
+      });
+      activeVoiceNodes = [];
+      isVoicePlaying = false;
+      updateVoicePlayUI();
+    }
+
+    function updateVoicePlayUI() {
+      const builderPlayBtn = document.getElementById("btn-play-voice");
+      if (builderPlayBtn) {
+        builderPlayBtn.textContent = isVoicePlaying ? "⏹ Stop" : "▶ Play";
+      }
+      const previewPlayBtn = document.getElementById("preview-voice-play-btn");
+      const previewWave = document.getElementById("preview-voice-wave");
+      if (previewPlayBtn) {
+        previewPlayBtn.textContent = isVoicePlaying ? "⏸" : "▶";
+      }
+      if (previewWave) {
+        if (isVoicePlaying) previewWave.classList.add("playing");
+        else previewWave.classList.remove("playing");
+      }
+    }
+
+    function syncVoiceEffectPills(fx) {
+      appState.voiceEffect = fx;
+      document.querySelectorAll(".voice-fx-pill").forEach(btn => {
+        if (btn.getAttribute("data-fx") === fx) btn.classList.add("active");
+        else btn.classList.remove("active");
+      });
+      const fxTitle = document.getElementById("preview-voice-fx-label");
+      if (fxTitle) {
+        const names = {
+          normal: "Normal",
+          chipmunk: "✨ Chipmunk",
+          deep: "🎸 Deep Bass",
+          angelic: "👼 Angelic"
+        };
+        fxTitle.textContent = "Effect: " + (names[fx] || "Normal");
+      }
+    }
+
+    async function selectAndPlayVoiceEffect(fx) {
+      syncVoiceEffectPills(fx);
+      saveFormState();
+
+      let resumePos = 0;
+      if (isVoicePlaying && voiceAudioCtx && cachedVoiceBuffer) {
+        const elapsed = voiceAudioCtx.currentTime - voicePlayStartedAt;
+        resumePos = Math.min(elapsed, Math.max(0, cachedVoiceBuffer.duration - 0.15));
+      }
+
+      await playVoiceWithEffect(fx, resumePos);
+    }
+
+    async function toggleVoicePlayback() {
+      if (isVoicePlaying) {
+        stopActiveVoicePlayback();
+      } else {
+        await playVoiceWithEffect(appState.voiceEffect || "normal", 0);
+      }
+    }
+
+    async function playVoiceWithEffect(fx, startOffset = 0) {
+      if (customAudioEl && !customAudioEl.paused) {
+        customAudioEl.volume = Math.min(0.15, (appState.bgmVolume || 65) / 400);
+      }
+
+      stopActiveVoicePlayback();
+      const ctx = getVoiceAudioCtx();
+
+      let buffer = null;
+      if (appState.voiceDataUrl) {
+        buffer = await decodeVoiceBuffer(appState.voiceDataUrl);
+      }
+      if (!buffer) {
+        buffer = generateBuiltInDemoVoiceBuffer(ctx);
+      }
+
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+
+      const masterGain = ctx.createGain();
+      masterGain.gain.value = 1.15;
+      masterGain.connect(ctx.destination);
+      const nodes = [source, masterGain];
+
+      if (fx === "chipmunk") {
+        source.playbackRate.value = 1.38;
+        const highShelf = ctx.createBiquadFilter();
+        highShelf.type = "highshelf";
+        highShelf.frequency.value = 1800;
+        highShelf.gain.value = 7;
+        source.connect(highShelf);
+        highShelf.connect(masterGain);
+        nodes.push(highShelf);
+      } else if (fx === "deep") {
+        source.playbackRate.value = 0.76;
+        const lowShelf = ctx.createBiquadFilter();
+        lowShelf.type = "lowshelf";
+        lowShelf.frequency.value = 260;
+        lowShelf.gain.value = 12;
+        const lowPass = ctx.createBiquadFilter();
+        lowPass.type = "lowpass";
+        lowPass.frequency.value = 2800;
+        source.connect(lowShelf);
+        lowShelf.connect(lowPass);
+        lowPass.connect(masterGain);
+        nodes.push(lowShelf, lowPass);
+      } else if (fx === "angelic") {
+        source.playbackRate.value = 1.12;
+        const airFilter = ctx.createBiquadFilter();
+        airFilter.type = "peaking";
+        airFilter.frequency.value = 3200;
+        airFilter.Q.value = 1.2;
+        airFilter.gain.value = 8;
+
+        const convolver = ctx.createConvolver();
+        convolver.buffer = buildAngelicReverbBuffer(ctx);
+        const wetGain = ctx.createGain();
+        wetGain.gain.value = 0.55;
+        const dryGain = ctx.createGain();
+        dryGain.gain.value = 0.85;
+
+        source.connect(airFilter);
+        airFilter.connect(dryGain);
+        airFilter.connect(convolver);
+        convolver.connect(wetGain);
+        dryGain.connect(masterGain);
+        wetGain.connect(masterGain);
+        nodes.push(airFilter, convolver, wetGain, dryGain);
+      } else {
+        source.playbackRate.value = 1.0;
+        source.connect(masterGain);
+      }
+
+      activeVoiceSource = source;
+      activeVoiceNodes = nodes;
+      isVoicePlaying = true;
+      voicePlayStartedAt = ctx.currentTime - startOffset;
+      updateVoicePlayUI();
+
+      source.onended = () => {
+        if (activeVoiceSource === source) {
+          isVoicePlaying = false;
+          activeVoiceSource = null;
+          updateVoicePlayUI();
+          if (customAudioEl) {
+            customAudioEl.volume = (appState.bgmVolume ?? 65) / 100;
+          }
+        }
+      };
+
+      const safeOffset = Math.min(startOffset, Math.max(0, buffer.duration - 0.05));
+      source.start(0, safeOffset);
+    }
+
+    async function toggleVoiceRecording() {
+      const btn = document.getElementById("btn-record-voice");
+      const label = document.getElementById("rec-btn-text");
+
+      if (!isRecording) {
+        try {
+          stopActiveVoicePlayback();
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(audioChunks, { type: "audio/webm" });
+            const reader = new FileReader();
+            reader.onload = async () => {
+              appState.voiceDataUrl = reader.result;
+              cachedVoiceBuffer = null;
+              await decodeVoiceBuffer(appState.voiceDataUrl);
+              document.getElementById("voice-status-text").textContent = "✅ ভয়েস রেকর্ড সম্পন্ন — ইফেক্টে টাচ করুন";
+              document.getElementById("btn-clear-voice").disabled = false;
+              saveFormState();
+              playVoiceWithEffect(appState.voiceEffect || "normal", 0);
+            };
+            reader.readAsDataURL(blob);
+            stream.getTracks().forEach(t => t.stop());
+          };
+          mediaRecorder.start();
+          isRecording = true;
+          btn.classList.add("recording");
+          label.textContent = "থামান (Stop)";
+        } catch (err) {
+          showToast("মাইক্রোফোন পারমিশন পাওয়া যায়নি");
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        btn.classList.remove("recording");
+        label.textContent = "রেকর্ড করুন";
+      }
+    }
+
+    function handleVoiceFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        appState.voiceDataUrl = e.target.result;
+        cachedVoiceBuffer = null;
+        await decodeVoiceBuffer(appState.voiceDataUrl);
+        document.getElementById("voice-status-text").textContent = `✅ যুক্ত: ${file.name.slice(0, 20)}`;
+        document.getElementById("btn-clear-voice").disabled = false;
+        saveFormState();
+        playVoiceWithEffect(appState.voiceEffect || "normal", 0);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearVoiceMessage() {
+      stopActiveVoicePlayback();
+      appState.voiceDataUrl = null;
+      cachedVoiceBuffer = null;
+      cachedVoiceUrl = null;
+      document.getElementById("voice-status-text").textContent = "কোনো ভয়েস যুক্ত করা হয়নি";
+      document.getElementById("btn-clear-voice").disabled = true;
+      saveFormState();
+    }
+
+    /* =========================================================================
+       4. MODE SWITCHER & BILINGUAL TOGGLE
+       ========================================================================= */
+    function switchWorkspaceMode(mode) {
+      const builderBtn = document.getElementById("mode-builder-btn");
+      const previewBtn = document.getElementById("mode-preview-btn");
+      if (mode === "preview") {
+        builderBtn.classList.remove("active");
+        previewBtn.classList.add("active");
+        openCardPreview();
+      } else {
+        previewBtn.classList.remove("active");
+        builderBtn.classList.add("active");
+        closeCardPreview();
+      }
+    }
+
+    const I18N = {
+      bn: {
+        autosaved: "Auto-saved",
+        btn_history: "Link History",
+        reset: "Reset",
+        mode_builder: "কার্ড এডিটর (Edit)",
+        mode_preview: "লাইভ প্রিভিউ (Live Preview)",
+        hero_sub: "বন্ধুর জন্য একটি সুন্দর সারপ্রাইজ কার্ড বানান। আপনার সব লেখা, ছবি, ক্যাপশন ও গান অটো-সেভ থাকবে।",
+        sec1_title: "১. কার কার্ড?",
+        lbl_recipient: "যার জন্মদিন (তার নাম)",
+        lbl_sender: "আপনার নাম (কে পাঠাচ্ছে)",
+        lbl_age: "বয়স (না লিখলেও চলবে)",
+        sec2_title: "২. কেন সে স্পেশাল (বেলুন পপ কারণসমূহ)",
+        lbl_reason1: "কারণ ১",
+        lbl_reason2: "কারণ ২",
+        lbl_reason3: "কারণ ৩",
+        lbl_reason4: "কারণ ৪",
+        lbl_reason5: "কারণ ৫",
+        sec3_title: "৩. স্মৃতির ছবি ও ক্যাপশন (সর্বোচ্চ ৬টা)",
+        lbl_caption_tip: "প্রতিটি ছবির নিচের বক্সে লিখে নিজের পছন্দমতো ক্যাপশন এডিট করুন:",
+        sec4_title: "৪. চিঠি",
+        preset_friend: "বন্ধুর জন্য",
+        preset_love: "প্রিয়জনের জন্য",
+        preset_family: "পরিবারের জন্য",
+        sec5_title: "৫. ভয়েস মেসেজ + Voice Changer (টাচ করলেই বদলাবে)",
+        btn_record: "রেকর্ড করুন",
+        btn_upload_audio: "ফাইল বাছুন",
+        lbl_voice_fx: "ভয়েস চেঞ্জার ইফেক্ট (যেকোনো বাটনে টাচ করলেই ভয়েস বদলে বাজবে)",
+        sec6_title: "৬. ব্যাকগ্রাউন্ড গান ও ভলিউম",
+        sec7_title: "৭. বার্থডে লক কোড (DDMMYYYY — ৮ অঙ্ক)",
+        lbl_pin: "কার্ড খোলার জন্মতারিখ কোড (যেমন: 11122009)",
+        btn_create: "কার্ড তৈরি করুন",
+        btn_preview: "প্রিভিউ দেখুন"
+      },
+      en: {
+        autosaved: "Auto-saved",
+        btn_history: "Link History",
+        reset: "Reset",
+        mode_builder: "Card Editor (Edit)",
+        mode_preview: "Live Preview",
+        hero_sub: "Create a magical birthday surprise card. Text, photos, captions & songs auto-save cleanly.",
+        sec1_title: "1. Who is this card for?",
+        lbl_recipient: "Birthday Person's Name",
+        lbl_sender: "Your Name (Sender)",
+        lbl_age: "Age (Optional)",
+        sec2_title: "2. 5 Reasons Why They Are Special (Balloons)",
+        lbl_reason1: "Reason 1",
+        lbl_reason2: "Reason 2",
+        lbl_reason3: "Reason 3",
+        lbl_reason4: "Reason 4",
+        lbl_reason5: "Reason 5",
+        sec3_title: "3. Photo Memories & Captions (Up to 6)",
+        lbl_caption_tip: "Edit each photo's caption in the input box right below it:",
+        sec4_title: "4. Heartfelt Letter",
+        preset_friend: "For Friend",
+        preset_love: "For Loved One",
+        preset_family: "For Family",
+        sec5_title: "5. Voice Message + Instant Touch Voice Changer",
+        btn_record: "Record Voice",
+        btn_upload_audio: "Choose File",
+        lbl_voice_fx: "Tap any effect to instantly change & hear voice:",
+        sec6_title: "6. Background Music & Volume",
+        sec7_title: "7. Birthday Lock Code (DDMMYYYY)",
+        lbl_pin: "8-digit Birthday Lock Code (e.g. 11122009)",
+        btn_create: "Create Card",
+        btn_preview: "Preview Card"
+      }
+    };
+
+    function toggleLanguage() {
+      appState.lang = appState.lang === "bn" ? "en" : "bn";
+      document.getElementById("lang-label").textContent = appState.lang === "bn" ? "বাংলা + English" : "English + বাংলা";
+      const dict = I18N[appState.lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      saveFormState();
+    }
+
+    /* =========================================================================
+       5. PHOTO MEMORIES (6 SLOTS + EDITABLE CAPTION BOXES)
+       ========================================================================= */
+    function renderPhotoSlots() {
+      const grid = document.getElementById("photo-grid");
+      grid.innerHTML = "";
+      let count = 0;
+
+      if (!Array.isArray(appState.photoCaptions) || appState.photoCaptions.length !== 6) {
+        appState.photoCaptions = [...PHOTO_LABELS];
+      }
+
+      for (let i = 0; i < 6; i++) {
+        const imgData = appState.photos[i];
+        const capVal = appState.photoCaptions[i] ?? PHOTO_LABELS[i];
+        if (imgData) count++;
+
+        const card = document.createElement("div");
+        card.className = "photo-slot-card";
+        card.innerHTML = `
+          <div class="photo-slot ${imgData ? "has-img" : ""}" id="photo-drop-${i}">
+            ${imgData ? `<img src="${imgData}" alt="${escapeHtml(capVal)}" loading="lazy" />` : ""}
+            <button type="button" class="remove-photo-btn" onclick="removePhoto(event, ${i})">✕</button>
+            <div class="slot-overlay">
+              <span class="plus-icon">+</span>
+              <span class="slot-caption">${escapeHtml(capVal || PHOTO_LABELS[i])}</span>
+            </div>
+            <input type="file" accept="image/*" class="hidden" id="photo-inp-${i}" onchange="handlePhotoUpload(event, ${i})" />
+          </div>
+          <input
+            type="text"
+            id="photo-cap-${i}"
+            class="caption-edit-input"
+            value="${escapeHtml(capVal)}"
+            placeholder="ক্যাপশন লিখুন..."
+            oninput="updatePhotoCaption(${i}, this.value)"
+          />
+        `;
+
+        card.querySelector(`#photo-drop-${i}`).addEventListener("click", (e) => {
+          if (!e.target.classList.contains("remove-photo-btn")) {
+            document.getElementById(`photo-inp-${i}`).click();
+          }
+        });
+
+        grid.appendChild(card);
+      }
+
+      const badge = document.getElementById("photo-count-badge");
+      if (badge) badge.textContent = `${count} / 6`;
+    }
+
+    function updatePhotoCaption(index, newCaption) {
+      if (!Array.isArray(appState.photoCaptions)) appState.photoCaptions = [...PHOTO_LABELS];
+      appState.photoCaptions[index] = newCaption;
+      const overlayLbl = document.querySelector(`#photo-drop-${index} .slot-caption`);
+      if (overlayLbl) overlayLbl.textContent = newCaption || PHOTO_LABELS[index];
+      debouncedSaveFormState();
+    }
+
+    function compressImageForShare(dataUrl, maxDim = 540, quality = 0.74) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    function handlePhotoUpload(event, index) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        const compressed = await compressImageForShare(e.target.result, 540, 0.74);
+        appState.photos[index] = compressed;
+        renderPhotoSlots();
+        saveFormState();
+        showToast("ছবি ও ক্যাপশন সেভ হয়েছে ✓");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removePhoto(event, index) {
+      event.stopPropagation();
+      appState.photos[index] = null;
+      renderPhotoSlots();
+      saveFormState();
+    }
+
+    /* =========================================================================
+       6. LETTER PRESETS & BACKGROUND MUSIC ENGINE
+       ========================================================================= */
+    const LETTER_PRESETS = {
+      friend: `আজকের দিনটা শুধু তোমার জন্মদিন নয়, আজকের দিনটা এমন একজন মানুষের বিশেষ দিন, যে আমার কাছে খুবই গুরুত্বপূর্ণ।\n\nজীবনে অনেক মানুষের সঙ্গে পরিচয় হয়, কিন্তু সবাই Best Friend হয়ে উঠতে পারে না। তুই আমার কাছে শুধু একজন বন্ধু নয়, তুই আমার জীবনের সুন্দর বন্ধুত্বের একটা অংশ।\n\nআজ তোর জন্মদিনে আমার একটাই প্রার্থনা, তোর জীবনের প্রতিটি স্বপ্ন পূরণ হোক। তোর মুখে সবসময় হাসি থাকুক, জীবনে অনেক সাফল্য আসুক এবং প্রতিটি নতুন দিন আনন্দে কাটুক।\n\nOnce Again, Happy Birthday, My Best Friend! 🎉`,
+      love: `Happy Birthday to the person who makes my heart smile every single day! ❤️\n\nEvery moment with you feels like a beautiful dream. Thank you for being my strength, my happiness, and my favourite person in the world.\n\nWishing you a year filled with love, magic, and endless joy!`,
+      family: `শুভ জন্মদিন! আমাদের পরিবারের সবচেয়ে প্রিয় মানুষটিকে জানাই অনেক অনেক ভালোবাসা ও শুভেচ্ছা।\n\nতোমার হাসি আর ভালোবাসায় আমাদের ঘর সবসময় আলোকিত থাকে। ঈশ্বরের কাছে প্রার্থনা করি তোমার জীবন যেন সুখ, শান্তি ও সুস্থতায় ভরে ওঠে।`
+    };
+
+    function applyLetterPreset(type, btn) {
+      document.querySelectorAll(".preset-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("inp-letter").value = LETTER_PRESETS[type];
+      saveFormState();
+    }
+
+    let bgmAudioCtx = null;
+    let musicInterval = null;
+    let isMusicPlaying = false;
+    let customAudioEl = null;
+
+    const HB_NOTES = [
+      [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [349.23, 1], [329.63, 2],
+      [261.63, 0.75], [261.63, 0.25], [293.66, 1], [261.63, 1], [392.00, 1], [349.23, 2],
+      [261.63, 0.75], [261.63, 0.25], [523.25, 1], [440.00, 1], [349.23, 1], [329.63, 1], [293.66, 2],
+      [466.16, 0.75], [466.16, 0.25], [440.00, 1], [349.23, 1], [392.00, 1], [349.23, 2]
+    ];
+
+    function syncMusicButtons() {
+      const testBtn = document.getElementById("btn-test-bgm");
+      const prevBtn = document.getElementById("preview-music-btn");
+      if (testBtn) testBtn.textContent = isMusicPlaying ? "⏹ Stop" : "▶ Test";
+      if (prevBtn) prevBtn.textContent = isMusicPlaying ? "🔊 On" : "🔇 Off";
+    }
+
+    function handleBgmSelect(skipSave) {
+      const val = document.getElementById("sel-bgm").value;
+      const wrap = document.getElementById("custom-bgm-wrap");
+      if (val === "custom") wrap.classList.remove("hidden");
+      else wrap.classList.add("hidden");
+      if (!skipSave) saveFormState();
+    }
+
+    async function compressAudioFileForLink(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          const rawDataUrl = e.target.result;
+          try {
+            const arrayBuf = await file.arrayBuffer();
+            const tempCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const decoded = await tempCtx.decodeAudioData(arrayBuf);
+            const maxSecs = Math.min(decoded.duration, 24);
+            const targetRate = 11025;
+            const frameCount = Math.floor(maxSecs * targetRate);
+            const offlineCtx = new OfflineAudioContext(1, frameCount, targetRate);
+            const src = offlineCtx.createBufferSource();
+            src.buffer = decoded;
+            src.connect(offlineCtx.destination);
+            src.start(0, 0, maxSecs);
+            const rendered = await offlineCtx.startRendering();
+            const wavDataUrl = audioBufferToWavDataUrl(rendered);
+            tempCtx.close();
+            resolve(wavDataUrl);
+          } catch (err) {
+            resolve(rawDataUrl);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function audioBufferToWavDataUrl(buffer) {
+      const samples = buffer.getChannelData(0);
+      const sampleRate = buffer.sampleRate;
+      const dataLength = samples.length * 2;
+      const ab = new ArrayBuffer(44 + dataLength);
+      const view = new DataView(ab);
+
+      function writeStr(offset, str) {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      }
+
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + dataLength, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, dataLength, true);
+
+      let offset = 44;
+      for (let i = 0; i < samples.length; i++, offset += 2) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      }
+
+      const bytes = new Uint8Array(ab);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return "data:audio/wav;base64," + btoa(bin);
+    }
+
+    async function handleCustomBgmUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      document.getElementById("custom-bgm-name").textContent = "প্রসেসিং হচ্ছে...";
+      document.getElementById("custom-bgm-info").textContent = "⏳ গান অপ্টিমাইজ করা হচ্ছে...";
+
+      const compactAudioUrl = await compressAudioFileForLink(file);
+      appState.customBgmUrl = compactAudioUrl;
+      appState.customBgmName = file.name.slice(0, 26);
+      appState.bgmType = "custom";
+      document.getElementById("sel-bgm").value = "custom";
+      document.getElementById("custom-bgm-name").textContent = appState.customBgmName;
+      document.getElementById("custom-bgm-info").textContent = "✅ গান সেভ হয়েছে! প্রিভিউ ও বন্ধুর লিংকে বাজবে";
+      saveFormState();
+      showToast("কাস্টম গান সেভ হয়েছে 🎵✅");
+    }
+
+    function updateVolumeLabel(skipSave) {
+      const v = document.getElementById("inp-bgm-vol").value;
+      document.getElementById("lbl-bgm-vol").textContent = v + "%";
+      if (customAudioEl) customAudioEl.volume = v / 100;
+      if (!skipSave) debouncedSaveFormState();
+    }
+
+    function startBackgroundMusic() {
+      stopBackgroundMusic();
+      const type = appState.bgmType;
+      const vol = (appState.bgmVolume ?? 65) / 100;
+      if (type === "none" || vol <= 0) {
+        syncMusicButtons();
+        return;
+      }
+
+      if (type === "custom" && appState.customBgmUrl) {
+        customAudioEl = new Audio(appState.customBgmUrl);
+        customAudioEl.loop = true;
+        customAudioEl.volume = vol;
+        customAudioEl.play()
+          .then(() => {
+            isMusicPlaying = true;
+            syncMusicButtons();
+          })
+          .catch(() => {
+            isMusicPlaying = false;
+            syncMusicButtons();
+          });
+        isMusicPlaying = true;
+        syncMusicButtons();
+        return;
+      }
+
+      if (!bgmAudioCtx) {
+        bgmAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (bgmAudioCtx.state === "suspended") bgmAudioCtx.resume();
+
+      let idx = 0;
+      isMusicPlaying = true;
+      syncMusicButtons();
+      const waveType = type === "piano" ? "triangle" : "sine";
+
+      function playNextNote() {
+        if (!isMusicPlaying) return;
+        const [freq, dur] = HB_NOTES[idx % HB_NOTES.length];
+        const now = bgmAudioCtx.currentTime;
+        const osc = bgmAudioCtx.createOscillator();
+        const gain = bgmAudioCtx.createGain();
+        osc.type = waveType;
+        osc.frequency.setValueAtTime(freq, now);
+
+        const peakGain = vol * 0.22;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(Math.max(0.002, peakGain), now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.45);
+
+        osc.connect(gain);
+        gain.connect(bgmAudioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur * 0.48);
+
+        idx++;
+        musicInterval = setTimeout(playNextNote, dur * 430);
+      }
+      playNextNote();
+    }
+
+    function stopBackgroundMusic() {
+      isMusicPlaying = false;
+      clearTimeout(musicInterval);
+      if (customAudioEl) {
+        customAudioEl.pause();
+        customAudioEl = null;
+      }
+      syncMusicButtons();
+    }
+
+    function toggleTestMusic() {
+      if (isMusicPlaying) stopBackgroundMusic();
+      else startBackgroundMusic();
+    }
+
+    function playPopSound() {
+      try {
+        const ctx = getVoiceAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.12);
+        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       7. LINK HISTORY MANAGEMENT (ONLY NEW LINK ON MAIN SCREEN, OLD IN HISTORY)
+       ========================================================================= */
+    function getLinkHistory() {
+      try {
+        const raw = localStorage.getItem(LINK_HISTORY_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLinkHistory(list) {
+      try {
+        localStorage.setItem(LINK_HISTORY_KEY, JSON.stringify(list));
+      } catch (e) {
+        try {
+          localStorage.setItem(LINK_HISTORY_KEY, JSON.stringify(list.slice(0, 8)));
+        } catch (err) {}
+      }
+      renderActiveLinkBanner();
+    }
+
+    function recordApprovedLinkInHistory(entry) {
+      const history = getLinkHistory();
+      const filtered = history.filter(item => item.orderId !== entry.orderId);
+      filtered.unshift({
+        orderId: entry.orderId,
+        recipient: entry.recipient,
+        sender: entry.sender,
+        pin: entry.pin,
+        wishLink: entry.wishLink,
+        createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " • " + new Date().toLocaleDateString()
+      });
+      saveLinkHistory(filtered);
+    }
+
+    function renderActiveLinkBanner() {
+      const history = getLinkHistory();
+      const countPill = document.getElementById("history-count-pill");
+      if (countPill) countPill.textContent = `(${history.length})`;
+
+      const banner = document.getElementById("active-link-banner");
+      if (!banner) return;
+
+      if (history.length === 0) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      const newest = history[0];
+      banner.classList.remove("hidden");
+      document.getElementById("active-link-recipient").textContent = `${newest.recipient} • Order #${newest.orderId}`;
+      document.getElementById("active-link-input").value = newest.wishLink;
+    }
+
+    function copyActiveWishLink() {
+      const val = document.getElementById("active-link-input").value;
+      if (val) copyWishLink(val);
+    }
+
+    function sendActiveWishLinkToFriend() {
+      const val = document.getElementById("active-link-input").value;
+      if (val) sendWishLinkToFriend(val);
+    }
+
+    function openLinkHistoryModal() {
+      const container = document.getElementById("link-history-list");
+      const history = getLinkHistory();
+
+      if (history.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:20px; color:var(--text-sub); font-size:12.5px; background:#1b040e; border-radius:14px;">
+            এখনো কোনো লিংক তৈরি হয়নি। কার্ড তৈরি করে অ্যাডমিন অনুমোদন পেলে এখানে সব লিংক দেখাবে।
+          </div>
+        `;
+      } else {
+        container.innerHTML = history.map((item, idx) => `
+          <div class="req-card">
+            <div class="req-card-top">
+              <strong style="font-size:12.5px; color:var(--accent-gold);">
+                ${idx === 0 ? "🌟 Newest Active Link" : `📜 Old Link #${history.length - idx}`}
+              </strong>
+              <span class="status-chip ${idx === 0 ? "status-approved" : "status-pending"}">
+                ${idx === 0 ? "Active" : "Archived"}
+              </span>
+            </div>
+            <div style="font-size:12px; color:var(--text-main);">
+              For: <strong>${escapeHtml(item.recipient)}</strong> • Lock Code: <strong style="color:var(--accent-gold);">${escapeHtml(item.pin)}</strong>
+            </div>
+            <div style="font-size:10.5px; color:var(--text-sub); margin-bottom:6px;">
+              Order #${escapeHtml(item.orderId)} • ${escapeHtml(item.createdAt)}
+            </div>
+            <input type="text" readonly class="share-url-display" value="${escapeHtml(item.wishLink)}" onclick="this.select()" />
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <button type="button" class="btn-gold" style="padding:7px; font-size:11.5px;" onclick="copyWishLink('${escapeHtml(item.wishLink)}')">🔗 Copy Link</button>
+              <button type="button" class="btn-insta" style="margin-top:0; padding:7px; font-size:11.5px;" onclick="sendWishLinkToFriend('${escapeHtml(item.wishLink)}')">📸 Send to Friend</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("history-modal").classList.add("open");
+    }
+
+    function closeLinkHistoryModal() {
+      document.getElementById("history-modal").classList.remove("open");
+    }
+
+    /* =========================================================================
+       8. ADMIN PANEL, PASSWORD CHANGE & REQUEST APPROVAL QUEUE
+       ========================================================================= */
+    function togglePasswordVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "🙈";
+      } else {
+        inp.type = "password";
+        btn.textContent = "👁️";
+      }
+    }
+
+    function switchAdminTab(tab) {
+      const reqBtn = document.getElementById("adm-tab-requests-btn");
+      const setBtn = document.getElementById("adm-tab-settings-btn");
+      const reqTab = document.getElementById("adm-requests-tab");
+      const setTab = document.getElementById("adm-settings-tab");
+      if (tab === "requests") {
+        reqBtn.classList.add("active");
+        setBtn.classList.remove("active");
+        reqTab.classList.remove("hidden");
+        setTab.classList.add("hidden");
+        renderAdminRequestsList();
+      } else {
+        setBtn.classList.add("active");
+        reqBtn.classList.remove("active");
+        setTab.classList.remove("hidden");
+        reqTab.classList.add("hidden");
+      }
+    }
+
+    function openAdminModal() {
+      document.getElementById("admin-modal").classList.add("open");
+      if (isAdminLoggedIn) {
+        showAdminForm();
+      } else {
+        const loginInp = document.getElementById("admin-pass-input");
+        loginInp.value = "";
+        loginInp.type = "password";
+        const eyeBtn = loginInp.parentElement.querySelector(".eye-toggle-btn");
+        if (eyeBtn) eyeBtn.textContent = "👁️";
+        document.getElementById("admin-login-view").classList.remove("hidden");
+        document.getElementById("admin-panel-view").classList.add("hidden");
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById("admin-modal").classList.remove("open");
+    }
+
+    function submitAdminLogin() {
+      const val = document.getElementById("admin-pass-input").value.trim();
+      const activePass = adminCfg.password || DEFAULT_ADMIN_PASSWORD;
+      if (val === activePass) {
+        isAdminLoggedIn = true;
+        const btn = document.getElementById("header-admin-btn");
+        btn.classList.add("unlocked");
+        btn.firstChild.nodeValue = "🔓";
+        showAdminForm();
+        showToast("লগইন সফল হয়েছে ✅");
+      } else {
+        showToast("ভুল পাসওয়ার্ড! Eye আইকনে চাপ দিয়ে দেখে নিন");
+      }
+    }
+
+    function showAdminForm() {
+      document.getElementById("admin-login-view").classList.add("hidden");
+      document.getElementById("admin-panel-view").classList.remove("hidden");
+      document.getElementById("adm-upi").value = adminCfg.upiId;
+      document.getElementById("adm-price").value = adminCfg.price;
+      document.getElementById("adm-insta").value = adminCfg.instagram;
+      document.getElementById("adm-watermark").value = adminCfg.watermark;
+      document.getElementById("adm-footer").value = adminCfg.footer;
+
+      const newPassInp = document.getElementById("adm-new-pass");
+      newPassInp.value = "";
+      newPassInp.type = "password";
+      const newPassEye = newPassInp.parentElement.querySelector(".eye-toggle-btn");
+      if (newPassEye) newPassEye.textContent = "👁️";
+
+      document.getElementById("adm-pass-hint").textContent = "পাসওয়ার্ড সুরক্ষিত ও সংরক্ষিত আছে ✓";
+      document.getElementById("adm-qr-status").textContent = adminCfg.qrImage ? "Personal QR Loaded ✓" : "Default QR Active";
+      switchAdminTab("requests");
+    }
+
+    function resetAdminPassword() {
+      adminCfg.password = DEFAULT_ADMIN_PASSWORD;
+      document.getElementById("adm-new-pass").value = "";
+      document.getElementById("adm-pass-hint").textContent = "পাসওয়ার্ড রিসেট সম্পন্ন হয়েছে ✓";
+      try {
+        localStorage.setItem(ADMIN_KEY, JSON.stringify(adminCfg));
+      } catch (e) {}
+      showToast("Admin Password রিসেট হয়েছে 🔄");
+    }
+
+    function handleAdminQrUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        adminCfg.qrImage = e.target.result;
+        document.getElementById("adm-qr-status").textContent = "Personal QR Loaded ✓";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetAdminQr() {
+      adminCfg.qrImage = "";
+      document.getElementById("adm-qr-status").textContent = "Default QR Active";
+    }
+
+    function saveAdminSettings() {
+      adminCfg.upiId = document.getElementById("adm-upi").value.trim() || "krishnakantamallik@fam";
+      adminCfg.price = parseInt(document.getElementById("adm-price").value, 10) || 30;
+      adminCfg.instagram = document.getElementById("adm-insta").value.trim() || "https://www.instagram.com/hnxmxcro";
+      adminCfg.watermark = document.getElementById("adm-watermark").value.trim() || "Krishna+Soumyadip presentation";
+      adminCfg.footer = document.getElementById("adm-footer").value.trim() || "Krishna+Soumyadip presentation";
+
+      const newPass = document.getElementById("adm-new-pass").value.trim();
+      let passChanged = false;
+      if (newPass.length > 0) {
+        adminCfg.password = newPass;
+        passChanged = true;
+      }
+
+      try {
+        localStorage.setItem(ADMIN_KEY, JSON.stringify(adminCfg));
+      } catch (e) {}
+
+      applyAdminCfgToUI();
+      closeAdminModal();
+      showToast(passChanged ? "নতুন পাসওয়ার্ড ও সেটিংস সেভ হয়েছে! 🔐✅" : "Settings Saved! ✅");
+    }
+
+    function freeUnlockCard() {
+      appState.isUnlocked = true;
+      saveFormState();
+      closeAdminModal();
+      showToast("কার্ড আনলক হয়েছে 🎉");
+    }
+
+    function applyAdminCfgToUI() {
+      document.getElementById("footer-credit-display").textContent = `${adminCfg.footer} • 🔒`;
+      document.getElementById("preview-watermark").textContent = adminCfg.watermark;
+    }
+
+    /* =========================================================================
+       9. PAYMENT CHECK REQUEST QUEUE & SHAREABLE WISH LINK GENERATOR
+       ========================================================================= */
+    function getPaymentRequests() {
+      try {
+        const raw = localStorage.getItem(REQUESTS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePaymentRequests(list) {
+      try {
+        localStorage.setItem(REQUESTS_KEY, JSON.stringify(list));
+      } catch (e) {
+        try {
+          localStorage.setItem(REQUESTS_KEY, JSON.stringify(list.slice(0, 8)));
+        } catch (err) {}
+      }
+      updatePendingRequestsBadge();
+    }
+
+    function updatePendingRequestsBadge() {
+      const list = getPaymentRequests();
+      const pendingCount = list.filter(r => r.status === "pending").length;
+      const badge = document.getElementById("adm-pending-badge");
+      const dot = document.getElementById("header-req-dot");
+      if (badge) badge.textContent = pendingCount;
+      if (dot) {
+        if (pendingCount > 0) dot.classList.remove("hidden");
+        else dot.classList.add("hidden");
+      }
+    }
+
+    function encodePayloadUnicode(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodePayloadUnicode(str) {
+      try {
+        let b64 = str.trim().replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function buildCardSnapshotForLink(stateObj) {
+      const embeddedPhotos = (stateObj.photos || []).map(p => p || null);
+      const embeddedCaptions = (stateObj.photoCaptions || PHOTO_LABELS).slice(0, 6);
+      const embeddedCustomBgm = stateObj.bgmType === "custom" && stateObj.customBgmUrl ? stateObj.customBgmUrl : null;
+      const embeddedVoice = stateObj.voiceDataUrl && stateObj.voiceDataUrl.length < 650000 ? stateObj.voiceDataUrl : null;
+
+      return {
+        v: 4,
+        oid: stateObj.orderId,
+        r: stateObj.recipient || "Dear Friend",
+        s: stateObj.sender || "Your Friend",
+        a: stateObj.age || "",
+        r1: stateObj.reason1 || "",
+        r2: stateObj.reason2 || "",
+        r3: stateObj.reason3 || "",
+        r4: stateObj.reason4 || "",
+        r5: stateObj.reason5 || "",
+        l: stateObj.letter || "",
+        p: stateObj.pin || "11122009",
+        b: stateObj.bgmType || "musicbox",
+        bv: stateObj.bgmVolume ?? 65,
+        cb: embeddedCustomBgm,
+        vd: embeddedVoice,
+        ve: stateObj.voiceEffect || "normal",
+        ph: embeddedPhotos,
+        pc: embeddedCaptions,
+        u: true
+      };
+    }
+
+    function generateShareableWishLink(cardSnapshot) {
+      const encoded = encodePayloadUnicode(cardSnapshot);
+      const baseUrl = window.location.href.split("#")[0].split("?")[0];
+      return `${baseUrl}#wish=${encoded}`;
+    }
+
+    function buildCompactRequestCode() {
+      saveFormState();
+      const amountText = document.getElementById("pay-amount-display")?.textContent || `₹${adminCfg.price}`;
+      const reqPayload = {
+        oid: appState.orderId,
+        mode: appState.payIntent === "paid" ? `Paid (${amountText})` : "Free Request",
+        card: buildCardSnapshotForLink(appState)
+      };
+      return "REQ-" + encodePayloadUnicode(reqPayload);
+    }
+
+    function copyCurrentRequestCode() {
+      const code = buildCompactRequestCode();
+      copyToClipboard(code);
+      showToast("Request Code কপি হয়েছে! Instagram DM-এ পেস্ট করুন 📋");
+    }
+
+    function submitPaymentCheckRequest() {
+      saveFormState();
+      const amountText = document.getElementById("pay-amount-display")?.textContent || `₹${adminCfg.price}`;
+      const list = getPaymentRequests();
+      const existingIdx = list.findIndex(r => r.orderId === appState.orderId);
+
+      const reqEntry = {
+        orderId: appState.orderId,
+        recipient: appState.recipient || "Friend",
+        sender: appState.sender || "Sender",
+        pin: appState.pin || "11122009",
+        mode: appState.payIntent === "paid" ? `Paid (${amountText})` : "Free Request",
+        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " • " + new Date().toLocaleDateString(),
+        status: existingIdx !== -1 && list[existingIdx].status === "approved" ? "approved" : "pending",
+        wishLink: existingIdx !== -1 ? (list[existingIdx].wishLink || "") : "",
+        cardSnapshot: buildCardSnapshotForLink(appState)
+      };
+
+      if (existingIdx !== -1) list[existingIdx] = reqEntry;
+      else list.unshift(reqEntry);
+
+      savePaymentRequests(list);
+      renderCheckoutApprovalStatus(reqEntry);
+      showToast("✅ চেক রিকোয়েস্ট অ্যাডমিনের কাছে পাঠানো হয়েছে!");
+    }
+
+    function checkUserOrderApprovalStatus() {
+      const list = getPaymentRequests();
+      const found = list.find(r => r.orderId === appState.orderId);
+      if (!found) {
+        showToast("এখনো কোনো রিকোয়েস্ট সাবমিট করা হয়নি");
+        return;
+      }
+      renderCheckoutApprovalStatus(found);
+      if (found.status === "approved") {
+        appState.isUnlocked = true;
+        saveFormState();
+        recordApprovedLinkInHistory(found);
+        showToast("🎉 অভিনন্দন! অ্যাডমিন Accept করেছেন — আপনার নতুন লিংক তৈরি!");
+      } else if (found.status === "rejected") {
+        showToast("❌ দুঃখিত, রিকোয়েস্টটি Reject করা হয়েছে");
+      } else {
+        showToast("⏳ এখনো Pending আছে — অ্যাডমিন চেক করছেন");
+      }
+    }
+
+    function renderCheckoutApprovalStatus(reqEntry) {
+      const box = document.getElementById("checkout-approval-status-box");
+      const badge = document.getElementById("checkout-status-badge");
+      const oidLbl = document.getElementById("status-order-id-lbl");
+      const linkArea = document.getElementById("checkout-approved-link-area");
+
+      box.classList.remove("hidden");
+      oidLbl.textContent = reqEntry.orderId;
+
+      if (reqEntry.status === "approved") {
+        badge.style.color = "#34d399";
+        badge.textContent = "✅ অ্যাডমিন অনুমোদন দিয়েছেন! আপনার নতুন Birthday Wish Link তৈরি:";
+        linkArea.classList.remove("hidden");
+        linkArea.innerHTML = `
+          <div class="link-share-box">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-size:11.5px; color:var(--success-green); font-weight:700;">🎁 New Active Link:</span>
+              <button type="button" class="reset-pill" onclick="closeCheckoutModal(); openLinkHistoryModal();" style="font-size:10px; padding:2px 7px;">📜 Link History</button>
+            </div>
+            <input type="text" readonly class="share-url-display" value="${escapeHtml(reqEntry.wishLink)}" onclick="this.select()" />
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <button type="button" class="btn-gold" style="padding:8px; font-size:12px;" onclick="copyWishLink('${escapeHtml(reqEntry.wishLink)}')">🔗 Copy New Link</button>
+              <button type="button" class="btn-insta" style="margin-top:0; padding:8px; font-size:12px;" onclick="sendWishLinkToFriend('${escapeHtml(reqEntry.wishLink)}')">📸 Send to Friend</button>
+            </div>
+          </div>
+        `;
+      } else if (reqEntry.status === "rejected") {
+        badge.style.color = "#f87171";
+        badge.textContent = "❌ পেমেন্ট রিকোয়েস্ট Reject করা হয়েছে";
+        linkArea.classList.add("hidden");
+      } else {
+        badge.style.color = "#fbbf24";
+        badge.textContent = "⏳ অ্যাডমিনের অনুমোদনের অপেক্ষায় আছে (Pending Admin Approval)";
+        linkArea.classList.add("hidden");
+      }
+    }
+
+    function toggleAdminRevealLink(orderId) {
+      adminRevealedLinks[orderId] = !adminRevealedLinks[orderId];
+      renderAdminRequestsList();
+    }
+
+    function renderAdminRequestsList() {
+      const container = document.getElementById("adm-requests-list");
+      const list = getPaymentRequests();
+      updatePendingRequestsBadge();
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:18px; color:var(--text-sub); font-size:12.5px; background:#1b040e; border-radius:14px;">
+            এখনো কোনো পেমেন্ট চেক রিকোয়েস্ট আসেনি।
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((req, idx) => {
+        const statusClass = req.status === "approved" ? "status-approved" : req.status === "rejected" ? "status-rejected" : "status-pending";
+        const statusLabel = req.status === "approved" ? "Approved ✓" : req.status === "rejected" ? "Rejected ✕" : "Pending ⏳";
+        const isRevealed = !!adminRevealedLinks[req.orderId];
+
+        const approvedBox = req.status === "approved" && req.wishLink ? `
+          <div style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <span style="font-size:11px; color:var(--success-green);">✅ লিংক ইউজারের কাছে পাঠানো হয়েছে</span>
+              <button type="button" class="reset-pill" style="font-size:10.5px; padding:3px 9px;" onclick="toggleAdminRevealLink('${escapeHtml(req.orderId)}')">
+                ${isRevealed ? "🙈 Hide Link" : "👁️ Show Link"}
+              </button>
+            </div>
+            ${isRevealed ? `
+              <div class="link-share-box">
+                <input type="text" readonly class="share-url-display" value="${escapeHtml(req.wishLink)}" onclick="this.select()" />
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                  <button type="button" class="btn-gold" style="padding:7px; font-size:11.5px;" onclick="copyWishLink('${escapeHtml(req.wishLink)}')">🔗 Copy Link</button>
+                  <button type="button" class="btn-insta" style="margin-top:0; padding:7px; font-size:11.5px;" onclick="sendWishLinkToFriend('${escapeHtml(req.wishLink)}')">📸 Send</button>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        ` : "";
+
+        return `
+          <div class="req-card">
+            <div class="req-card-top">
+              <strong style="font-size:12.5px; color:var(--accent-gold);">Order #${escapeHtml(req.orderId)}</strong>
+              <span class="status-chip ${statusClass}">${statusLabel}</span>
+            </div>
+            <div style="font-size:12px; color:var(--text-main);">
+              <strong>${escapeHtml(req.sender)}</strong> → <strong>${escapeHtml(req.recipient)}</strong>
+            </div>
+            <div style="font-size:11px; color:var(--text-sub); margin:3px 0 8px;">
+              Lock Code: <strong style="color:var(--accent-gold);">${escapeHtml(req.pin)}</strong> • ${escapeHtml(req.mode)} • ${escapeHtml(req.timestamp)}
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-gold" style="flex:1; padding:7px 10px; font-size:11.5px;" onclick="handleAdminApproveRequest(${idx})">
+                ✅ Accept & Send Link
+              </button>
+              <button type="button" class="reset-pill" style="padding:7px 10px; font-size:11.5px; border-color:rgba(248,113,113,0.45); color:#fca5a5;" onclick="handleAdminRejectRequest(${idx})">
+                ❌ Reject
+              </button>
+            </div>
+            ${approvedBox}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function handleAdminApproveRequest(index) {
+      const list = getPaymentRequests();
+      const req = list[index];
+      if (!req) return;
+
+      const snapshot = req.cardSnapshot || buildCardSnapshotForLink(appState);
+      snapshot.u = true;
+      const wishLink = generateShareableWishLink(snapshot);
+
+      req.status = "approved";
+      req.wishLink = wishLink;
+      savePaymentRequests(list);
+      recordApprovedLinkInHistory(req);
+
+      if (req.orderId === appState.orderId) {
+        appState.isUnlocked = true;
+        appState.orderId = Math.floor(100000000 + Math.random() * 900000000).toString();
+        saveFormState();
+      }
+
+      renderAdminRequestsList();
+      showToast("✅ Approved! লিংক সরাসরি ইউজারের কাছে পাঠানো হয়েছে");
+    }
+
+    function handleAdminRejectRequest(index) {
+      const list = getPaymentRequests();
+      if (!list[index]) return;
+      list[index].status = "rejected";
+      savePaymentRequests(list);
+      renderAdminRequestsList();
+      showToast("❌ Request Rejected");
+    }
+
+    function approvePastedRequestCode() {
+      const rawInput = document.getElementById("adm-paste-req-code").value.trim();
+      if (!rawInput) {
+        showToast("আগে Request Code পেস্ট করুন");
+        return;
+      }
+      const cleanToken = rawInput.replace(/^REQ-/, "");
+      const decoded = decodePayloadUnicode(cleanToken);
+      if (!decoded || !decoded.card) {
+        showToast("সঠিক Request Code নয়! আবার চেক করুন");
+        return;
+      }
+
+      const snapshot = decoded.card;
+      snapshot.u = true;
+      const wishLink = generateShareableWishLink(snapshot);
+
+      const list = getPaymentRequests();
+      const oid = decoded.oid || snapshot.oid || Math.floor(100000000 + Math.random() * 900000000).toString();
+      const existingIdx = list.findIndex(r => r.orderId === oid);
+      const entry = {
+        orderId: oid,
+        recipient: snapshot.r || "Friend",
+        sender: snapshot.s || "Sender",
+        pin: snapshot.p || "11122009",
+        mode: decoded.mode || "DM Request",
+        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " • DM",
+        status: "approved",
+        wishLink,
+        cardSnapshot: snapshot
+      };
+      if (existingIdx !== -1) list[existingIdx] = entry;
+      else list.unshift(entry);
+      savePaymentRequests(list);
+      recordApprovedLinkInHistory(entry);
+      renderAdminRequestsList();
+
+      document.getElementById("adm-pasted-link-result").innerHTML = `
+        <div class="link-share-box">
+          <div style="font-size:11.5px; color:var(--success-green); font-weight:700;">✅ Order #${escapeHtml(oid)} Approved! লিংক তৈরি:</div>
+          <input type="text" readonly class="share-url-display" value="${escapeHtml(wishLink)}" onclick="this.select()" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <button type="button" class="btn-gold" style="padding:7px; font-size:11.5px;" onclick="copyWishLink('${escapeHtml(wishLink)}')">🔗 Copy Link</button>
+            <button type="button" class="btn-insta" style="margin-top:0; padding:7px; font-size:11.5px;" onclick="sendWishLinkToFriend('${escapeHtml(wishLink)}')">📸 Send to Friend</button>
+          </div>
+        </div>
+      `;
+      showToast("✅ Approved & Link Generated!");
+    }
+
+    function copyWishLink(link) {
+      copyToClipboard(link);
+      showToast("🔗 Birthday Wish Link কপি হয়েছে!");
+    }
+
+    function sendWishLinkToFriend(link) {
+      const shareText = `🎂 তোমার জন্য একটি স্পেশাল Birthday Surprise কার্ড পাঠিয়েছি! নিচের লিংকে ক্লিক করে দেখো:\n${link}`;
+      copyToClipboard(shareText);
+      if (navigator.share) {
+        navigator.share({
+          title: "Birthday Surprise 🎉",
+          text: `তোমার জন্য একটি স্পেশাল Birthday Surprise কার্ড!`,
+          url: link
+        }).catch(() => {});
+      } else {
+        showToast("মেসেজ ও লিংক কপি হয়েছে! বন্ধুকে পেস্ট করে পাঠান 💖");
+      }
+    }
+
+    /* =========================================================================
+       10. RECIPIENT SHARED LINK VIEWER (#wish=... -> OPENS NORMAL 9-STEP FLOW)
+       ========================================================================= */
+    function checkIncomingWishLink() {
+      let token = "";
+      if (window.location.hash && window.location.hash.includes("wish=")) {
+        token = window.location.hash.split("wish=")[1].split("&")[0];
+      } else if (window.location.search && window.location.search.includes("wish=")) {
+        const params = new URLSearchParams(window.location.search);
+        token = params.get("wish") || "";
+      }
+
+      if (!token) return;
+      const data = decodePayloadUnicode(token);
+      if (!data) return;
+
+      isRecipientSharedMode = true;
+      appState.recipient = data.r || "Dear Friend";
+      appState.sender = data.s || "Your Friend";
+      appState.age = data.a || "";
+      appState.reason1 = data.r1 || appState.reason1;
+      appState.reason2 = data.r2 || appState.reason2;
+      appState.reason3 = data.r3 || appState.reason3;
+      appState.reason4 = data.r4 || appState.reason4;
+      appState.reason5 = data.r5 || appState.reason5;
+      appState.letter = data.l || appState.letter;
+      appState.pin = data.p || "11122009";
+      appState.bgmType = data.b || "musicbox";
+      appState.bgmVolume = data.bv ?? 65;
+      appState.customBgmUrl = data.cb || null;
+      appState.voiceDataUrl = data.vd || null;
+      appState.voiceEffect = data.ve || "normal";
+      if (Array.isArray(data.ph)) appState.photos = data.ph;
+      if (Array.isArray(data.pc) && data.pc.length === 6) appState.photoCaptions = data.pc;
+      appState.isUnlocked = true;
+
+      if (appState.voiceDataUrl) {
+        decodeVoiceBuffer(appState.voiceDataUrl);
+      }
+
+      document.querySelector(".app-container").classList.add("hidden");
+      openCardPreview(true);
+    }
+
+    function exitRecipientModeToBuilder() {
+      isRecipientSharedMode = false;
+      closeCardPreview();
+      document.querySelector(".app-container").classList.remove("hidden");
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      location.reload();
+    }
+
+    /* =========================================================================
+       11. CHECKOUT & INSTAGRAM SHARE MODAL
+       ========================================================================= */
+    function openCheckoutModal() {
+      saveFormState();
+      document.getElementById("display-order-id").textContent = appState.orderId;
+      document.getElementById("checkout-upi-text").textContent = adminCfg.upiId;
+      updateCheckoutCountry();
+
+      const qrBox = document.getElementById("checkout-qr-container");
+      if (adminCfg.qrImage) {
+        qrBox.innerHTML = `<img src="${adminCfg.qrImage}" alt="Payment QR" />`;
+      } else {
+        qrBox.innerHTML = `
+          <svg viewBox="0 0 100 100" fill="#18030b">
+            <rect x="8" y="8" width="26" height="26" fill="none" stroke="#18030b" stroke-width="5"/>
+            <rect x="15" y="15" width="12" height="12"/>
+            <rect x="66" y="8" width="26" height="26" fill="none" stroke="#18030b" stroke-width="5"/>
+            <rect x="73" y="15" width="12" height="12"/>
+            <rect x="8" y="66" width="26" height="26" fill="none" stroke="#18030b" stroke-width="5"/>
+            <rect x="15" y="73" width="12" height="12"/>
+            <rect x="42" y="10" width="6" height="6"/><rect x="52" y="18" width="6" height="6"/>
+            <rect x="42" y="28" width="14" height="6"/><rect x="12" y="44" width="12" height="6"/>
+            <rect x="32" y="44" width="18" height="18"/><rect x="58" y="42" width="10" height="10"/>
+            <rect x="76" y="44" width="14" height="6"/><rect x="44" y="68" width="8" height="14"/>
+            <rect x="60" y="66" width="14" height="8"/><rect x="80" y="74" width="12" height="16"/>
+          </svg>
+        `;
+      }
+
+      const existingReq = getPaymentRequests().find(r => r.orderId === appState.orderId);
+      if (existingReq) renderCheckoutApprovalStatus(existingReq);
+      else document.getElementById("checkout-approval-status-box").classList.add("hidden");
+
+      document.getElementById("checkout-modal").classList.add("open");
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkout-modal").classList.remove("open");
+    }
+
+    function updateCheckoutCountry() {
+      const country = document.getElementById("sel-country").value;
+      const amtEl = document.getElementById("pay-amount-display");
+      const base = adminCfg.price || 30;
+      if (country === "IN") amtEl.textContent = `₹${base}`;
+      else if (country === "BD") amtEl.textContent = `৳${Math.round(base * 1.4)}`;
+      else amtEl.textContent = `$${Math.max(1, Math.round(base / 80))}`;
+    }
+
+    function selectPayMethod(name, btn) {
+      document.querySelectorAll(".pay-tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("selected-pay-title").textContent = name;
+    }
+
+    function selectPayIntent(intent) {
+      appState.payIntent = intent;
+      saveFormState();
+      showToast(intent === "paid" ? "পেমেন্ট অপশন নির্বাচিত হয়েছে ✓" : "ফ্রি রিকোয়েস্ট নির্বাচিত হয়েছে ✓");
+    }
+
+    function copyUpiId() {
+      copyToClipboard(adminCfg.upiId);
+      showToast("UPI ID কপি হয়েছে: " + adminCfg.upiId);
+    }
+
+    function copyToClipboard(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+
+    function shareOnInstagram() {
+      const reqCode = buildCompactRequestCode();
+      const msg = `🎉 Birthday Surprise Card Order!\nOrder ID: ${appState.orderId}\nName: ${appState.recipient}\nLock Code: ${appState.pin}\nMode: ${appState.payIntent === "paid" ? "Paid" : "Free Request"}\nRequest Code:\n${reqCode}`;
+      copyToClipboard(msg);
+      showToast("Order ID, Code ও Request Code কপি হয়েছে! Instagram (@hnxmxcro) খুলছে...");
+
+      let targetUrl = adminCfg.instagram.trim();
+      if (!targetUrl.startsWith("http")) {
+        const cleanUser = targetUrl.replace(/^@/, "");
+        targetUrl = `https://www.instagram.com/${cleanUser}`;
+      }
+      setTimeout(() => {
+        window.open(targetUrl, "_blank", "noopener");
+      }, 450);
+    }
+
+    /* =========================================================================
+       12. FULL-SCREEN 9-STEP BIRTHDAY EXPERIENCE (SYNCHRONOUS RENDER / ZERO LAG)
+       ========================================================================= */
+    function openCardPreview(skipFormSave) {
+      if (!skipFormSave && !isRecipientSharedMode) {
+        saveFormState();
+      }
+      currentStep = 0;
+      cakeStage = 0;
+      poppedBalloons = [false, false, false, false, false];
+      polaroidIdx = 0;
+      letterGiftOpened = false;
+
+      document.getElementById("mode-builder-btn").classList.remove("active");
+      document.getElementById("mode-preview-btn").classList.add("active");
+
+      const wm = document.getElementById("preview-watermark");
+      wm.textContent = adminCfg.watermark || "Krishna+Soumyadip presentation";
+      wm.classList.remove("hidden");
+
+      const overlay = document.getElementById("preview-overlay");
+      overlay.classList.remove("cream-theme");
+      overlay.classList.add("open");
+
+      const exitBtn = document.getElementById("preview-exit-btn");
+      if (exitBtn) {
+        exitBtn.textContent = isRecipientSharedMode ? "✨ Create Card" : "✕ Edit / বন্ধ";
+      }
+
+      renderPreviewStep();
+    }
+
+    function handlePreviewTopLeftAction() {
+      if (isRecipientSharedMode) exitRecipientModeToBuilder();
+      else closeCardPreview();
+    }
+
+    function closeCardPreview() {
+      stopBackgroundMusic();
+      stopActiveVoicePlayback();
+      stopConfetti();
+      const overlay = document.getElementById("preview-overlay");
+      overlay.classList.remove("open", "cream-theme");
+      document.getElementById("mode-preview-btn").classList.remove("active");
+      document.getElementById("mode-builder-btn").classList.add("active");
+    }
+
+    function togglePreviewMusic() {
+      if (isMusicPlaying) stopBackgroundMusic();
+      else startBackgroundMusic();
+    }
+
+    function goToStep(stepIdx) {
+      if (stepIdx < 0 || stepIdx >= TOTAL_STEPS) return;
+      currentStep = stepIdx;
+      renderPreviewStep();
+    }
+
+    function bindPreviewGestures() {
+      const overlay = document.getElementById("preview-overlay");
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      overlay.addEventListener("touchstart", (e) => {
+        if (!overlay.classList.contains("open")) return;
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      }, { passive: true });
+
+      overlay.addEventListener("touchend", (e) => {
+        if (!overlay.classList.contains("open")) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (currentStep === 5 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          if (dx < 0) cyclePolaroid(1);
+          else cyclePolaroid(-1);
+        }
+      }, { passive: true });
+    }
+
+    // Coordinates of flowers forming a clear Love / Heart ❤️ silhouette on a 200x170 SVG canvas
+    const HEART_FLOWERS = [
+      // Left lobe
+      { cx: 74, cy: 48, fill: "#ff5e8e", delay: 1.15 },
+      { cx: 56, cy: 56, fill: "#fb7185", delay: 1.25 },
+      { cx: 44, cy: 72, fill: "#f43f5e", delay: 1.35 },
+      // Right lobe
+      { cx: 126, cy: 48, fill: "#ff5e8e", delay: 1.20 },
+      { cx: 144, cy: 56, fill: "#fb7185", delay: 1.30 },
+      { cx: 156, cy: 72, fill: "#f43f5e", delay: 1.40 },
+      // Top valley & center highlight
+      { cx: 100, cy: 58, fill: "#ff759f", delay: 1.45 },
+      { cx: 82, cy: 70, fill: "#ff8fab", delay: 1.50 },
+      { cx: 118, cy: 70, fill: "#ff8fab", delay: 1.55 },
+      // Lower heart sides tapering to bottom tip
+      { cx: 56, cy: 92, fill: "#e11d48", delay: 1.60 },
+      { cx: 144, cy: 92, fill: "#e11d48", delay: 1.65 },
+      { cx: 76, cy: 112, fill: "#ff5e8e", delay: 1.70 },
+      { cx: 124, cy: 112, fill: "#ff5e8e", delay: 1.75 },
+      { cx: 100, cy: 94, fill: "#fbbf24", delay: 1.80 },
+      { cx: 100, cy: 132, fill: "#be123c", delay: 1.85 }
+    ];
+
+    function renderPreviewStep() {
+      const overlay = document.getElementById("preview-overlay");
+      const stage = document.getElementById("preview-stage");
+      const progWrap = document.getElementById("preview-progress-bars");
+
+      progWrap.innerHTML = "";
+      for (let i = 0; i < TOTAL_STEPS; i++) {
+        const seg = document.createElement("div");
+        seg.className = "prog-seg" + (i <= currentStep ? " active" : "");
+        if (!isRecipientSharedMode || i <= currentStep) {
+          seg.onclick = () => goToStep(i);
+        }
+        progWrap.appendChild(seg);
+      }
+
+      if (currentStep === 2 || (currentStep === 8 && letterGiftOpened)) {
+        overlay.classList.add("cream-theme");
+      } else {
+        overlay.classList.remove("cream-theme");
+      }
+
+      const name = escapeHtml(appState.recipient || "Soumyadip");
+      const sender = escapeHtml(appState.sender || "Krishna");
+      const age = escapeHtml(appState.age || "17");
+
+      // STEP 0: 8-DIGIT BIRTHDAY DATE LOCK (DD / MM / YYYY)
+      if (currentStep === 0) {
+        stopConfetti();
+        const defaultCode = (appState.pin || "11122009").padEnd(8, "0").slice(0, 8);
+        const prefill = isRecipientSharedMode ? ["", "", "", "", "", "", "", ""] : defaultCode.split("");
+
+        stage.innerHTML = `
+          <div class="slide-card">
+            <div style="font-size:44px; margin-bottom:6px;">🎂</div>
+            <h2 style="font-family:'Playfair Display',serif; font-size:24px; color:var(--accent-gold); margin-bottom:4px;">Birthday Date Lock</h2>
+            <p style="font-size:12.5px; color:var(--text-sub); margin-bottom:4px;">Enter 8-digit birthday date (DD / MM / YYYY)</p>
+            <div style="font-size:11.5px; color:var(--accent-gold); font-weight:600;">Hint: DD / MM / YYYY</div>
+
+            <div class="dob-grid" id="dob-inputs-row">
+              <input type="text" maxlength="1" inputmode="numeric" class="dob-digit" value="${prefill[0]}" oninput="handleDobDigit(0, this)" onkeydown="handleDobKey(0, event)" />
+              <input type="text" maxlength="1" inputmode="numeric" class="dob-digit" value="${prefill[1]}" oninput="handleDobDigit(1, this)" onkeydown="handleDobKey(1, event)" />
+              <span class="dob-sep">/</span>
+              <input type="text" maxlength="1" inputmode="numeric" class="dob-digit" value="${prefill[2]}" oninput="handleDobDigit(2, this)" onkeydown="handleDobKey(2, event)" />
+              <input type="text" maxlength="1" inputmode="numeric" class="dob-digit" value="${prefill[3]}" oninput="handleDobDigit(3, this)" onkeydown="handleDobKey(3, event)" />
+              <span class="dob-sep">/</span>
+              <input type="text" maxlength="1" inputmode="numeric" class="dob-digit" value="${prefill[4]}" oninput="handleDobDigit(4, this)" onkeydown="handleDobKey(4, event)" />
+              <input type="text" maxlength="1" inputmode="numeric" class="dob-digit" value="${prefill[5]}" oninput="handleDobDigit(5, this)" onkeydown="handleDobKey(5, event)" />
+              <input type="text" maxlength="1" inputmode="numeric" class="dob-digit" value="${prefill[6]}" oninput="handleDobDigit(6, this)" onkeydown="handleDobKey(6, event)" />
+              <input type="text" maxlength="1" inputmode="numeric" class="dob-digit" value="${prefill[7]}" oninput="handleDobDigit(7, this)" onkeydown="handleDobKey(7, event)" />
+            </div>
+
+            <button type="button" class="btn-gold" style="width:100%; padding:14px; font-size:15px;" onclick="unlockBirthdayDateLock()">
+              ✨ Unlock Surprise
+            </button>
+          </div>
+        `;
+      }
+
+      // STEP 1: GIFT BOX TAP
+      else if (currentStep === 1) {
+        stopConfetti();
+        stage.innerHTML = `
+          <div class="slide-card" onclick="openSurpriseGiftBox()" style="cursor:pointer;">
+            <div style="font-size:13px; color:var(--accent-gold); font-weight:700; margin-bottom:8px;">
+              For ${name} 🤍
+            </div>
+            <div class="gift-tap-btn">🎁</div>
+            <h2 style="font-family:'Playfair Display',serif; font-size:25px; color:var(--text-main); margin-bottom:6px;">
+              A little surprise for you
+            </h2>
+            <p style="font-size:12.5px; color:var(--accent-gold);">
+              psst... tap the gift ✨
+            </p>
+          </div>
+        `;
+      }
+
+      // STEP 2: GROWING TREE TRUNK & LOVE (HEART ❤️) FLOWER BLOOM ANIMATION
+      else if (currentStep === 2) {
+        startConfetti();
+        const heartFlowersSvg = HEART_FLOWERS.map(f => `
+          <g class="heart-flower-dot" style="animation-delay:${f.delay}s;">
+            <circle cx="${f.cx}" cy="${f.cy - 5}" r="4.5" fill="${f.fill}" />
+            <circle cx="${f.cx + 4.5}" cy="${f.cy - 1.5}" r="4.5" fill="${f.fill}" />
+            <circle cx="${f.cx + 2.8}" cy="${f.cy + 4}" r="4.5" fill="${f.fill}" />
+            <circle cx="${f.cx - 2.8}" cy="${f.cy + 4}" r="4.5" fill="${f.fill}" />
+            <circle cx="${f.cx - 4.5}" cy="${f.cy - 1.5}" r="4.5" fill="${f.fill}" />
+            <circle cx="${f.cx}" cy="${f.cy}" r="3.2" fill="#fef08a" />
+          </g>
+        `).join("");
+
+        stage.innerHTML = `
+          <div class="slide-card cream-card" onclick="goToStep(3)" style="cursor:pointer;">
+            <div style="font-style:italic; font-size:13.5px; color:#9d174d; margin-bottom:4px;">it's officially your day</div>
+
+            <svg width="200" height="175" viewBox="0 0 200 175" style="margin:2px auto 6px; display:block; overflow:visible;">
+              <!-- Soft ground shadow -->
+              <ellipse cx="100" cy="166" rx="44" ry="6" fill="rgba(120, 53, 15, 0.16)" />
+
+              <!-- Tree Trunk growing upward -->
+              <path
+                class="tree-grow-line"
+                d="M 100 165 Q 98 128 100 84"
+                fill="none"
+                stroke="#5c2d16"
+                stroke-width="8"
+                stroke-linecap="round"
+              />
+              <!-- Left & Right Branches growing out -->
+              <path
+                class="tree-branch-left"
+                d="M 99 124 Q 76 108 62 94"
+                fill="none"
+                stroke="#6b361c"
+                stroke-width="5.5"
+                stroke-linecap="round"
+              />
+              <path
+                class="tree-branch-right"
+                d="M 101 120 Q 124 105 138 92"
+                fill="none"
+                stroke="#6b361c"
+                stroke-width="5.5"
+                stroke-linecap="round"
+              />
+
+              <!-- Heart-shaped flowers blooming & floating -->
+              <g class="heart-canopy-float">
+                ${heartFlowersSvg}
+              </g>
+            </svg>
+
+            <h2 style="font-family:'Playfair Display',serif; font-size:26px; color:#9d174d; margin-bottom:2px;">
+              Happy Birthday, ${name}!
+            </h2>
+            ${age ? `<div style="font-size:13px; font-weight:700; color:#b45309; margin-bottom:12px;">Turning ${age} ✨</div>` : ""}
+            <button type="button" class="btn-gold" style="padding:12px 24px; font-size:14px;" onclick="event.stopPropagation(); goToStep(3);">
+              🎂 Continue
+            </button>
+          </div>
+        `;
+      }
+
+      // STEP 3: STEP-BY-STEP 3-TIER CAKE (1, 1, 1) -> CANDLES -> LIGHT -> BLOW OUT WITH SOUND
+      else if (currentStep === 3) {
+        let singleActionButton = "";
+        let subtitleText = "Close your eyes & make a wish ✨";
+
+        if (cakeStage === 0) {
+          subtitleText = "Step 1: Place the 3-tier cake layers (1, 1, 1)";
+          singleActionButton = `
+            <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:14.5px;" onclick="advanceCakeStep()">
+              🎂 Place the cake (Tier 1/3)
+            </button>
+          `;
+        } else if (cakeStage === 1) {
+          subtitleText = "Tier 1 placed! Tap to add Tier 2";
+          singleActionButton = `
+            <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:14.5px;" onclick="advanceCakeStep()">
+              🎂 Place the cake (Tier 2/3)
+            </button>
+          `;
+        } else if (cakeStage === 2) {
+          subtitleText = "Tier 2 placed! Tap to add Tier 3";
+          singleActionButton = `
+            <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:14.5px;" onclick="advanceCakeStep()">
+              🎂 Place the cake (Tier 3/3)
+            </button>
+          `;
+        } else if (cakeStage === 3) {
+          subtitleText = "3-tier cake ready! Now place the 5 candles";
+          singleActionButton = `
+            <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:14.5px;" onclick="advanceCakeStep()">
+              🕯️ Place candles
+            </button>
+          `;
+        } else if (cakeStage === 4) {
+          subtitleText = "5 candles placed! Tap to light them up";
+          singleActionButton = `
+            <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:14.5px;" onclick="advanceCakeStep()">
+              🔥 Light the candles
+            </button>
+          `;
+        } else if (cakeStage === 5) {
+          subtitleText = "Make a wish & blow out the candles!";
+          singleActionButton = `
+            <button type="button" class="btn-pink" style="width:100%; padding:13px; font-size:14.5px;" onclick="advanceCakeStep()">
+              💨 Blow it out
+            </button>
+          `;
+        } else {
+          subtitleText = "Wish made! May it come true 💫";
+          singleActionButton = `
+            <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:14.5px;" onclick="goToStep(4)">
+              🎈 Continue to Balloons
+            </button>
+          `;
+        }
+
+        const candlesHtml = cakeStage >= 4 ? `
+          <div class="candles-row">
+            ${[0, 1, 2, 3, 4].map(() => `
+              <div class="candle-stick">
+                ${cakeStage === 5 ? `<div class="candle-flame"></div>` : ""}
+                ${cakeStage === 6 ? `<div class="smoke-puff">💨</div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        ` : `<div style="height:46px;"></div>`;
+
+        const tier3Html = cakeStage >= 3 ? `<div class="cake-tier-top">🍓 ${age || "17"} 🍓</div>` : "";
+        const tier2Html = cakeStage >= 2 ? `<div class="cake-tier-mid">${name} • ${age || "17"}</div>` : "";
+        const tier1Html = cakeStage >= 1 ? `<div class="cake-tier-bot">✨ HAPPY BIRTHDAY ✨</div>` : "";
+
+        stage.innerHTML = `
+          <div class="slide-card">
+            <h2 style="font-family:'Playfair Display',serif; font-size:24px; color:var(--accent-gold); margin-bottom:4px;">
+              First things first 🎂
+            </h2>
+            <p style="font-size:12.5px; color:var(--text-sub);">
+              ${subtitleText}
+            </p>
+            <div class="cake-stage-box">
+              ${candlesHtml}
+              ${tier3Html}
+              ${tier2Html}
+              ${tier1Html}
+            </div>
+            <div style="margin-top:10px;">
+              ${singleActionButton}
+            </div>
+          </div>
+        `;
+      }
+
+      // STEP 4: POP THE 5 BALLOONS TO REVEAL 5 REASONS
+      else if (currentStep === 4) {
+        stopConfetti();
+        const reasons = [
+          appState.reason1 || "Your smile brightens every single day",
+          appState.reason2 || "You always care so genuinely for others",
+          appState.reason3 || "Every moment with you becomes a treasure",
+          appState.reason4 || "You bring warmth, joy, and positivity",
+          appState.reason5 || "Today is all about celebrating wonderful you"
+        ];
+
+        const balloonsHtml = BALLOON_COLORS.map((col, idx) => `
+          <div class="balloon-item ${poppedBalloons[idx] ? "popped" : ""}" style="background:${col};" onclick="popSingleBalloon(${idx})">
+            😊
+          </div>
+        `).join("");
+
+        const revealedHtml = [4, 3, 2, 1, 0]
+          .filter(idx => poppedBalloons[idx])
+          .map(idx => `
+            <div class="reason-reveal-card">
+              <div style="font-size:10px; font-weight:800; color:var(--accent-gold); letter-spacing:0.6px;">REASON NO. ${idx + 1} 🤍</div>
+              <div style="font-size:12.5px; color:var(--text-main); margin-top:2px;">${escapeHtml(reasons[idx])}</div>
+            </div>
+          `).join("");
+
+        stage.innerHTML = `
+          <div class="slide-card">
+            <h2 style="font-family:'Playfair Display',serif; font-size:23px; color:var(--accent-gold); margin-bottom:4px;">
+              Pop the balloons 🎈
+            </h2>
+            <p style="font-size:12px; color:var(--text-sub);">
+              Five little balloons, five big reasons ✨ (Tap each balloon)
+            </p>
+            <div class="balloons-row">${balloonsHtml}</div>
+            <div style="max-height:220px; overflow-y:auto; margin-bottom:12px;">
+              ${revealedHtml || `<div style="font-size:12px; color:var(--text-sub); padding:10px;">বেলুনগুলোতে ট্যাপ করে কারণগুলো দেখুন 🎈</div>`}
+            </div>
+            <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:14px;" onclick="goToStep(5)">
+              📸 See memories
+            </button>
+          </div>
+        `;
+      }
+
+      // STEP 5: SWIPEABLE POLAROID PHOTO CARDS WITH CUSTOM CAPTIONS
+      else if (currentStep === 5) {
+        const captions = Array.isArray(appState.photoCaptions) ? appState.photoCaptions : PHOTO_LABELS;
+        const slidesData = [];
+        for (let i = 0; i < 6; i++) {
+          const cap = (captions[i] || PHOTO_LABELS[i]).trim() || PHOTO_LABELS[i];
+          if (appState.photos[i]) {
+            slidesData.push({ src: appState.photos[i], label: cap });
+          }
+        }
+        if (slidesData.length === 0) {
+          for (let i = 0; i < 6; i++) {
+            const cap = (captions[i] || PHOTO_LABELS[i]).trim() || PHOTO_LABELS[i];
+            slidesData.push({ src: null, label: cap });
+          }
+        }
+
+        if (polaroidIdx >= slidesData.length) polaroidIdx = 0;
+        const activeCard = slidesData[polaroidIdx];
+
+        const dotsHtml = slidesData.map((_, i) => `
+          <span onclick="polaroidIdx=${i}; renderPreviewStep();" style="width:8px; height:8px; border-radius:50%; display:inline-block; cursor:pointer; background:${i === polaroidIdx ? "#f8d47c" : "rgba(255,255,255,0.28)"};"></span>
+        `).join("");
+
+        stage.innerHTML = `
+          <div class="slide-card">
+            <h2 style="font-family:'Playfair Display',serif; font-size:22px; color:var(--accent-gold); margin-bottom:4px;">
+              Little moments, big memories
+            </h2>
+            <p style="font-size:11.5px; color:var(--text-sub);">
+              Swipe left/right or tap card • one by one 🤍
+            </p>
+
+            <div class="polaroid-frame" onclick="cyclePolaroid(1)" style="cursor:pointer;">
+              <div class="polaroid-img-box">
+                ${activeCard.src
+                  ? `<img src="${activeCard.src}" alt="${escapeHtml(activeCard.label)}" />`
+                  : `<div style="font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:#9d174d; padding:16px;">${escapeHtml(activeCard.label)}</div>`
+                }
+              </div>
+              <div style="font-family:'Playfair Display',serif; font-style:italic; font-size:16px; font-weight:700; color:#9d174d;">
+                ${escapeHtml(activeCard.label)}
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:14px;">
+              <button type="button" class="reset-pill" onclick="cyclePolaroid(-1)">◀</button>
+              <div style="display:flex; gap:6px; align-items:center;">${dotsHtml}</div>
+              <button type="button" class="reset-pill" onclick="cyclePolaroid(1)">▶</button>
+            </div>
+
+            <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:14px;" onclick="goToStep(6)">
+              🎙️ Keep going
+            </button>
+          </div>
+        `;
+      }
+
+      // STEP 6: VOICE NOTE PLAYER WITH INSTANT TOUCH EFFECT PILLS
+      else if (currentStep === 6) {
+        const curFx = appState.voiceEffect || "normal";
+        const fxLabels = {
+          normal: "Normal",
+          chipmunk: "✨ Chipmunk",
+          deep: "🎸 Deep Bass",
+          angelic: "👼 Angelic"
+        };
+        const barsHtml = Array.from({ length: 24 }, (_, idx) => {
+          const delay = (idx % 6) * 0.08;
+          return `<div class="wave-bar" style="animation-delay:${delay}s;"></div>`;
+        }).join("");
+
+        stage.innerHTML = `
+          <div class="slide-card">
+            <div style="font-style:italic; font-size:12.5px; color:var(--text-sub); margin-bottom:4px;">because some feelings sound better 🤍</div>
+            <h2 style="font-family:'Playfair Display',serif; font-size:24px; color:var(--accent-gold); margin-bottom:10px;">
+              A voice just for you
+            </h2>
+
+            <div class="voice-player-box">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <button type="button" id="preview-voice-play-btn" class="btn-gold" style="width:44px; height:44px; border-radius:50%; padding:0; font-size:16px; flex-shrink:0;" onclick="toggleVoicePlayback()">
+                  ${isVoicePlaying ? "⏸" : "▶"}
+                </button>
+                <div style="flex:1; text-align:left;">
+                  <div style="font-size:13px; font-weight:700; color:var(--text-main);">Special Birthday Voice Note</div>
+                  <div id="preview-voice-fx-label" style="font-size:11px; color:var(--accent-gold); margin-bottom:6px;">Effect: ${fxLabels[curFx] || "Normal"}</div>
+                  <div class="waveform-bars ${isVoicePlaying ? "playing" : ""}" id="preview-voice-wave">${barsHtml}</div>
+                </div>
+              </div>
+
+              <div class="voice-fx-grid" style="margin-top:12px;">
+                <button type="button" class="voice-fx-pill ${curFx === "normal" ? "active" : ""}" data-fx="normal" onclick="selectAndPlayVoiceEffect('normal')">Normal</button>
+                <button type="button" class="voice-fx-pill ${curFx === "chipmunk" ? "active" : ""}" data-fx="chipmunk" onclick="selectAndPlayVoiceEffect('chipmunk')">✨ Chipmunk</button>
+                <button type="button" class="voice-fx-pill ${curFx === "deep" ? "active" : ""}" data-fx="deep" onclick="selectAndPlayVoiceEffect('deep')">🎸 Deep Bass</button>
+                <button type="button" class="voice-fx-pill ${curFx === "angelic" ? "active" : ""}" data-fx="angelic" onclick="selectAndPlayVoiceEffect('angelic')">👼 Angelic</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:14px; margin-top:6px;" onclick="stopActiveVoicePlayback(); goToStep(7);">
+              🎉 Tap to continue
+            </button>
+          </div>
+        `;
+      }
+
+      // STEP 7: TINY BIRTHDAY PARTY ROOM WITH DANCING ANIMALS
+      else if (currentStep === 7) {
+        stage.innerHTML = `
+          <div class="slide-card">
+            <div style="font-size:11.5px; font-weight:800; color:var(--accent-gold); letter-spacing:1px; margin-bottom:4px;">
+              ✨ ${name.toUpperCase()} ✨
+            </div>
+            <h2 style="font-family:'Playfair Display',serif; font-size:22px; color:var(--text-main); margin-bottom:8px;">
+              Happy birthday my dear Best Friend ${name} 💖
+            </h2>
+            <button type="button" class="btn-gold" style="padding:8px 16px; font-size:12.5px; margin-bottom:10px;" onclick="startConfetti(); startBackgroundMusic(); showToast('🎶 Playing Special Wish!');">
+              🎶 Play Special Wish
+            </button>
+
+            <div style="font-size:14px; font-weight:700; color:var(--accent-gold);">A tiny birthday party for you 🎉</div>
+            <div style="font-size:11.5px; color:var(--text-sub);">enjoy ✨</div>
+
+            <div class="party-room-box">
+              <div style="display:flex; justify-content:space-around; font-size:18px;">
+                <span>🎈</span><span>🎊</span><span>🎂</span><span>🎊</span><span>🎈</span>
+              </div>
+              <div class="party-animals-row">
+                <span class="party-animal" style="animation-delay:0s;">🐱</span>
+                <span class="party-animal" style="animation-delay:0.15s;">🐶</span>
+                <span class="party-animal" style="animation-delay:0.3s; font-size:38px;">😻</span>
+                <span class="party-animal" style="animation-delay:0.2s;">🐰</span>
+                <span class="party-animal" style="animation-delay:0.1s;">🐕</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn-gold" style="width:100%; padding:13px; font-size:14px; margin-top:6px;" onclick="goToStep(8)">
+              🎁 Continue to final gift
+            </button>
+          </div>
+        `;
+      }
+
+      // STEP 8: ENVELOPE UNFOLD -> CREAM PARCHMENT LETTER REVEAL
+      else if (currentStep === 8) {
+        startConfetti();
+        if (!letterGiftOpened) {
+          stage.innerHTML = `
+            <div class="slide-card" onclick="letterGiftOpened=true; renderPreviewStep();" style="cursor:pointer;">
+              <h2 style="font-family:'Playfair Display',serif; font-size:25px; color:var(--accent-gold); margin-bottom:6px;">
+                HAPPY BIRTHDAY ${name}!
+              </h2>
+              <p style="font-size:12.5px; color:var(--text-sub); margin-bottom:6px;">
+                Tap the envelope to open your letter 💌
+              </p>
+              <div class="envelope-shell">
+                <div class="envelope-flap"></div>
+                <div class="envelope-seal">💌</div>
+              </div>
+            </div>
+          `;
+        } else {
+          const lines = String(appState.letter || "").split("\n").filter(l => l.trim().length > 0);
+          const linesHtml = lines.map((line, i) => `
+            <p class="letter-line-anim" style="animation-delay:${Math.min(i * 0.16, 1.4)}s;">${escapeHtml(line)}</p>
+          `).join("");
+
+          stage.innerHTML = `
+            <div class="parchment-letter-card">
+              <div style="text-align:center; margin-bottom:12px;">
+                <div style="display:inline-flex; width:42px; height:42px; border-radius:50%; background:#ffe4e6; align-items:center; justify-content:center; font-size:20px; margin-bottom:6px;">💌</div>
+                <div style="font-size:11px; font-weight:800; color:#be123c; letter-spacing:1px;">♡ FOR ${name.toUpperCase()} ♡</div>
+                <h2 style="font-family:'Playfair Display',serif; font-size:24px; color:#881337; margin-top:2px;">Dear ${name},</h2>
+                <div style="font-size:13.5px; font-weight:700; color:#be123c; margin-top:2px;">❤️ Happy Birthday, ${name}! 🎂</div>
+              </div>
+
+              <div>${linesHtml}</div>
+
+              <div style="margin-top:14px; font-family:'Playfair Display',serif; font-style:italic; font-size:16px; font-weight:700; color:#be123c; text-align:right;">
+                With love, ${sender} ❤️
+              </div>
+
+              <div style="margin-top:18px; text-align:center;">
+                <button type="button" class="btn-gold" style="padding:11px 22px; font-size:13.5px;" onclick="letterGiftOpened=false; cakeStage=0; poppedBalloons=[false,false,false,false,false]; goToStep(1);">
+                  ↻ Replay Surprise
+                </button>
+              </div>
+
+              <div style="text-align:center; font-size:11px; color:#9f1239; opacity:0.75; margin-top:14px;">
+                ${escapeHtml(adminCfg.watermark || `${sender}+${name} presentation`)}
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    /* =========================================================================
+       13. STEP INTERACTION HELPERS (DATE LOCK, GIFT, CAKE, BALLOONS, POLAROIDS)
+       ========================================================================= */
+    function handleDobDigit(idx, el) {
+      el.value = el.value.replace(/\D/g, "").slice(0, 1);
+      if (el.value && idx < 7) {
+        const inputs = document.querySelectorAll("#dob-inputs-row .dob-digit");
+        if (inputs[idx + 1]) inputs[idx + 1].focus();
+      }
+    }
+
+    function handleDobKey(idx, e) {
+      if (e.key === "Backspace" && !e.target.value && idx > 0) {
+        const inputs = document.querySelectorAll("#dob-inputs-row .dob-digit");
+        if (inputs[idx - 1]) inputs[idx - 1].focus();
+      } else if (e.key === "Enter") {
+        unlockBirthdayDateLock();
+      }
+    }
+
+    function unlockBirthdayDateLock() {
+      const inputs = document.querySelectorAll("#dob-inputs-row .dob-digit");
+      const entered = Array.from(inputs).map(i => i.value.trim()).join("");
+      const expected = String(appState.pin || "11122009").trim();
+
+      if (entered === expected) {
+        startBackgroundMusic();
+        goToStep(1);
+      } else {
+        showToast("❌ ভুল জন্মতারিখ কোড! আবার চেষ্টা করুন");
+      }
+    }
+
+    function openSurpriseGiftBox() {
+      startConfetti();
+      if (!isMusicPlaying) startBackgroundMusic();
+      goToStep(2);
+    }
+
+    function advanceCakeStep() {
+      if (cakeStage === 0) {
+        cakeStage = 1;
+        playCakeLayerSound(1);
+      } else if (cakeStage === 1) {
+        cakeStage = 2;
+        playCakeLayerSound(2);
+      } else if (cakeStage === 2) {
+        cakeStage = 3;
+        playCakeLayerSound(3);
+      } else if (cakeStage === 3) {
+        cakeStage = 4;
+        playCandleLightSound();
+      } else if (cakeStage === 4) {
+        cakeStage = 5;
+        playCandleLightSound();
+      } else if (cakeStage === 5) {
+        cakeStage = 6;
+        playBlowOutCandlesSound();
+        startConfetti();
+        showToast("💨 Wish made! May it come true!");
+      }
+      renderPreviewStep();
+    }
+
+    function popSingleBalloon(idx) {
+      if (poppedBalloons[idx]) return;
+      poppedBalloons[idx] = true;
+      playPopSound();
+      renderPreviewStep();
+    }
+
+    function cyclePolaroid(delta) {
+      const total = appState.photos.filter(Boolean).length || PHOTO_LABELS.length;
+      polaroidIdx = (polaroidIdx + delta + total) % total;
+      renderPreviewStep();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =========================================================================
+       14. LIGHTWEIGHT CAPPED PARTICLES & CONFETTI (PAUSED WHEN HIDDEN)
+       ========================================================================= */
+    function initBackgroundParticles() {
+      const canvas = document.getElementById("bg-particles");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const dots = Array.from({ length: 22 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2 + 0.8,
+        vy: -(Math.random() * 0.3 + 0.12),
+        alpha: Math.random() * 0.45 + 0.15
+      }));
+
+      function animate() {
+        if (!document.hidden) {
+          ctx.clearRect(0, 0, w, h);
+          ctx.fillStyle = "rgba(248, 212, 124, 0.35)";
+          for (let i = 0; i < dots.length; i++) {
+            const d = dots[i];
+            d.y += d.vy;
+            if (d.y < -5) {
+              d.y = h + 5;
+              d.x = Math.random() * w;
+            }
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    let confettiAnim = null;
+    function startConfetti() {
+      stopConfetti();
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#f8d47c", "#ff5e8e", "#34d399", "#60a5fa", "#fff6f8"];
+      const pieces = Array.from({ length: 42 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 7 + 5,
+        h: Math.random() * 4 + 3,
+        vy: Math.random() * 2.8 + 1.8,
+        vx: (Math.random() - 0.5) * 1.6,
+        rot: Math.random() * 360,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      function loop() {
+        if (!document.hidden) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = 0; i < pieces.length; i++) {
+            const p = pieces[i];
+            p.y += p.vy;
+            p.x += p.vx;
+            p.rot += 3.5;
+            if (p.y > canvas.height) {
+              p.y = -10;
+              p.x = Math.random() * canvas.width;
+            }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        }
+        confettiAnim = requestAnimationFrame(loop);
+      }
+      confettiAnim = requestAnimationFrame(loop);
+    }
+
+    function stopConfetti() {
+      if (confettiAnim) {
+        cancelAnimationFrame(confettiAnim);
+        confettiAnim = null;
+      }
+      const canvas = document.getElementById("confetti-canvas");
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+  </script>
+</body>
+</html>
